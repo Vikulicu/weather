@@ -337,6 +337,26 @@ dialog{background:var(--card);box-shadow:0 24px 60px rgba(0,0,0,.35)}
 #lakeD .hsg .card{padding:12px}
 .lkb{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.lkb .ghost,.lkb .pri{margin:0;flex:1;min-width:120px}
 .hsp .note{padding:0 20px 8px;white-space:normal;width:100%}
+/* catch form + species collection */
+.photoBtns{display:flex;gap:10px;margin-top:12px}
+.photoBtn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:86px;border:0;border-radius:18px;background:var(--bg);color:var(--ink);font:700 13px var(--sans);box-shadow:inset 0 0 0 2px var(--line)}
+.photoBtn:disabled{opacity:.6}
+.spgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.spt{border:2px solid transparent;border-radius:14px;background:var(--bg);padding:6px 2px 4px;color:var(--ink);font:600 10.5px var(--sans);display:flex;flex-direction:column;align-items:center;gap:2px;min-height:62px}
+.spt svg{width:100%;height:auto;max-height:34px}
+.spt[aria-pressed=true]{border-color:var(--leaf);background:var(--card);box-shadow:0 4px 12px var(--shadow)}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper>button{width:52px;height:52px;flex:none;border-radius:26px;border:0;background:var(--bg);color:var(--ink);font:700 24px var(--sans);box-shadow:inset 0 0 0 2px var(--line)}
+.stepper label{flex:1;display:flex;align-items:baseline;justify-content:center;gap:6px;background:var(--bg);border-radius:18px;padding:6px 12px;color:var(--mute)}
+.stepper input{width:100%;min-width:0;background:none;border:0;outline:0;text-align:center;font:800 28px var(--sans);color:var(--ink)}
+.condrow{display:flex;gap:8px;flex-wrap:wrap}
+.dexg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.dext{position:relative;border:0;border-radius:18px;background:var(--card);box-shadow:0 8px 22px var(--shadow);padding:14px 6px 10px;text-align:center;color:var(--ink);font:inherit;display:flex;flex-direction:column;align-items:center;gap:4px}
+.dext svg{width:100%;height:auto}.dext b{font-size:13px}.dext small{font-size:11px;color:var(--mute)}
+.dext.lock svg{color:color-mix(in srgb,var(--ink) 16%,transparent)}.dext.lock b{color:var(--mute)}
+.dext .mdl{position:absolute;top:8px;right:8px}
+.ladder .lr{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);opacity:.45}.ladder .lr.on{opacity:1}
+.ladder small{color:var(--mute);font-size:13px}
 </style>
 
 </head>
@@ -363,7 +383,7 @@ dialog{background:var(--card);box-shadow:0 24px 60px rgba(0,0,0,.35)}
     <h2 class="hh">Quick stats</h2>
     <div class="hsg">
       <button class="card hsx" data-to="log"><span class="hico hc-g"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c4-6 12-6 16 0-4 6-12 6-16 0z"/><path d="M19 12l3-3v6z"/></svg></span><b id="sxCatch">0</b><span>Catches this year</span></button>
-      <button class="card hsx" data-to="ins"><span class="hico hc-t"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14z"/><path d="M5 19l8-8"/></svg></span><b id="sxSp">0</b><span>Species caught</span></button>
+      <button class="card hsx" data-to="dex"><span class="hico hc-t"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14z"/><path d="M5 19l8-8"/></svg></span><b id="sxSp">0</b><span>Species caught</span></button>
       <div class="card hsx"><span class="hico hc-b"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16l4-5"/></svg></span><b id="sxPr">–</b><span>Pressure, hPa</span></div>
       <div class="card hsx"><span class="hico hc-s"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10z"/></svg></span><b id="sxMo">–</b><span id="sxMoN"></span></div>
     </div>
@@ -467,7 +487,7 @@ dialog{background:var(--card);box-shadow:0 24px 60px rgba(0,0,0,.35)}
   <div id="lglist"></div>
 </div>
 <div id="viewIns" hidden>
-  <div class="row" style="align-items:flex-start"><div><h1>Insights</h1><p class="sub">Your fishing</p></div><button class="logb" data-to="log"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M6 3v18M10 8h5M10 12h5"/></svg>Log</button></div>
+  <div class="row" style="align-items:flex-start"><div><h1>Insights</h1><p class="sub">Your fishing</p></div><span style="display:flex;gap:8px"><button class="logb" data-to="dex"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c4-6 12-6 16 0-4 6-12 6-16 0z"/><path d="M19 12l3-3v6z"/></svg>Species</button><button class="logb" data-to="log"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M6 3v18M10 8h5M10 12h5"/></svg>Log</button></span></div>
   <div class="per" id="inper" role="group" aria-label="Period"><button data-p="week" aria-pressed="false">Week</button><button data-p="month" aria-pressed="true">Month</button><button data-p="year" aria-pressed="false">Year</button></div>
   <div class="hsg" id="instats" style="margin-top:14px"></div>
   <section class="card"><p class="k" style="margin:0">Catches per month</p><div class="bars" id="inbars"></div></section>
@@ -488,6 +508,11 @@ dialog{background:var(--card);box-shadow:0 24px 60px rgba(0,0,0,.35)}
 <div id="viewFeed" hidden>
   <h1>Feed</h1>
   <section class="card emptyc"><span class="hico hc-g"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span><b>Feed is coming soon</b><small>Posts and photos from you and your friends will show up here.</small></span></section>
+</div>
+<div id="viewDex" hidden>
+  <div class="sh"><button class="ib" data-back="ins" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>My species</h1></div>
+  <p class="sub" id="dexSub"></p>
+  <div class="dexg" id="dexg"></div>
 </div>
 </main>
 <nav class="nav" aria-label="Main">
@@ -517,17 +542,23 @@ dialog{background:var(--card);box-shadow:0 24px 60px rgba(0,0,0,.35)}
   <div class="add" style="margin:0"><select id="pecat" aria-label="Category"></select><input id="pecatnew" type="text" maxlength="30" placeholder="New category name" aria-label="New category name" hidden></div>
   <div style="display:flex;gap:10px;margin-top:20px"><button class="ghost danger" id="pedel" style="margin:0;flex:1">Delete</button><button class="pri" id="pesave" style="flex:1">Save</button></div>
 </div></dialog>
-<dialog id="lgd" aria-label="Log entry"><div class="dlg">
-  <div class="dh"><h2 id="lgt">New entry</h2><button id="lgx" class="ib" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<dialog id="lgd" aria-label="Catch"><div class="dlg">
+  <div class="dh"><h2 id="lgt">New catch</h2><button id="lgx" class="ib" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="lgp" id="lgpre"></div>
-  <button type="button" class="ghost" id="lgadd" style="width:100%;margin-top:12px">Add photos</button>
-  <input type="file" id="lgph" accept="image/*" multiple hidden>
-  <p class="k" style="margin:16px 0 8px">Catch</p>
-  <div class="add" style="margin:0"><input id="lgsp1" list="lgsp" type="text" maxlength="40" placeholder="Species" aria-label="Species" style="flex:1 1 100%"><input id="lgl" type="number" inputmode="decimal" min="0" step="0.1" placeholder="Length (cm)" aria-label="Length in centimetres"><input id="lgw" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Weight (kg)" aria-label="Weight in kilograms"><input id="lgbt1" list="lgbt" type="text" maxlength="40" placeholder="Bait or lure" aria-label="Bait or lure" style="flex:1 1 100%"></div>
-  <datalist id="lgsp"></datalist><datalist id="lgbt"></datalist>
-  <p class="k" style="margin:16px 0 8px">Where and when</p>
-  <div class="add" style="margin:0"><input id="lgpl" type="text" maxlength="60" placeholder="Place" aria-label="Place" style="flex:1 1 100%"><input id="lgdt" type="datetime-local" aria-label="Date and time" style="flex:1 1 100%"></div>
-  <p class="k" style="margin:16px 0 8px">Notes</p>
+  <div class="photoBtns"><button type="button" class="photoBtn" id="lgcamb"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Take a photo</span></button><button type="button" class="photoBtn" id="lgadd"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M5 18l5-5 4 3 3-3 3 3"/></svg><span>From gallery</span></button></div>
+  <input type="file" id="lgph" accept="image/*" multiple hidden><input type="file" id="lgcam" accept="image/*" capture="environment" hidden>
+  <p class="k" style="margin:18px 0 8px">Species</p>
+  <div class="spgrid" id="lgspg"></div>
+  <div class="add" style="margin:10px 0 0"><input id="lgsp1" list="lgsp" type="text" maxlength="40" placeholder="Other species" aria-label="Species" style="flex:1 1 100%"></div>
+  <datalist id="lgsp"></datalist><datalist id="lgbt"></datalist><datalist id="lgpls"></datalist>
+  <p class="k" style="margin:18px 0 8px">Size</p>
+  <div class="stepper"><button type="button" id="lgMinus" aria-label="1 cm less">−</button><label><input id="lgl" type="number" inputmode="decimal" min="0" step="0.1" placeholder="0" aria-label="Length in centimetres"><span>cm</span></label><button type="button" id="lgPlus" aria-label="1 cm more">+</button></div>
+  <div class="add" style="margin:10px 0 0"><input id="lgw" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Weight (kg)" aria-label="Weight in kilograms"><input id="lgbt1" list="lgbt" type="text" maxlength="40" placeholder="Bait or lure" aria-label="Bait or lure"></div>
+  <p class="k" style="margin:18px 0 8px">Added automatically</p>
+  <div class="condrow" id="lgcond"></div>
+  <p class="k" style="margin:18px 0 8px">Where and when</p>
+  <div class="add" style="margin:0"><input id="lgpl" list="lgpls" type="text" maxlength="60" placeholder="Lake or place" aria-label="Place" style="flex:1 1 100%"><input id="lgdt" type="datetime-local" aria-label="Date and time" style="flex:1 1 100%"></div>
+  <p class="k" style="margin:18px 0 8px">Notes</p>
   <div class="add" style="margin:0"><textarea id="lgnt" maxlength="600" aria-label="Notes"></textarea></div>
   <div style="display:flex;gap:10px;margin-top:20px"><button class="ghost danger" id="lgdel" style="margin:0;flex:1" hidden>Delete</button><button class="pri" id="lgsave" style="flex:1">Save</button></div>
 </div></dialog>
@@ -543,6 +574,15 @@ dialog{background:var(--card);box-shadow:0 24px 60px rgba(0,0,0,.35)}
   <p class="k" style="margin:16px 0 0">My notes</p>
   <textarea id="lkN" maxlength="1500" placeholder="Rules, prices, best swims, layout…" aria-label="My notes about this lake"></textarea>
   <div class="lkb"><button class="pri" id="lkGo">Show weather here</button><button class="ghost" id="lkDir">Directions</button><button class="ghost" id="lkPU">PescarUrban</button></div>
+</div></dialog>
+<dialog id="dexD" aria-label="Species"><div class="dlg">
+  <div class="dh"><div style="min-width:0"><h2 id="dxT"></h2><p class="sub" id="dxS" style="font-style:italic"></p></div><button id="dxX" class="ib" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div id="dxArt" style="margin:10px 0;text-align:center"></div>
+  <div class="ladder" id="dxL"></div>
+</div></dialog>
+<dialog id="medalD" aria-label="Medal"><div class="dlg" style="text-align:center">
+  <div id="mdMedal" style="margin-top:6px"></div><h2 id="mdT" style="margin-top:6px"></h2><p class="sub" id="mdS"></p>
+  <div id="mdArt" style="margin:12px auto;max-width:250px"></div><button class="pri" id="mdX" style="width:100%">Nice!</button>
 </div></dialog>
 <div id="scrim" hidden></div>
 <aside id="drawer" role="dialog" aria-modal="true" aria-label="Choose a day" hidden>
@@ -1035,13 +1075,14 @@ function drawDraft() {
 function openLog(id) {
   const e = id ? logs.find(x => x.id === id) : null; if (id && !e) return;
   draft = { id: e ? e.id : lnew(), wx: e ? e.wx : null, photos: e ? e.photos.map(p => ({ full: p.full, thumb: p.thumb })) : [] };
-  $('#lgt').textContent = e ? 'Edit entry' : 'New entry';
+  $('#lgt').textContent = e ? 'Edit catch' : 'New catch';
   $('#lgsp1').value = e ? e.species : ''; $('#lgl').value = e ? e.len : ''; $('#lgw').value = e ? e.wt : ''; $('#lgbt1').value = e ? e.bait : '';
   $('#lgpl').value = e ? e.place : place.name; $('#lgdt').value = ltime(e ? e.ts : Date.now()); $('#lgnt').value = e ? e.note : '';
   $('#lgdel').hidden = !e; armed = 0; $('#lgdel').textContent = 'Delete';
   const opts = k => [...new Set(logs.map(x => x[k]).filter(Boolean))].map(x => `<option value="${esc(x)}">`).join('');
   $('#lgsp').innerHTML = opts('species'); $('#lgbt').innerHTML = opts('bait');
-  drawDraft(); openDlg($('#lgd'));
+  $('#lgpls').innerHTML = lakes.map(l => `<option value="${esc(l.name)}">`).join('');
+  drawDraft(); renderPicker(); renderCond(); openDlg($('#lgd'));
 }
 $('#lgnew').onclick = () => openLog(null);
 $('#lglist').addEventListener('click', e => {
@@ -1050,17 +1091,18 @@ $('#lglist').addEventListener('click', e => {
 });
 $('#lgadd').onclick = () => $('#lgph').click();
 $('#lgph').onchange = async e => {
-  const fs = [...e.target.files].slice(0, 12 - draft.photos.length), b = $('#lgadd'); if (!fs.length) return;
-  b.disabled = true; b.textContent = 'Processing…';
+  const fs = [...e.target.files].slice(0, 12 - draft.photos.length), bs = [$('#lgadd'), $('#lgcamb')]; if (!fs.length) return;
+  bs.forEach(b => b.disabled = true); $('#lgadd span').textContent = 'Processing…';
   for (const f of fs) draft.photos.push({ full: await shrink(f, 1280, .78), thumb: await shrink(f, 640, .72) });
-  b.disabled = false; b.textContent = 'Add photos'; e.target.value = ''; drawDraft();
+  bs.forEach(b => b.disabled = false); $('#lgadd span').textContent = 'From gallery'; e.target.value = ''; drawDraft();
 };
+$('#lgcam').onchange = $('#lgph').onchange;
 $('#lgpre').addEventListener('click', e => { const r = e.target.closest('[data-rmp]'); if (r) { draft.photos.splice(+r.dataset.rmp, 1); drawDraft(); } });
 $('#lgsave').onclick = async () => {
   const v = id => $(id).value.trim(), ts = $('#lgdt').value ? new Date($('#lgdt').value).getTime() : Date.now();
   if (!draft.photos.length && !v('#lgsp1') && !v('#lgnt')) return;
   const e = { id: draft.id, ts, place: v('#lgpl'), species: v('#lgsp1'), len: v('#lgl'), wt: v('#lgw'), bait: v('#lgbt1'), note: v('#lgnt'), wx: draft.wx || condNow(ts), photos: draft.photos.map(p => ({ full: p.full, thumb: p.thumb })) };
-  try { await logPut(e); try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch {} closeDlg($('#lgd')); renderLog(); }
+  try { const old = (logs || []).filter(x => x.id !== e.id), before = speciesStats(old), after = speciesStats([...old, e]); await logPut(e); try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch {} closeDlg($('#lgd')); renderLog(); celebrate(before, after, e); }
   catch { $('#lgsave').textContent = 'Could not save'; setTimeout(() => $('#lgsave').textContent = 'Save', 2500); }
 };
 $('#lgdel').onclick = async () => {
@@ -1158,7 +1200,7 @@ function homeBits() {
   if (!data) return;
   const yr = new Date().getFullYear(), L = logs || [];
   $('#sxCatch').textContent = L.filter(e => e.species && new Date(e.ts).getFullYear() === yr).length;
-  $('#sxSp').textContent = new Set(L.map(e => (e.species || '').trim().toLowerCase()).filter(Boolean)).size;
+  $('#sxSp').textContent = Object.keys(speciesStats(L)).length;
   const s = st(), rows = [...(curSug || []).map(x => ({ t: x[0], hint: x[1] })), ...s.items.map(x => ({ t: x.t, hint: '' }))], seen = new Set();
   const list = rows.filter(r => { const k = r.t.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
   const left = list.filter(r => !s.done[r.t.toLowerCase()]), done = list.length - left.length;
@@ -1258,10 +1300,103 @@ $('#pname').addEventListener('input', e => { uname = e.target.value.trim().slice
 $('#pfplaces').onclick = openPlaces;
 async function refreshLogs() { try { logs = (await logAll()).sort((a, b) => b.ts - a.ts); } catch { logs = []; } homeBits(); }
 
+// ---- species collection, illustrated fish and medals ----
+const norm = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+const A = (h, f, t, back, side, belly, fin, pat, ex = {}) => ({ h, f, t, back, side, belly, fin, pat, ...ex });
+const SPECIES = [
+  { k: 'pike', en: 'Pike', ro: 'Știucă', la: 'Esox lucius', al: ['pike', 'northern pike', 'stiuca', 'esox'], m: [60, 90, 110], art: A(13, 9, 14, '#4F6B34', '#86A056', '#E9E4C9', '#B9A24F', 'spots', { dx: 128 }) },
+  { k: 'zander', en: 'Zander', ro: 'Șalău', la: 'Sander lucioperca', al: ['zander', 'pikeperch', 'salau', 'walleye', 'sander'], m: [50, 70, 90], art: A(15, 13, 14, '#5E6B4A', '#9AA27A', '#EEEAD3', '#8A9468', 'bands') },
+  { k: 'perch', en: 'Perch', ro: 'Biban', la: 'Perca fluviatilis', al: ['perch', 'european perch', 'biban'], m: [25, 35, 45], art: A(22, 15, 15, '#4C6A3A', '#A3A25A', '#F0E8C0', '#E4632F', 'bands', { dark: '#2B3A22' }) },
+  { k: 'carp', en: 'Carp', ro: 'Crap', la: 'Cyprinus carpio', al: ['carp', 'common carp', 'mirror carp', 'crap', 'sazan'], m: [50, 75, 95], art: A(24, 14, 16, '#7A6A2E', '#C9A24A', '#F0E2B0', '#B9852F', 'none', { barbels: 1 }) },
+  { k: 'crucian', en: 'Crucian carp', ro: 'Caras', la: 'Carassius carassius', al: ['crucian', 'crucian carp', 'caras', 'prussian carp'], m: [22, 30, 38], art: A(26, 12, 14, '#8A7A35', '#D8B34E', '#F4E7B8', '#D88A35', 'none') },
+  { k: 'bream', en: 'Bream', ro: 'Plătică', la: 'Abramis brama', al: ['bream', 'common bream', 'platica'], m: [35, 50, 65], art: A(27, 11, 15, '#6B6A5A', '#B6B6A6', '#ECE9DA', '#8C8F86', 'none') },
+  { k: 'roach', en: 'Roach', ro: 'Babușcă', la: 'Rutilus rutilus', al: ['roach', 'babusca', 'rutilus'], m: [22, 32, 40], art: A(20, 10, 13, '#5D7A74', '#B9C7C4', '#F2F0E6', '#D8503B', 'none', { eye: '#D8503B' }) },
+  { k: 'tench', en: 'Tench', ro: 'Lin', la: 'Tinca tinca', al: ['tench', 'lin'], m: [35, 50, 65], art: A(23, 10, 15, '#4F5A2E', '#7E8A4A', '#C7C48A', '#6A7440', 'none', { barbels: 1, eye: '#D8503B' }) },
+  { k: 'wels', en: 'Wels catfish', ro: 'Somn', la: 'Silurus glanis', al: ['wels', 'wels catfish', 'catfish', 'somn', 'silurus'], m: [100, 150, 200], art: A(14, 5, 12, '#2F3B35', '#566158', '#CFC9B0', '#3E4A42', 'mottled', { whiskers: 1, dx: 138 }) },
+  { k: 'brown', en: 'Brown trout', ro: 'Păstrăv', la: 'Salmo trutta', al: ['brown trout', 'trout', 'pastrav', 'salmo trutta'], m: [35, 55, 75], art: A(17, 9, 13, '#5B5A36', '#A08B4F', '#EDE3B5', '#A07A3A', 'spots', { dark: '#6A2A22' }) },
+  { k: 'rainbow', en: 'Rainbow trout', ro: 'Păstrăv curcubeu', la: 'Oncorhynchus mykiss', al: ['rainbow trout', 'rainbow', 'pastrav curcubeu', 'curcubeu'], m: [35, 55, 70], art: A(17, 9, 13, '#5F7A66', '#B8C4B0', '#F1EFE4', '#8FA39A', 'stripe') },
+  { k: 'chub', en: 'Chub', ro: 'Clean', la: 'Squalius cephalus', al: ['chub', 'clean', 'squalius'], m: [35, 50, 60], art: A(19, 10, 14, '#4D5E3F', '#A7AE90', '#EDEAD6', '#C9732F', 'none') },
+  { k: 'asp', en: 'Asp', ro: 'Avat', la: 'Leuciscus aspius', al: ['asp', 'avat', 'aspius'], m: [50, 70, 85], art: A(14, 9, 15, '#4F6470', '#BCC8CC', '#F2F2EC', '#B84A3A', 'none') },
+  { k: 'barbel', en: 'Barbel', ro: 'Mreană', la: 'Barbus barbus', al: ['barbel', 'mreana', 'barbus'], m: [45, 65, 80], art: A(14, 9, 14, '#5A5A32', '#A59A55', '#EFE5B8', '#B07A3A', 'none', { barbels: 1 }) },
+  { k: 'grayling', en: 'Grayling', ro: 'Lipan', la: 'Thymallus thymallus', al: ['grayling', 'lipan', 'thymallus'], m: [30, 42, 52], art: A(15, 22, 12, '#5A6A72', '#A9B2B5', '#ECEBE4', '#7D6C9A', 'spots', { dx: 92 }) },
+  { k: 'grass', en: 'Grass carp', ro: 'Amur', la: 'Ctenopharyngodon idella', al: ['grass carp', 'amur', 'white amur'], m: [60, 85, 110], art: A(17, 10, 15, '#566B3A', '#A4B070', '#EFEAC9', '#8B9A55', 'none') },
+];
+function matchSpecies(t) {
+  const n = norm(t); if (n.length < 2) return null;
+  const ex = SPECIES.find(s => s.al.includes(n) || norm(s.en) === n || norm(s.ro) === n); if (ex) return ex;
+  let best = null, bl = 0; SPECIES.forEach(s => s.al.forEach(a => { if (a.length > 3 && n.includes(a) && a.length > bl) { best = s; bl = a.length; } }));
+  return best;
+}
+const prof = x => { const P = [[8, 0], [30, .8], [70, 1], [112, .6], [150, .06], [162, 0]]; for (let i = 1; i < P.length; i++) if (x <= P[i][0]) { const a = P[i - 1], b = P[i]; return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]); } return 0; };
+let fishN = 0;
+function fishSVG(sp, w = 96, sil = false) {
+  const a = sp.art, h = a.h, id = 'fh' + fishN++, yt = x => 40 - h * prof(x), yb = x => 40 + h * 1.05 * prof(x), r1 = v => Math.round(v * 10) / 10;
+  const body = `M6 40C28 ${r1(40 - h * .8)} 70 ${40 - h} 112 ${r1(40 - h * .6)}C135 ${r1(40 - h * .3)} 150 38 162 38L162 42C150 42 135 ${r1(40 + h * .35)} 112 ${r1(40 + h * .65)}C70 ${r1(40 + h * 1.05)} 28 ${r1(40 + h * .85)} 6 40Z`;
+  const tail = `M158 40L192 ${40 - a.t}Q183 40 192 ${40 + a.t}Z`, dx = a.dx || 88, dw = a.f > 14 ? 36 : 22;
+  const dors = `M${dx - dw / 2} ${r1(yt(dx - dw / 2))}Q${dx} ${r1(yt(dx) - a.f * 1.7)} ${dx + dw / 2} ${r1(yt(dx + dw / 2))}Z`;
+  const anal = `M118 ${r1(yb(118))}Q130 ${r1(yb(130) + 9)} 146 ${r1(yb(146))}Z`, pelv = `M72 ${r1(yb(72))}l12 9l-3-9Z`;
+  if (sil) return `<svg viewBox="-10 0 210 80" width="${w}" aria-hidden="true" fill="currentColor"><path d="${body}"/><path d="${tail}"/><path d="${dors}"/><path d="${anal}"/></svg>`;
+  const dk = a.dark || '#2E3426'; let pat = '';
+  if (a.pat === 'bands') pat = [44, 60, 76, 92, 108, 124].map(x => `<rect x="${x}" y="0" width="7" height="80" fill="${dk}" opacity=".3" transform="skewX(-8)"/>`).join('');
+  else if (a.pat === 'spots' || a.pat === 'stripe') pat = (a.pat === 'stripe' ? '<rect y="37" width="200" height="6" fill="#E9A4B0" opacity=".85"/>' : '') + Array.from({ length: 16 }, (_, i) => `<circle cx="${r1(30 + ((.5 + i * .7549) % 1) * 112)}" cy="${r1(40 - h * .6 + ((.5 + i * .5698) % 1) * h * 1.15)}" r="${2 + (i % 3) * .5}" fill="${dk}" opacity=".4"/>`).join('');
+  else if (a.pat === 'mottled') pat = Array.from({ length: 14 }, (_, i) => `<ellipse cx="${r1(24 + ((.5 + i * .7549) % 1) * 130)}" cy="${r1(40 - h * .6 + ((.5 + i * .5698) % 1) * h * 1.2)}" rx="${5 + i % 3 * 2}" ry="${3 + i % 2 * 2}" fill="#8A958C" opacity=".35"/>`).join('');
+  const bar = a.barbels ? '<path d="M8 42q-6 4-8 9M10 43q-5 6-5 12" stroke="#5A4A2A" stroke-width="1.4" fill="none"/>' : a.whiskers ? '<path d="M8 40q-8 2-14 8M9 43q-6 8-12 12M7 38q-8-4-12-10" stroke="#2F3B35" stroke-width="1.6" fill="none"/>' : '';
+  return `<svg viewBox="-10 0 210 80" width="${w}" aria-hidden="true"><defs><linearGradient id="g${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a.back}"/><stop offset=".5" stop-color="${a.side}"/><stop offset=".8" stop-color="${a.belly}"/></linearGradient><clipPath id="c${id}"><path d="${body}"/></clipPath></defs>${bar}<path d="${tail}" fill="${a.fin}"/><path d="${dors}" fill="${a.fin}"/><path d="${anal}" fill="${a.fin}"/><path d="${pelv}" fill="${a.fin}"/><path d="${body}" fill="url(#g${id})"/><g clip-path="url(#c${id})">${pat}</g><path d="M44 ${r1(40 - h * .8)}Q38 40 44 ${r1(40 + h * .8)}" stroke="#0003" stroke-width="1.5" fill="none"/><circle cx="22" cy="${r1(40 - h * .25)}" r="3.6" fill="${a.eye || '#fff'}"/><circle cx="22.6" cy="${r1(40 - h * .25)}" r="1.9" fill="#1D2B22"/></svg>`;
+}
+const MEDALS = ['', 'Bronze', 'Silver', 'Gold', 'Legendary'], MCOL = ['', '#B87333', '#A8B0B8', '#E3B341', '#1FA37A'];
+const medalSVG = (l, s = 22) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" role="img" aria-label="${MEDALS[l]} medal"><circle cx="12" cy="12" r="10" fill="${MCOL[l]}" stroke="#0003"/><path d="M12 6.5l1.7 3.5 3.8.5-2.8 2.6.7 3.8-3.4-1.9-3.4 1.9.7-3.8L6.5 10.5l3.8-.5z" fill="#fff" opacity=".92"/></svg>`;
+function speciesStats(list) {
+  const o = {};
+  (list || []).forEach(e => { const sp = matchSpecies(e.species); if (!sp) return; const s = o[sp.k] || (o[sp.k] = { n: 0, best: 0, sp }); s.n++; s.best = Math.max(s.best, +e.len || 0); });
+  Object.values(o).forEach(s => { const m = s.sp.m; s.level = s.best >= m[2] ? 4 : s.best >= m[1] ? 3 : s.best >= m[0] ? 2 : 1; });
+  return o;
+}
+// catch form: species picker, size stepper, automatic conditions
+function renderPicker() {
+  const st = speciesStats(logs), cur = matchSpecies($('#lgsp1').value);
+  $('#lgspg').innerHTML = [...SPECIES].sort((a, b) => ((st[b.k] || {}).n || 0) - ((st[a.k] || {}).n || 0)).map(s => `<button type="button" class="spt" data-sp="${s.k}" aria-pressed="${!!cur && cur.k === s.k}">${fishSVG(s, 64)}<span>${esc(s.en)}</span></button>`).join('');
+}
+$('#lgspg').addEventListener('click', e => { const b = e.target.closest('[data-sp]'); if (!b) return; $('#lgsp1').value = SPECIES.find(x => x.k === b.dataset.sp).en; renderPicker(); });
+$('#lgsp1').addEventListener('input', renderPicker);
+function renderCond() {
+  const ts = $('#lgdt').value ? new Date($('#lgdt').value).getTime() : Date.now(), wx = (draft && draft.wx) || condNow(ts);
+  const chips = [wx.t != null && wx.t + '° ' + (wx.c || ''), wx.p && wx.p + ' hPa', wx.moon].filter(Boolean);
+  $('#lgcond').innerHTML = chips.map(t => `<i class="hpill hc-b">${esc(t.trim())}</i>`).join('');
+}
+$('#lgdt').addEventListener('change', renderCond);
+const stepLen = d => { const el = $('#lgl'); el.value = Math.max(0, Math.round(((+el.value || 0) + d) * 10) / 10); };
+$('#lgMinus').onclick = () => stepLen(-1); $('#lgPlus').onclick = () => stepLen(1);
+$('#lgcamb').onclick = () => $('#lgcam').click();
+// my species screen
+async function openDex() { await refreshLogs(); renderDex(); }
+function renderDex() {
+  const st = speciesStats(logs), have = Object.keys(st).length;
+  $('#dexSub').textContent = `${have} of ${SPECIES.length} species`;
+  $('#dexg').innerHTML = SPECIES.map(s => { const x = st[s.k]; return `<button class="dext${x ? '' : ' lock'}" data-sp="${s.k}">${x ? `<span class="mdl">${medalSVG(x.level, 22)}</span>` : ''}${fishSVG(s, 92, !x)}<b>${x ? esc(s.en) : '???'}</b><small>${x ? (x.best ? x.best + ' cm best' : x.n + ' caught') : 'Not caught yet'}</small></button>`; }).join('');
+}
+$('#dexg').addEventListener('click', e => { const b = e.target.closest('[data-sp]'); if (b) openSpecies(b.dataset.sp); });
+function openSpecies(k) {
+  const sp = SPECIES.find(x => x.k === k), x = speciesStats(logs)[k], lv = x ? x.level : 0;
+  $('#dxT').textContent = sp.en + ' · ' + sp.ro; $('#dxS').textContent = sp.la; $('#dxArt').innerHTML = fishSVG(sp, 230, !x);
+  const rows = [['First catch', x ? 'Caught ' + x.n + (x.n > 1 ? ' times' : ' time') : 'Catch one to unlock'], ['Good size', sp.m[0] + ' cm or more'], ['Trophy', sp.m[1] + ' cm or more'], ['Legendary', sp.m[2] + ' cm or more']];
+  $('#dxL').innerHTML = rows.map((r, i) => `<div class="lr${lv > i ? ' on' : ''}">${medalSVG(i + 1, 26)}<span style="flex:1"><b>${MEDALS[i + 1]} · ${r[0]}</b><br><small>${r[1]}</small></span></div>`).join('') + (x && x.best ? `<p class="note" style="margin-top:10px">Your best: ${x.best} cm</p>` : '');
+  openDlg($('#dexD'));
+}
+$('#dxX').onclick = () => closeDlg($('#dexD'));
+function celebrate(before, after, e) {
+  const sp = matchSpecies(e.species); if (!sp) return;
+  const b = before[sp.k], a = after[sp.k]; if (!a || (b && a.level <= b.level)) return;
+  $('#mdArt').innerHTML = fishSVG(sp, 220); $('#mdMedal').innerHTML = medalSVG(a.level, 46);
+  $('#mdT').textContent = !b ? 'New species!' : a.level === 4 ? 'Legendary catch!' : a.level === 3 ? 'Gold medal!' : 'Silver medal!';
+  $('#mdS').textContent = sp.en + (e.len ? ' · ' + e.len + ' cm' : '') + ' · ' + MEDALS[a.level];
+  openDlg($('#medalD'));
+}
+$('#mdX').onclick = () => closeDlg($('#medalD'));
+
 // motion: staggered pop-ins, count-ups, circle reveal
 const reduceMotion = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; } })();
 let lastTap = null; document.addEventListener('pointerdown', e => { lastTap = [e.clientX, e.clientY]; }, true);
-const POPS = { today: '.hduo>button,.hh,.hhr,.hsg>*,.hqa,#hckCard,.hspc', wx: '.sheet>.row,#details .d,.sheet>section', ins: '.per,#instats>*,#viewIns>section', prof: '#viewProf>.card,#viewProf .th', feed: '#viewFeed .card', pack: '#viewPack .card,#viewPack .it', wild: '#wlist .wc', log: '#lglist .card,#viewLog .sc2' };
+const POPS = { today: '.hduo>button,.hh,.hhr,.hsg>*,.hqa,#hckCard,.hspc', wx: '.sheet>.row,#details .d,.sheet>section', ins: '.per,#instats>*,#viewIns>section', prof: '#viewProf>.card,#viewProf .th', feed: '#viewFeed .card', pack: '#viewPack .card,#viewPack .it', wild: '#wlist .wc', log: '#lglist .card,#viewLog .sc2', dex: '#dexg .dext' };
 function stagger(el, v) {
   if (reduceMotion || !POPS[v]) return; let n = 0;
   el.querySelectorAll(POPS[v]).forEach(e => { e.style.setProperty('--i', Math.min(n++, 16)); e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); });
@@ -1280,16 +1415,16 @@ function enter(v) {
   const el = $(VIEWS[v]); if (!el || el.hidden) return;
   el.classList.remove('rev', 'swp'); void el.offsetWidth;
   if (!reduceMotion) {
-    if (['wx', 'pack', 'wild', 'log'].includes(v) && lastTap) { el.style.setProperty('--cx', lastTap[0] + 'px'); el.style.setProperty('--cy', lastTap[1] + 'px'); el.classList.add('rev'); } else el.classList.add('swp');
+    if (['wx', 'pack', 'wild', 'log', 'dex'].includes(v) && lastTap) { el.style.setProperty('--cx', lastTap[0] + 'px'); el.style.setProperty('--cy', lastTap[1] + 'px'); el.classList.add('rev'); } else el.classList.add('swp');
     el.querySelectorAll('.scene').forEach(sc => { sc.classList.remove('play'); void sc.offsetWidth; sc.classList.add('play'); });
   }
   stagger(el, v); animateCounts(el);
 }
 
 // tabs and sub-screens
-const VIEWS = { today: '#viewToday', wx: '#viewWx', map: '#viewMap', ins: '#viewIns', log: '#viewLog', feed: '#viewFeed', prof: '#viewProf', pack: '#viewPack', wild: '#viewWild' };
-const HASH = { wx: 'weather', map: 'spots', ins: 'insights', log: 'log', feed: 'feed', prof: 'profile', pack: 'packing', wild: 'wildlife' };
-const TABOF = { today: 'today', wx: 'today', pack: 'today', wild: 'today', map: 'map', ins: 'ins', log: 'ins', feed: 'feed', prof: 'prof' };
+const VIEWS = { today: '#viewToday', wx: '#viewWx', map: '#viewMap', ins: '#viewIns', log: '#viewLog', feed: '#viewFeed', prof: '#viewProf', pack: '#viewPack', wild: '#viewWild', dex: '#viewDex' };
+const HASH = { wx: 'weather', map: 'spots', ins: 'insights', log: 'log', feed: 'feed', prof: 'profile', pack: 'packing', wild: 'wildlife', dex: 'species' };
+const TABOF = { today: 'today', wx: 'today', pack: 'today', wild: 'today', map: 'map', ins: 'ins', log: 'ins', feed: 'feed', prof: 'prof', dex: 'ins' };
 let curView = 'today', entered = false;
 function show(v) {
   curView = v;
@@ -1300,6 +1435,7 @@ function show(v) {
   if (v === 'log') renderLog();
   if (v === 'ins') renderIns();
   if (v === 'prof') renderProf();
+  if (v === 'dex') openDex();
   history.replaceState(null, '', v === 'today' ? location.pathname : '#' + HASH[v]); scrollTo(0, 0);
   enter(v);
 }
