@@ -7,8 +7,8 @@
 <script>(function(){try{document.documentElement.dataset.theme=localStorage.getItem('night')==='1'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}})()</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Trail &amp; Water</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌲</text></svg>">
+<title>Reely</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎣</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
@@ -357,6 +357,41 @@ dialog{background:var(--card);box-shadow:0 24px 60px rgba(0,0,0,.35)}
 .dext .mdl{position:absolute;top:8px;right:8px}
 .ladder .lr{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);opacity:.45}.ladder .lr.on{opacity:1}
 .ladder small{color:var(--mute);font-size:13px}
+/* ===== feed ===== */
+#viewFeed{padding:calc(22px + env(safe-area-inset-top,0px)) 20px 0}
+.fform{display:block}.fform label{display:block;margin-top:12px}.fform small{display:block;color:var(--mute);font-size:13px;margin-bottom:5px}
+.fform input,#fcT{display:block;width:100%;height:48px;border-radius:14px;border:0;background:var(--bg);color:var(--ink);padding:0 14px;font:inherit;font-size:16px}
+#fcT{height:auto;min-height:96px;padding:12px 14px;resize:vertical;margin-top:14px}
+.fform .pri{width:100%;margin-top:18px}
+.ferr{margin:12px 0 0;color:#B3402A;font-size:14px;font-weight:600}
+:root[data-theme=dark] .ferr{color:#F0917C}
+.fp{padding:14px}
+.fhd{display:flex;align-items:center;gap:10px}.fhd .av{width:40px;height:40px;font-size:16px;color:#fff}
+.fhd>span:nth-child(2){flex:1;min-width:0}.fhd b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis}.fhd small{color:var(--mute);font-size:13px}
+.fdel{background:none;border:0;color:var(--mute);min-width:44px;min-height:44px;font:700 13px var(--sans);margin:-6px -6px -6px 0;flex:none}
+.fdel.arm{color:#B3402A}:root[data-theme=dark] .fdel.arm{color:#F0917C}
+.fph{display:grid;gap:4px;margin-top:12px;border-radius:16px;overflow:hidden}
+.fph.n2,.fph.n3,.fph.n4{grid-template-columns:1fr 1fr}.fph.n3 button:first-child{grid-column:1/3}
+.fph button{padding:0;border:0;background:var(--bg);display:block;min-width:0}
+.fph img{display:block;width:100%;aspect-ratio:1;object-fit:cover}.fph.n1 img,.fph.n3 button:first-child img{aspect-ratio:4/3}
+.fcat{display:flex;align-items:center;gap:12px;margin-top:12px;padding:8px 12px;border-radius:14px;background:var(--bg)}
+.fcat>svg{flex:none}.fcat span{flex:1;min-width:0}.fcat b{display:block;font-size:15px}.fcat small{display:block;color:var(--mute);font-size:13px}
+.ftx{margin:12px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45}
+.fac{display:flex;gap:4px;margin:8px 0 -6px -10px}
+.fac button{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 10px;border:0;background:none;color:var(--mute);font:700 14px var(--sans)}
+.fac [aria-pressed=true]{color:#D2452F}.fac [aria-pressed=true] svg{fill:currentColor}
+@keyframes hbeat{40%{transform:scale(1.35)}}.fac .beat svg{animation:hbeat .35s ease-out}
+.fcm{margin-top:10px;padding-top:4px;border-top:1px solid var(--line)}
+.fc1{display:flex;align-items:flex-start;gap:8px;padding:8px 0;font-size:15px}.fc1 p{margin:0;flex:1;min-width:0;overflow-wrap:anywhere;white-space:pre-wrap}.fc1 small{color:var(--mute);font-size:12px;margin-left:6px;white-space:nowrap}
+.fcf{display:flex;gap:8px;margin-top:6px}.fcf input{flex:1;min-width:0;height:44px;border:0;border-radius:22px;background:var(--bg);color:var(--ink);padding:0 16px;font:inherit;font-size:16px}
+.fcf button{min-height:44px;padding:0 18px}
+.fpick{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}
+.fpick button{flex:none;width:112px;border:0;border-radius:14px;background:var(--bg);color:var(--ink);padding:8px;font:inherit;text-align:left}
+.fpick .im{display:grid;place-items:center;height:64px;border-radius:10px;overflow:hidden}.fpick img{width:100%;height:100%;object-fit:cover}
+.fpick b{display:block;font-size:13px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fpick small{color:var(--mute);font-size:12px}
+.fchk{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px}.fchk input{width:22px;height:22px;margin:0;accent-color:var(--leaf)}
+.shr{margin-top:4px;min-height:44px}
+@media (prefers-reduced-motion:reduce){.fac .beat svg{animation:none}}
 </style>
 
 </head>
@@ -499,6 +534,8 @@ dialog{background:var(--card);box-shadow:0 24px 60px rgba(0,0,0,.35)}
   <section class="card pf"><span class="av" id="pfav">A</span><label class="fl2"><small>Your name</small><input id="pname" type="text" maxlength="24" placeholder="Angler" autocomplete="off"></label></section>
   <p class="k" style="margin:22px 0 10px">Places</p>
   <button class="card pfb" id="pfplaces" style="margin-top:0">Saved places</button>
+  <p class="k" style="margin:22px 0 10px">Account</p>
+  <section class="card pf" id="pfAcc" style="margin-top:0"></section>
   <p class="k" style="margin:22px 0 10px">Log backup</p>
   <div style="display:flex;gap:10px"><button class="ghost" id="lgex" style="margin:0;flex:1">Export</button><button class="ghost" id="lgim" style="margin:0;flex:1">Import</button></div>
   <input type="file" id="lgfile" accept="application/json,.json" hidden>
@@ -506,8 +543,24 @@ dialog{background:var(--card);box-shadow:0 24px 60px rgba(0,0,0,.35)}
   <p class="note" style="margin-top:22px">Weather: Open-Meteo · Wildlife: iNaturalist · Maps: OpenStreetMap</p>
 </div>
 <div id="viewFeed" hidden>
-  <h1>Feed</h1>
-  <section class="card emptyc"><span class="hico hc-g"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span><b>Feed is coming soon</b><small>Posts and photos from you and your friends will show up here.</small></span></section>
+  <div id="fOut" hidden>
+    <h1>Feed</h1><p class="sub">Catches and photos from your friends</p>
+    <div class="per" id="fMode" role="group" aria-label="Account"><button data-m="login" aria-pressed="true">Log in</button><button data-m="reg" aria-pressed="false">Sign up</button></div>
+    <form class="card fform" id="fForm">
+      <label style="margin-top:0"><small>Name</small><input id="fN" type="text" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+      <label><small id="fPl">Password</small><input id="fP" type="password" maxlength="100" autocomplete="current-password" required></label>
+      <label id="fIl" hidden><small>Invite code</small><input id="fI" type="text" maxlength="20" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+      <p class="ferr" id="fErr" role="alert" hidden></p>
+      <button class="pri" id="fGo" type="submit">Log in</button>
+    </form>
+    <p class="note" id="fHint" style="margin-top:12px"></p>
+  </div>
+  <div id="fIn" hidden>
+    <div class="row" style="align-items:center"><h1>Feed</h1><span style="display:flex;gap:8px"><button class="ib" id="fRe" style="width:44px;height:44px" aria-label="Refresh"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6"/><path d="M20 5v6h-6"/></svg></button><button class="logb" id="fNew"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New post</button></span></div>
+    <p class="note" id="fSt" role="status" style="margin-top:14px" hidden></p>
+    <div id="fList"></div>
+    <button class="ghost" id="fMore" style="width:100%" hidden>Show older posts</button>
+  </div>
 </div>
 <div id="viewDex" hidden>
   <div class="sh"><button class="ib" data-back="ins" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>My species</h1></div>
@@ -561,6 +614,17 @@ dialog{background:var(--card);box-shadow:0 24px 60px rgba(0,0,0,.35)}
   <p class="k" style="margin:18px 0 8px">Notes</p>
   <div class="add" style="margin:0"><textarea id="lgnt" maxlength="600" aria-label="Notes"></textarea></div>
   <div style="display:flex;gap:10px;margin-top:20px"><button class="ghost danger" id="lgdel" style="margin:0;flex:1" hidden>Delete</button><button class="pri" id="lgsave" style="flex:1">Save</button></div>
+</div></dialog>
+<dialog id="fcD" aria-label="New post"><div class="dlg">
+  <div class="dh"><h2>New post</h2><button id="fcX" class="ib" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <textarea id="fcT" maxlength="800" placeholder="How was the fishing?" aria-label="Post text"></textarea>
+  <div id="fcC"></div>
+  <div class="lgp" id="fcPre"></div>
+  <div class="photoBtns"><button type="button" class="photoBtn" id="fcCam"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Take a photo</span></button><button type="button" class="photoBtn" id="fcGal"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M5 18l5-5 4 3 3-3 3 3"/></svg><span>From gallery</span></button></div>
+  <input type="file" id="fcF" accept="image/*" multiple hidden><input type="file" id="fcF2" accept="image/*" capture="environment" hidden>
+  <div id="fcPw"><p class="k" style="margin:18px 0 8px">Share a catch</p><div class="fpick" id="fcPick"></div></div>
+  <p class="ferr" id="fcE" role="alert" hidden></p>
+  <button class="pri" id="fcGo" style="width:100%;margin-top:18px">Post</button>
 </div></dialog>
 <dialog id="pv" aria-label="Photos"><div class="dlg">
   <div class="dh"><span id="pvc" class="wl"></span><button id="pvx" class="ib" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -1065,7 +1129,7 @@ async function renderLog() {
     const size = [e.len && e.len + ' cm', e.wt && e.wt + ' kg', e.bait].filter(Boolean).join(' · ');
     const wx = e.wx ? [e.wx.t != null && e.wx.t + '°', e.wx.p && e.wx.p + ' hPa', e.wx.c, e.wx.moon].filter(Boolean).join(' · ') : '';
     const ph = (e.photos || []).length ? '<div class="lph">' + e.photos.slice(0, 4).map((p, i) => `<button type="button" class="pbtn" data-pv="${e.id}" data-n="${i}" aria-label="Open photo ${i + 1}"><img class="lpic" src="${url(p.thumb)}" alt="" loading="lazy"></button>`).join('') + '</div>' : '';
-    return `<article class="card le">${ph}<button type="button" class="lbody" data-edit="${e.id}"><b class="wn">${esc(e.species || 'Trip note')}</b><span class="wl">${esc(when + (e.place ? ' · ' + e.place : ''))}</span>${size ? `<span class="wt">${esc(size)}</span>` : ''}${wx ? `<span class="wl">${esc(wx)}</span>` : ''}${e.note ? `<span class="ln">${esc(e.note)}</span>` : ''}</button></article>`;
+    return `<article class="card le">${ph}<button type="button" class="lbody" data-edit="${e.id}"><b class="wn">${esc(e.species || 'Trip note')}</b><span class="wl">${esc(when + (e.place ? ' · ' + e.place : ''))}</span>${size ? `<span class="wt">${esc(size)}</span>` : ''}${wx ? `<span class="wl">${esc(wx)}</span>` : ''}${e.note ? `<span class="ln">${esc(e.note)}</span>` : ''}</button><button type="button" class="lnk shr" data-share="${e.id}">Share to feed</button></article>`;
   }).join('') : '<p class="empty">Nothing logged yet</p>';
 }
 function drawDraft() {
@@ -1421,6 +1485,144 @@ function enter(v) {
   stagger(el, v); animateCounts(el);
 }
 
+// ---- feed: accounts, posts, likes and comments (server: api.voicu.fun) ----
+const API = 'https://api.voicu.fun', FMAX = 4;
+let ftok = null, fme = null, fposts = [], fmode = 'login', fopen = {}, fend = false, fbusy = false, fdr = { photos: [], cat: null, spot: false }, fcu = [];
+try { ftok = localStorage.getItem('ftok'); fme = JSON.parse(localStorage.getItem('fme') || 'null'); } catch {}
+if (!ftok || !fme) ftok = fme = null;
+function fauth(t, u) { ftok = t; fme = u; fposts = []; fopen = {}; fend = false; try { if (t) { localStorage.setItem('ftok', t); localStorage.setItem('fme', JSON.stringify(u)); } else { localStorage.removeItem('ftok'); localStorage.removeItem('fme'); } } catch {} }
+async function api(path, method = 'GET', body) {
+  const raw = body instanceof Blob, h = {}, t = ftok, ac = new AbortController(), tmr = setTimeout(() => ac.abort(), raw ? 60000 : 20000); let r, j = {};
+  if (t) h.Authorization = 'Bearer ' + t;
+  if (body) h['Content-Type'] = raw ? 'image/jpeg' : 'application/json';
+  try { r = await fetch(API + path, { method, headers: h, body: body ? (raw ? body : JSON.stringify(body)) : undefined, signal: ac.signal }); try { j = await r.json(); } catch {} }
+  catch { throw new Error('Can’t reach the feed. Check your connection and try again.'); }
+  finally { clearTimeout(tmr); }
+  if (r.status === 401 && t && t === ftok) { fauth(null, null); fHintMsg = 'Please log in again.'; closeDlg($('#fcD')); renderFeed(); renderAcc(); }
+  if (!r.ok) throw new Error(j.error || 'Something went wrong. Try again.');
+  return j;
+}
+let fHintMsg = '';
+const fago = ts => { const s = Math.max(0, (Date.now() - ts) / 1000); return s < 60 ? 'just now' : s < 3600 ? Math.floor(s / 60) + ' min ago' : s < 86400 ? Math.floor(s / 3600) + ' h ago' : s < 604800 ? Math.floor(s / 86400) + (s < 172800 ? ' day ago' : ' days ago') : new Date(ts).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }); };
+const fcol = n => ['#1E5F44', '#1A5FA0', '#9A5113', '#7A4B22', '#6A4FA3', '#A33F5B'][[...n.toLowerCase()].reduce((a, c) => a + c.charCodeAt(0), 0) % 6];
+const fimg = (id, t) => `${API}/img/${id}${t ? '_t' : ''}.jpg`;
+const fsvg = p => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const FHEART = fsvg('<path d="M12 20S4 15 4 9a4 4 0 0 1 8-1.5A4 4 0 0 1 20 9c0 6-8 11-8 11z"/>'), FTALK = fsvg('<path d="M4 5h16v11H9l-5 4z"/>');
+// a shared catch travels as the first lines of the post: "🐟 Carp · 62 cm" and, if wanted, "📍 Lake"
+function fparse(b) { const l = b.split('\n'), o = {}; if (l[0].startsWith('🐟 ')) { o.cat = l.shift().slice(3); if (l[0] && l[0].startsWith('📍 ')) o.spot = l.shift().slice(3); } o.text = l.join('\n').trim(); return o; }
+function fcatHTML(cat, spot, extra = '') { const p = cat.split(' · '), sp = matchSpecies(p[0]); return `<div class="fcat">${sp ? fishSVG(sp, 76) : ''}<span><b>${esc(p[0])}</b>${p.length > 1 ? `<small>${esc(p.slice(1).join(' · '))}</small>` : ''}${spot ? `<small>${esc(spot)}</small>` : ''}</span>${extra}</div>`; }
+function fcmHTML(p) {
+  const c = fopen[p.id]; if (!c) return '';
+  return `<div class="fcm">${c.err ? `<p class="ferr">${esc(c.err)}</p>` : ''}${!c.list ? (c.err ? '' : '<p class="note" style="padding:8px 0">Loading…</p>') : c.list.map(x => `<div class="fc1"><p><b>${esc(x.user.name)}</b> ${esc(x.body)}<small>${fago(x.created)}</small></p>${x.user.id === fme.id || fme.admin ? `<button class="fdel" data-fcdel="${x.id}">Delete</button>` : ''}</div>`).join('')}<form class="fcf"><input type="text" maxlength="500" placeholder="Add a comment" aria-label="Add a comment" value="${esc(c.draft || '')}"><button class="pri" type="submit">Send</button></form></div>`;
+}
+function fpostHTML(p) {
+  const x = fparse(p.body), n = p.photos.length;
+  return `<div class="fhd"><span class="av" style="background:${fcol(p.user.name)}" aria-hidden="true">${esc(p.user.name[0].toUpperCase())}</span><span><b>${esc(p.user.name)}</b><small>${fago(p.created)}</small></span>${p.user.id === fme.id || fme.admin ? '<button class="fdel" data-fdel>Delete</button>' : ''}</div>`
+    + (n ? `<div class="fph n${n}">${p.photos.map((id, i) => `<button data-fpv="${i}" aria-label="Open photo ${i + 1}"><img src="${fimg(id, 1)}" alt="Photo by ${esc(p.user.name)}" loading="lazy"></button>`).join('')}</div>` : '')
+    + (x.cat ? fcatHTML(x.cat, x.spot) : '') + (x.text ? `<p class="ftx">${esc(x.text)}</p>` : '')
+    + `<div class="fac"><button data-flike aria-pressed="${p.liked}" aria-label="Like, ${p.likes}">${FHEART}${p.likes || ''}</button><button data-ftalk aria-expanded="${!!fopen[p.id]}" aria-label="Comments, ${p.comments}">${FTALK}${p.comments || ''}</button></div>` + fcmHTML(p);
+}
+const fcard = id => $(`#fList [data-post="${id}"]`);
+function fdraw(p) { const el = fcard(p.id); if (el) { const i = el.querySelector('.fcf input'); if (i && fopen[p.id]) fopen[p.id].draft = i.value; el.innerHTML = fpostHTML(p); } }
+const fstat = t => { $('#fSt').textContent = t; $('#fSt').hidden = !t; };
+function renderFeed() {
+  $('#fOut').hidden = !!ftok; $('#fIn').hidden = !ftok;
+  if (!ftok) { const reg = fmode === 'reg'; document.querySelectorAll('#fMode button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === fmode)); $('#fIl').hidden = !reg; $('#fI').required = reg; $('#fP').autocomplete = reg ? 'new-password' : 'current-password'; $('#fPl').textContent = reg ? 'Password (at least 8 characters)' : 'Password'; $('#fGo').textContent = reg ? 'Create account' : 'Log in'; $('#fHint').textContent = fHintMsg || (reg ? 'You need an invite code from a friend. Your log stays on this phone unless you share a catch.' : 'Forgot your password? Ask whoever invited you to reset it.'); $('#fErr').hidden = true; $('#fList').innerHTML = ''; return; }
+  $('#fList').innerHTML = fposts.map(p => `<article class="card fp" data-post="${p.id}">${fpostHTML(p)}</article>`).join('');
+  $('#fMore').hidden = fend || !fposts.length;
+}
+async function loadFeed(older) {
+  if (!ftok || fbusy) return; const t = ftok; fbusy = true; $('#fMore').disabled = true; if (!fposts.length) fstat('Loading…');
+  try {
+    const r = await api('/api/posts?limit=20' + (older && fposts.length ? '&before=' + fposts[fposts.length - 1].id : '')); if (t !== ftok) return;
+    const had = new Set(fposts.map(p => p.id));
+    fposts = older ? [...fposts, ...r.posts.filter(p => !had.has(p.id))] : r.posts; fend = r.posts.length < 20;
+    if (!older) fopen = {}; fstat(fposts.length ? '' : 'No posts yet. Share the first one!'); renderFeed(); if (!older && curView === 'feed' && r.posts.some(p => !had.has(p.id))) stagger($('#viewFeed'), 'feed');
+  } catch (e) { if (ftok) fstat(e.message); } finally { fbusy = false; $('#fMore').disabled = false; }
+}
+function openFeed() { renderFeed(); if (!$('#fList input:focus')) loadFeed(); }
+$('#fMode').onclick = e => { const b = e.target.closest('[data-m]'); if (b) { fmode = b.dataset.m; fHintMsg = ''; renderFeed(); } };
+$('#fForm').onsubmit = async e => {
+  e.preventDefault(); const reg = fmode === 'reg', b = $('#fGo'), er = $('#fErr'); er.hidden = true; b.disabled = true; b.textContent = 'One moment…';
+  try { const r = await api(reg ? '/api/register' : '/api/login', 'POST', { name: $('#fN').value.trim(), password: $('#fP').value, invite: $('#fI').value.trim() }); fauth(r.token, r.user); $('#fForm').reset(); fHintMsg = ''; renderFeed(); renderAcc(); loadFeed(); if (fdr.cat) openPost(); }
+  catch (x) { er.textContent = x.message; er.hidden = false; } finally { b.disabled = false; b.textContent = fmode === 'reg' ? 'Create account' : 'Log in'; }
+};
+$('#fRe').onclick = () => loadFeed(); $('#fMore').onclick = () => loadFeed(true);
+function farm(b) { if (b.classList.contains('arm')) return true; b.classList.add('arm'); b.textContent = 'Tap again'; setTimeout(() => { b.classList.remove('arm'); b.textContent = 'Delete'; }, 3000); return false; }
+$('#fList').addEventListener('click', async e => {
+  const el = e.target.closest('[data-post]'), b = e.target.closest('button'); if (!el || !b) return; const p = fposts.find(x => x.id == el.dataset.post); if (!p) return;
+  const recount = n => p.comments = Math.max(0, p.comments + n);
+  try {
+    if ('fpv' in b.dataset) openImgs(p.photos.map(i => fimg(i)), +b.dataset.fpv);
+    else if ('flike' in b.dataset) {
+      if (p.lb) return; p.lb = 1; const o = [p.liked, p.likes]; p.liked = !p.liked; p.likes += p.liked ? 1 : -1; fdraw(p); if (p.liked) el.querySelector('[data-flike]').classList.add('beat');
+      try { const r = await api(`/api/posts/${p.id}/like`, 'POST'); p.liked = r.liked; p.likes = r.likes; } catch (x) { [p.liked, p.likes] = o; throw x; } finally { p.lb = 0; if (ftok) { const h = el.querySelector('[data-flike]'); if (h && (h.getAttribute('aria-pressed') !== String(p.liked) || h.textContent !== String(p.likes || ''))) fdraw(p); } }
+    }
+    else if ('ftalk' in b.dataset) {
+      if (fopen[p.id]) { delete fopen[p.id]; return fdraw(p); }
+      const c = fopen[p.id] = {}; fdraw(p);
+      try { c.list = (await api(`/api/posts/${p.id}/comments`)).comments; p.comments = c.list.length; } catch (x) { c.err = x.message; } if (ftok) fdraw(p);
+    }
+    else if ('fdel' in b.dataset) { if (farm(b)) { await api('/api/posts/' + p.id, 'DELETE'); fposts = fposts.filter(x => x !== p); el.remove(); if (!fposts.length) loadFeed(); } }
+    else if ('fcdel' in b.dataset) { if (farm(b)) { await api('/api/comments/' + b.dataset.fcdel, 'DELETE'); const c = fopen[p.id]; if (c) c.list = c.list.filter(x => x.id != b.dataset.fcdel); recount(-1); fdraw(p); } }
+  } catch (x) { if (ftok) { fstat(x.message); $('#fSt').scrollIntoView({ block: 'center' }); } }
+});
+$('#fList').addEventListener('submit', async e => {
+  e.preventDefault(); const p = fposts.find(x => x.id == e.target.closest('[data-post]').dataset.post), i = e.target.querySelector('input'), b = e.target.querySelector('button'), t = i.value.trim(), c = p && fopen[p.id]; if (!t || !c) return;
+  b.disabled = true; c.err = '';
+  try { const r = await api(`/api/posts/${p.id}/comments`, 'POST', { body: t }); c.list = [...(c.list || []), r.comment]; p.comments++; i.value = ''; } catch (x) { c.err = x.message; }
+  if (ftok) fdraw(p);
+});
+function openImgs(urls, n) {
+  pvu = urls; $('#pvs').innerHTML = urls.map((u, i) => `<img src="${u}" alt="Photo ${i + 1} of ${urls.length}">`).join('');
+  $('#pvc').textContent = urls.length > 1 ? (n + 1) + ' / ' + urls.length : ''; openDlg($('#pv')); $('#pvs').scrollLeft = n * $('#pvs').clientWidth;
+}
+// writing a post
+function drawPost() {
+  fcu.forEach(u => URL.revokeObjectURL(u)); fcu = []; const url = b => { const u = URL.createObjectURL(b); fcu.push(u); return u; }, c = fdr.cat;
+  $('#fcPre').innerHTML = fdr.photos.map((p, i) => `<div class="pv1"><img src="${url(p.thumb)}" alt="Photo ${i + 1}"><button type="button" data-frm="${i}" aria-label="Remove photo ${i + 1}">×</button></div>`).join('');
+  $('#fcC').innerHTML = c ? fcatHTML(fcatLine(c), fdr.spot ? c.place : '', '<button type="button" class="fdel" data-fnc>Remove</button>') + (c.place ? `<label class="fchk"><input type="checkbox" id="fcSp"${fdr.spot ? ' checked' : ''}><span>Show the place (${esc(c.place)})</span></label>` : '') : '';
+  $('#fcCam').disabled = $('#fcGal').disabled = fdr.photos.length >= FMAX;
+  const L = logs.filter(e => e.species || (e.photos || []).length).slice(0, 12); $('#fcPw').hidden = !!c || !L.length;
+  $('#fcPick').innerHTML = c ? '' : L.map(e => { const sp = matchSpecies(e.species), ph = (e.photos || [])[0]; return `<button type="button" data-fcat="${e.id}"><span class="im">${ph ? `<img src="${url(ph.thumb)}" alt="">` : sp ? fishSVG(sp, 92) : ''}</span><b>${esc(e.species || 'Trip')}</b><small>${e.len ? esc(e.len) + ' cm' : new Date(e.ts).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}</small></button>`; }).join('');
+}
+const fcatLine = e => [e.species || 'Fishing trip', e.len && e.len + ' cm', e.wt && e.wt + ' kg', e.bait].filter(Boolean).join(' · ');
+function openPost() { $('#fcE').hidden = true; drawPost(); openDlg($('#fcD')); }
+function useCatch(id) { const e = logs.find(x => x.id === id); if (!e) return; if (fdr.cat) fdr.photos = fdr.photos.filter(p => !p.cat); fdr.cat = e; fdr.spot = false; fdr.photos = [...fdr.photos, ...(e.photos || []).map(p => ({ full: p.full, thumb: p.thumb, cat: 1 }))].slice(0, FMAX); }
+$('#fNew').onclick = async () => { try { logs = (await logAll()).sort((a, b) => b.ts - a.ts); } catch {} openPost(); };
+$('#fcX').onclick = () => closeDlg($('#fcD'));
+$('#fcD').addEventListener('click', e => {
+  const r = e.target.closest('[data-frm]'), c = e.target.closest('[data-fcat]'); if (posting) return;
+  if (r) { fdr.photos.splice(+r.dataset.frm, 1); drawPost(); } else if (c) { useCatch(c.dataset.fcat); drawPost(); }
+  else if (e.target.closest('[data-fnc]')) { fdr.cat = null; fdr.photos = fdr.photos.filter(p => !p.cat); drawPost(); }
+});
+$('#fcC').addEventListener('change', e => { if (e.target.id === 'fcSp') { fdr.spot = e.target.checked; drawPost(); $('#fcSp').focus(); } });
+$('#fcGal').onclick = () => $('#fcF').click(); $('#fcCam').onclick = () => $('#fcF2').click();
+$('#fcF').onchange = $('#fcF2').onchange = async e => {
+  const fs = [...e.target.files].slice(0, FMAX - fdr.photos.length), s = $('#fcGal span'); if (!fs.length) return;
+  $('#fcCam').disabled = $('#fcGal').disabled = $('#fcGo').disabled = true; s.textContent = 'Processing…';
+  for (const f of fs) fdr.photos.push({ full: await shrink(f, 1280, .78), thumb: await shrink(f, 640, .72) });
+  s.textContent = 'From gallery'; $('#fcGo').disabled = false; e.target.value = ''; drawPost();
+};
+let posting = false;
+$('#fcGo').onclick = async () => {
+  if (posting) return; const t = $('#fcT').value.trim(), c = fdr.cat, er = $('#fcE'), b = $('#fcGo'); er.hidden = true;
+  if (!t && !c && !fdr.photos.length) { er.textContent = 'Write something or add a photo.'; er.hidden = false; return; }
+  posting = true; b.disabled = true;
+  try {
+    const ids = [];
+    for (const [i, p] of fdr.photos.entries()) { b.textContent = `Sending photo ${i + 1} of ${fdr.photos.length}…`; const { id } = await api('/api/photos', 'POST', p.full); await api(`/api/photos/${id}/thumb`, 'POST', p.thumb); ids.push(id); }
+    b.textContent = 'Posting…';
+    const r = await api('/api/posts', 'POST', { body: [c && '🐟 ' + fcatLine(c), c && fdr.spot && c.place && '📍 ' + c.place, t].filter(Boolean).join('\n'), photos: ids });
+    fposts.unshift(r.post); fdr = { photos: [], cat: null, spot: false }; $('#fcT').value = ''; closeDlg($('#fcD')); fstat(''); renderFeed(); scrollTo(0, 0);
+    const el = fcard(r.post.id); if (el && !reduceMotion) { el.style.setProperty('--i', 0); el.classList.add('pop'); }
+  } catch (x) { er.textContent = x.message; er.hidden = false; } finally { posting = false; b.disabled = false; b.textContent = 'Post'; }
+};
+$('#lglist').addEventListener('click', e => { const s = e.target.closest('[data-share]'); if (!s) return; useCatch(s.dataset.share); show('feed'); if (ftok) openPost(); else { fHintMsg = 'Log in or sign up to share your catch.'; renderFeed(); } });
+// account row on the Profile tab
+function renderAcc() { $('#pfAcc').innerHTML = ftok ? `<span style="flex:1;min-width:0"><b style="display:block">${esc(fme.name)}</b><small style="color:var(--mute)">Feed account</small></span><button class="ghost" id="fOutB" style="margin:0">Log out</button>` : '<span style="flex:1">Not logged in to the Feed</span><button class="ghost" data-to="feed" style="margin:0">Log in</button>'; }
+$('#pfAcc').addEventListener('click', async e => { if (e.target.id !== 'fOutB') return; e.target.disabled = true; try { await api('/api/logout', 'POST'); } catch {} fauth(null, null); fdr = { photos: [], cat: null, spot: false }; $('#fcT').value = ''; renderAcc(); renderFeed(); });
+
 // tabs and sub-screens
 const VIEWS = { today: '#viewToday', wx: '#viewWx', map: '#viewMap', ins: '#viewIns', log: '#viewLog', feed: '#viewFeed', prof: '#viewProf', pack: '#viewPack', wild: '#viewWild', dex: '#viewDex' };
 const HASH = { wx: 'weather', map: 'spots', ins: 'insights', log: 'log', feed: 'feed', prof: 'profile', pack: 'packing', wild: 'wildlife', dex: 'species' };
@@ -1434,7 +1636,8 @@ function show(v) {
   if (v === 'wild') loadWild();
   if (v === 'log') renderLog();
   if (v === 'ins') renderIns();
-  if (v === 'prof') renderProf();
+  if (v === 'prof') { renderProf(); renderAcc(); }
+  if (v === 'feed') openFeed();
   if (v === 'dex') openDex();
   history.replaceState(null, '', v === 'today' ? location.pathname : '#' + HASH[v]); scrollTo(0, 0);
   enter(v);
