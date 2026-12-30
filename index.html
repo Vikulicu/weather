@@ -8,7 +8,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Reely</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎣</text></svg>">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Reely">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="Weather, fishing score, catch log and a feed for friends.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
@@ -392,6 +397,92 @@ dialog{background:var(--card);box-shadow:0 24px 60px rgba(0,0,0,.35)}
 .fchk{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px}.fchk input{width:22px;height:22px;margin:0;accent-color:var(--leaf)}
 .shr{margin-top:4px;min-height:44px}
 @media (prefers-reduced-motion:reduce){.fac .beat svg{animation:none}}
+/* ===== depth, light and springs ===== */
+:root{--spring:cubic-bezier(.22,1.25,.36,1);--glide:cubic-bezier(.22,.9,.24,1);
+--lift:0 1px 1px rgba(52,44,24,.05),0 3px 6px -1px rgba(52,44,24,.07),0 14px 28px -8px rgba(52,44,24,.17);--press:0 1px 2px rgba(52,44,24,.14);--edge-l:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(90,70,30,.07);--face:linear-gradient(180deg,#fff,#FCF9F3)}
+@supports (transition-timing-function:linear(0,1)){:root{--spring:linear(0,0.029,0.102,0.205,0.323,0.446,0.566,0.677,0.776,0.861,0.93,0.985,1.026,1.054,1.072,1.081,1.084,1.081,1.074,1.065,1.056,1.045,1.035,1.026,1.018,1.011,1.005,1.001,0.998,0.995,0.994,0.993,1)}}
+:root[data-theme=dark]{--lift:0 1px 1px rgba(0,0,0,.35),0 4px 8px -1px rgba(0,0,0,.32),0 18px 34px -8px rgba(0,0,0,.55);--press:0 1px 2px rgba(0,0,0,.6);--edge-l:inset 0 1px 0 rgba(255,255,255,.085),inset 0 -1px 0 rgba(0,0,0,.30);--face:linear-gradient(180deg,#213324,#182619)}
+body::before{background:radial-gradient(130% 60% at 50% 0,color-mix(in srgb,var(--bg),#fff 45%),var(--bg) 70%)}
+:root[data-theme=dark] body::before{background:radial-gradient(130% 60% at 50% 0,#17251A,var(--bg) 70%)}
+.card,.dext,.sc2,#details .d{background:var(--face);box-shadow:var(--edge-l),var(--lift)}
+.ib,.ch,.ghost,.loc,.day,.th,.logb{background:var(--face);box-shadow:var(--edge-l),var(--lift)}
+.sb,.add input,.add select,.add textarea,.fl input{box-shadow:var(--edge-l),var(--lift)}
+.pri,.add button,.ch[aria-pressed=true],.day[aria-current=true]{background:linear-gradient(180deg,color-mix(in srgb,var(--leaf),#fff 15%),color-mix(in srgb,var(--leaf),#000 9%));box-shadow:inset 0 1px 0 rgba(255,255,255,.30),inset 0 -2px 0 rgba(0,0,0,.13),0 2px 4px rgba(20,60,40,.20),0 12px 22px -8px color-mix(in srgb,var(--leaf),transparent 40%)}
+.hico{box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -2px 3px rgba(60,40,10,.08),0 3px 7px -2px rgba(60,40,10,.22)}
+.fform input,#fcT,.fl2 input,.fcf input,.stepper label,#lakeD textarea{box-shadow:inset 0 2px 4px rgba(60,46,20,.09),inset 0 0 0 1px rgba(60,46,20,.05)}
+:root[data-theme=dark] :is(.fform input,#fcT,.fl2 input,.fcf input,.stepper label,#lakeD textarea){box-shadow:inset 0 2px 5px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.04)}
+.bt{box-shadow:inset 0 2px 4px rgba(40,50,40,.20),inset 0 0 0 1px rgba(40,50,40,.05)}
+.bt u{background:linear-gradient(90deg,#256A80,#5FB4CA 38%,#8FD3E3 48%,#3B8CA3 72%,#22647A);border-top:1px solid rgba(255,255,255,.75);transition:height .8s var(--spring)}
+.pbar,.spb i{box-shadow:inset 0 1px 3px rgba(40,50,40,.20)}.pbar div,.spb u,.bars i{box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}.pbar div{transition:width .7s var(--spring)}
+#ring,#gfill{filter:drop-shadow(0 1px 2px rgba(20,60,40,.35))}#ring{transition:stroke-dasharray 1.1s var(--glide)!important}#needle{transition:transform 1s var(--spring)!important}
+/* touch: everything gives a little and springs back */
+button,.card.hsx{-webkit-tap-highlight-color:transparent}
+.ib,.ch,.ghost,.loc,.day,.th,.logb,.pri,.add button,button.card,.dext,.spt,.photoBtn,.hspc,.fpick button,.stepper>button,.fph button{transition:transform .5s var(--spring),box-shadow .25s ease,background-color .2s ease}
+:is(.ib,.ch,.ghost,.loc,.day,.th,.logb,.pri,.add button,.spt,.photoBtn,.stepper>button):active{transform:scale(.94);box-shadow:var(--edge-l),var(--press);transition-duration:.09s}
+:is(button.card,.dext,.hspc,.fpick button):active{transform:scale(.97);box-shadow:var(--edge-l),var(--press);transition-duration:.09s}
+.hqr{transition:background-color .2s,transform .45s var(--spring)}.hqr:active{transform:translateX(4px);transition-duration:.09s}
+.hck input,.it input{transition:transform .45s var(--spring)}.hck input:active,.it input:active{transform:scale(.78)}
+/* scene */
+.scene{will-change:transform}.scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero{background:#7FA6BE}.hero.night{background:#101A30}
+.lk0{animation:lkin 1.5s var(--glide) backwards}.lk1{animation:lkin2 1.5s var(--glide) backwards}
+@keyframes lkin{from{transform:scale(1.10);filter:brightness(1.25)}to{transform:none;filter:none}}
+@keyframes lkin2{from{transform:translateY(16px) scale(1.12);opacity:0}to{transform:none;opacity:1}}
+.gl .wbig{color:#fff;text-shadow:0 1px 2px rgba(6,20,40,.45),0 4px 22px rgba(6,20,40,.42)}
+.gl .hero-wx::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(8,24,46,.34),rgba(8,24,46,0) 58%);pointer-events:none}.gl .hero-wx>*{z-index:1}.gl .hero-wx>.scene{z-index:0}
+.hero .ib,.pillp,.tt,.hero .sb{background:color-mix(in srgb,#fff 80%,transparent);color:#10201A;-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 0 0 1px rgba(255,255,255,.28),0 8px 22px -6px rgba(8,30,50,.38)}
+.hero .sb,.hero .sb input::placeholder{color:#3E4D46}.hero .sb input{color:#10201A}
+:root[data-theme=dark] :is(.hero .ib,.pillp,.tt,.hero .sb){background:rgba(18,30,30,.62);color:#F0EBDD;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.06),0 8px 22px -6px rgba(0,0,0,.6)}
+:root[data-theme=dark] :is(.tt h1,.hero .sb input){color:#F4EFE2}:root[data-theme=dark] .hero .sb,:root[data-theme=dark] .hero .sb input::placeholder{color:#C3CCBE}
+.hspc .lth{display:block;width:210px;height:96px;object-fit:cover;background:#8FB4C6}
+.dext svg,#dxArt svg,#mdArt svg,.fcat>svg{filter:drop-shadow(0 4px 5px rgba(40,34,14,.24))}.dext.lock svg{filter:none}
+/* screens slide the way you travel */
+@keyframes slidein0{from{opacity:0;transform:translateX(calc(var(--dx,0)*34px))}to{opacity:1;transform:none}}
+.swp{animation:slidein0 .42s var(--glide) backwards!important}
+@keyframes popin{from{opacity:0;transform:translateY(26px) scale(.94)}to{opacity:1;transform:none}}
+.pop{animation:popin .62s var(--spring) backwards;animation-delay:calc(var(--i,0)*42ms)}
+/* tab bar */
+.nav{background:color-mix(in srgb,var(--card) 95%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 60%,transparent),0 -10px 30px -6px rgba(40,34,14,.20)}
+:root[data-theme=dark] .nav{box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 -10px 30px -6px rgba(0,0,0,.6)}
+.nav::before{content:"";position:absolute;left:0;top:7px;width:56px;height:32px;border-radius:16px;background:linear-gradient(180deg,color-mix(in srgb,var(--leaf) 13%,transparent),color-mix(in srgb,var(--leaf) 21%,transparent));box-shadow:inset 0 1px 0 rgba(255,255,255,.4);transform:translateX(var(--nx,-80px));transition:transform .62s var(--spring)}
+:root[data-theme=dark] .nav::before{box-shadow:inset 0 1px 0 rgba(255,255,255,.10)}
+.nb{position:relative;gap:6px}.nb svg{transition:transform .55s var(--spring)}.nb[aria-current=page] svg{transform:scale(1.10)}.nb:active svg{transform:scale(.82);transition-duration:.09s}.nb:active{transform:none;box-shadow:none}
+/* dialogs come up as sheets and can be pulled down */
+dialog{background:var(--bg);border-radius:28px;opacity:0;transform:translateY(60px) scale(.97);transition:transform .34s cubic-bezier(.4,0,.7,.2),opacity .24s ease,overlay .34s allow-discrete,display .34s allow-discrete}
+dialog[open]{opacity:1;transform:none;transition:transform .58s var(--spring),opacity .2s ease,overlay .58s allow-discrete,display .58s allow-discrete}
+@starting-style{dialog[open]{opacity:0;transform:translateY(60px) scale(.97)}}
+dialog::backdrop{background:rgba(10,18,14,0);transition:background-color .34s,overlay .34s allow-discrete,display .34s allow-discrete}
+dialog[open]::backdrop{background:rgba(10,18,14,.52)}@starting-style{dialog[open]::backdrop{background:rgba(10,18,14,0)}}
+body:has(dialog[open]){overflow:hidden}
+dialog :is(.photoBtn,.spt,.stepper>button,.fcat,.fpick button){background:var(--card)}dialog :is(#fcT,#lakeD textarea,.stepper label),#lakeD textarea{background:var(--card)}
+@media (max-width:620px){dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:28px 28px 0 0;max-height:92dvh;opacity:1;transform:translateY(102%);padding-bottom:env(safe-area-inset-bottom,0px)}
+@starting-style{dialog[open]{opacity:1;transform:translateY(102%)}}
+dialog .dlg::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:color-mix(in srgb,var(--ink) 20%,transparent);margin:-4px auto 12px}.dh{touch-action:none}
+#medalD{margin:auto;width:min(350px,88vw);border-radius:28px;opacity:0;transform:scale(.7)}#medalD[open]{opacity:1;transform:none}@starting-style{#medalD[open]{opacity:0;transform:scale(.7)}}#medalD .dlg::before{display:none}}
+dialog.dragging{transition:none!important}
+@keyframes medalin{0%{transform:rotateY(-540deg) scale(.2);opacity:0}100%{transform:none;opacity:1}}#medalD[open] #mdMedal{animation:medalin 1.15s var(--glide) .1s backwards}
+/* share picture + install */
+.lacts{display:flex;gap:18px;flex-wrap:wrap}
+#shPrev{display:grid;place-items:center;height:min(54vh,520px);margin-top:14px}#shPrev img{max-width:100%;max-height:min(54vh,520px);border-radius:18px;box-shadow:0 2px 4px rgba(0,0,0,.16),0 22px 44px -10px rgba(0,0,0,.42)}
+.inst{display:flex;align-items:center;gap:12px;padding:12px 14px}.inst img{width:46px;height:46px;border-radius:12px;box-shadow:0 4px 10px -2px rgba(0,0,0,.35);flex:none}.inst span{flex:1;min-width:0}.inst b{display:block;font-size:15px}.inst small{display:block;color:var(--mute);font-size:13px}.inst .pri{min-height:44px;padding:0 16px}.inst .x{background:none;border:0;color:var(--mute);font-size:22px;min-width:36px;min-height:44px;margin-right:-8px}
+#toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:9;transform:translate(-50%,30px);opacity:0;pointer-events:none;background:#14231C;color:#F4EFE2;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis;box-shadow:0 14px 30px -8px rgba(0,0,0,.5);transition:transform .5s var(--spring),opacity .25s}#toast.on{transform:translate(-50%,0);opacity:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after,dialog::backdrop{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-delay:0s!important}.lk0,.lk1{animation:none}}
+#viewDex{padding:calc(22px + env(safe-area-inset-top,0px)) 20px 0}
+.hsp{padding-bottom:34px;margin-bottom:-26px}
+.dext.lock svg{color:var(--ink);opacity:.15}
+/* a hint of paper under everything */
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7 .5' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .25 0 0 0 0 .14 0 0 0 .55 -.17'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23p)'/%3E%3C/svg%3E")}
+:root[data-theme=dark] body::after{opacity:.28}
+/* ===== account sync, best day, patterns ===== */
+.tog{position:relative;width:52px;height:32px;flex:none}.tog input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;z-index:1}
+.tog i{position:absolute;inset:0;border-radius:16px;background:color-mix(in srgb,var(--ink) 18%,transparent);box-shadow:inset 0 2px 4px rgba(30,30,20,.20);transition:background-color .25s}.tog i::after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:13px;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.28);transition:transform .45s var(--spring)}
+.tog input:checked+i{background:var(--leaf)}.tog input:checked+i::after{transform:translateX(20px)}.tog input:focus-visible+i{outline:2px solid var(--acc);outline-offset:2px}
+#syL{margin:10px 2px 0;font-size:13px;color:var(--mute)}#syL.bad{color:#B3402A;font-weight:600}:root[data-theme=dark] #syL.bad{color:#F0917C}#syL:empty{display:none}
+#wkCard{margin-top:14px}#wkCard .k{margin:0;color:var(--mute);font-size:13px;font-weight:700}#wkT{display:block;font-size:19px;font-weight:800;margin-top:2px;letter-spacing:-.2px}#wkS{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+#wkB{display:flex;gap:4px;align-items:flex-end;margin:12px -4px -4px}#wkB button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 0;background:none;border:0;color:var(--mute);border-radius:12px}
+#wkB em{font:700 13px var(--sans)}#wkB span{font-size:11px;font-weight:600}#wkB i{display:block;width:70%;max-width:30px;border-radius:8px;background:color-mix(in srgb,var(--leaf) 26%,var(--card));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 3px rgba(20,50,30,.10);transition:height .7s var(--spring)}
+#wkB .on{color:var(--ink)}#wkB .on i{background:linear-gradient(180deg,color-mix(in srgb,var(--leaf),#fff 18%),var(--leaf));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 5px 10px -3px color-mix(in srgb,var(--leaf),transparent 45%)}#wkB button:active i{transform:scaleY(.94);transform-origin:bottom}
+.ptr{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.ptr:last-of-type{border-bottom:0}.ptr b{display:block;font-size:15px}.ptr small{color:var(--mute);font-size:13px}
 </style>
 
 </head>
@@ -415,6 +506,8 @@ dialog{background:var(--card);box-shadow:0 24px 60px rgba(0,0,0,.35)}
       <button class="card hwx" data-to="wx" aria-label="Open the weather"><small>Weather</small><span class="r1"><b id="hTemp">–</b><span id="hCond"></span></span><span class="pp"><i class="hpill hc-b" id="hRain">–</i><i class="hpill hc-g" id="hWind">–</i></span></button>
       <button class="card hring" data-to="wx" aria-label="Open the fishing outlook"><svg width="44" height="44" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="22" fill="none" stroke="var(--line)" stroke-width="6"/><circle id="ring" cx="28" cy="28" r="22" fill="none" stroke="var(--leaf)" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 138.2" transform="rotate(-90 28 28)" style="transition:stroke-dasharray .6s"/><text id="ringn" x="28" y="34" text-anchor="middle" font-size="18" font-weight="800" fill="currentColor">–</text></svg><span><small>Fishing score</small><b id="hlabel">–</b><em id="hwhy" hidden></em></span></button>
     </div>
+    <div class="card inst" id="instH" hidden></div>
+    <section class="card" id="wkCard" hidden><p class="k">Best day to fish this week</p><b id="wkT"></b><small id="wkS"></small><div id="wkB"></div></section>
     <h2 class="hh">Quick stats</h2>
     <div class="hsg">
       <button class="card hsx" data-to="log"><span class="hico hc-g"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c4-6 12-6 16 0-4 6-12 6-16 0z"/><path d="M19 12l3-3v6z"/></svg></span><b id="sxCatch">0</b><span>Catches this year</span></button>
@@ -516,6 +609,7 @@ dialog{background:var(--card);box-shadow:0 24px 60px rgba(0,0,0,.35)}
 </div>
 <div id="viewLog" hidden>
   <div class="sh"><button class="ib" data-back="ins" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Log</h1></div>
+  <p id="syL" role="status"></p>
   <div class="stats" id="lgstats"></div>
   <button class="pri" id="lgnew" style="width:100%;margin-top:16px">New entry</button>
   <p class="note" id="lgerr" style="margin-top:10px" hidden>Entries can’t be saved in this browser. Private windows block it.</p>
@@ -527,6 +621,7 @@ dialog{background:var(--card);box-shadow:0 24px 60px rgba(0,0,0,.35)}
   <div class="hsg" id="instats" style="margin-top:14px"></div>
   <section class="card"><p class="k" style="margin:0">Catches per month</p><div class="bars" id="inbars"></div></section>
   <section class="card"><p class="k" style="margin:0">Species caught</p><div id="insp"></div></section>
+  <section class="card" id="inpat"></section>
   <section class="tip" id="intip" hidden></section>
 </div>
 <div id="viewProf" hidden>
@@ -536,7 +631,10 @@ dialog{background:var(--card);box-shadow:0 24px 60px rgba(0,0,0,.35)}
   <button class="card pfb" id="pfplaces" style="margin-top:0">Saved places</button>
   <p class="k" style="margin:22px 0 10px">Account</p>
   <section class="card pf" id="pfAcc" style="margin-top:0"></section>
-  <p class="k" style="margin:22px 0 10px">Log backup</p>
+  <section class="card pf" id="syP" style="margin-top:12px"></section>
+  <p class="k" style="margin:22px 0 10px">App</p>
+  <section class="card inst" id="instP" style="margin-top:0"></section>
+  <p class="k" style="margin:22px 0 10px">Backup file</p>
   <div style="display:flex;gap:10px"><button class="ghost" id="lgex" style="margin:0;flex:1">Export</button><button class="ghost" id="lgim" style="margin:0;flex:1">Import</button></div>
   <input type="file" id="lgfile" accept="application/json,.json" hidden>
   <p class="note" id="lgnote" style="margin-top:10px"></p>
@@ -646,8 +744,16 @@ dialog{background:var(--card);box-shadow:0 24px 60px rgba(0,0,0,.35)}
 </div></dialog>
 <dialog id="medalD" aria-label="Medal"><div class="dlg" style="text-align:center">
   <div id="mdMedal" style="margin-top:6px"></div><h2 id="mdT" style="margin-top:6px"></h2><p class="sub" id="mdS"></p>
-  <div id="mdArt" style="margin:12px auto;max-width:250px"></div><button class="pri" id="mdX" style="width:100%">Nice!</button>
+  <div id="mdArt" style="margin:12px auto;max-width:250px"></div><button class="pri" id="mdX" style="width:100%">Nice!</button><button class="ghost" id="mdP" style="width:100%">Make a picture</button>
 </div></dialog>
+<dialog id="shD" aria-label="Share picture"><div class="dlg">
+  <div class="dh"><h2>Share picture</h2><button id="shX" class="ib" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="per" id="shFmt" role="group" aria-label="Shape" style="margin-top:12px"><button data-f="story" aria-pressed="true">Story</button><button data-f="post" aria-pressed="false">Post</button></div>
+  <div id="shPrev" role="status"></div>
+  <label class="fchk" id="shPl" style="margin-top:10px"><input type="checkbox" id="shSp"><span id="shPt"></span></label>
+  <div style="display:flex;gap:10px;margin-top:12px"><button class="ghost" id="shSave" style="margin:0;flex:1">Save</button><button class="pri" id="shGo" style="flex:1">Share</button></div>
+</div></dialog>
+<div id="toast" role="status"></div>
 <div id="scrim" hidden></div>
 <aside id="drawer" role="dialog" aria-modal="true" aria-label="Choose a day" hidden>
   <div class="dh"><h2>Choose a day</h2>
@@ -678,7 +784,7 @@ function moon(ds) {
   const names = [[.03, 'New moon'], [.22, 'Waxing crescent'], [.28, 'First quarter'], [.47, 'Waxing gibbous'], [.53, 'Full moon'], [.72, 'Waning gibbous'], [.78, 'Last quarter'], [.97, 'Waning crescent'], [1.01, 'New moon']];
   const rx = (26 * Math.abs(cr)).toFixed(1), limb = wax ? 1 : 0, term = wax ? (cr > 0 ? 0 : 1) : (cr > 0 ? 1 : 0);
   const name = names.find(n => p < n[0])[1];
-  return { name, ill, pct: Math.round(ill * 100), toFull: ((.5 - p + 1) % 1) * syn,
+  return { name, p, ill, pct: Math.round(ill * 100), toFull: ((.5 - p + 1) % 1) * syn,
     svg: `<svg width="44" height="44" viewBox="0 0 56 56" role="img" aria-label="${name}, ${Math.round(ill * 100)} percent lit"><circle cx="28" cy="28" r="26" style="fill:var(--moondark)"/><path d="M28 2A26 26 0 0 ${limb} 28 54A${rx} 26 0 0 ${term} 28 2Z" style="fill:#F4EEDC"/></svg>` };
 }
 
@@ -704,6 +810,23 @@ async function load() {
   day = 0; render();
   if (map && place.lat + "," + place.lon !== mpk) mapMove();
   loadWild(); loadLakes();
+}
+
+// fishing score for one day (rule of thumb)
+function fishDay(i) {
+  const D = data.daily, H = data.hourly, a = i * 24, P = H.pressure_msl.slice(a, a + 24), W = H.wind_speed_10m.slice(a, a + 24), R = H.precipitation_probability.slice(a, a + 24), hi = Math.round(D.temperature_2m_max[i]), m = moon(D.time[i]);
+  let s = 5; const why = [], dP = P[18] - P[6], wmax = Math.max(...W), pm = Math.max(...R);
+  if (Math.abs(dP) < 2) { s += 1; why.push('steady pressure'); }
+  else if (dP < 0 && dP > -6) { s += 1.5; why.push('pressure slowly falling'); }
+  else if (dP <= -6) { s -= 1; why.push('pressure dropping fast'); }
+  else if (dP >= 6) { s -= .5; why.push('pressure rising fast'); }
+  else why.push('pressure rising');
+  if (wmax <= 15) { s += 1; why.push('light wind'); } else if (wmax > 25) { s -= 2; why.push('strong wind'); } else why.push('moderate wind');
+  if (pm >= 60) { s -= 1.5; why.push('high rain chance'); } else if (pm <= 30) { s += .5; why.push('mostly dry'); }
+  if (hi < 3 || hi > 28) { s -= 1; why.push('harsh temperature'); }
+  if (m.ill > .9 || m.ill < .1) { s += 1; why.push(m.ill > .9 ? 'full moon' : 'new moon'); }
+  const raw = s; s = Math.max(1, Math.min(10, Math.round(s)));
+  return { s, why, raw };
 }
 
 function render() {
@@ -745,17 +868,7 @@ function render() {
   const hs = $('#hours'), nowEl = hs.querySelector('.now'); hs.scrollLeft = nowEl ? Math.max(0, nowEl.offsetLeft - 60) : 0;
 
   // fishing outlook (rule of thumb)
-  let s = 5; const why = [], dP = P[18] - P[6], wmax = Math.max(...W), pm = Math.max(...R);
-  if (Math.abs(dP) < 2) { s += 1; why.push('steady pressure'); }
-  else if (dP < 0 && dP > -6) { s += 1.5; why.push('pressure slowly falling'); }
-  else if (dP <= -6) { s -= 1; why.push('pressure dropping fast'); }
-  else if (dP >= 6) { s -= .5; why.push('pressure rising fast'); }
-  else why.push('pressure rising');
-  if (wmax <= 15) { s += 1; why.push('light wind'); } else if (wmax > 25) { s -= 2; why.push('strong wind'); } else why.push('moderate wind');
-  if (pm >= 60) { s -= 1.5; why.push('high rain chance'); } else if (pm <= 30) { s += .5; why.push('mostly dry'); }
-  if (hi < 3 || hi > 28) { s -= 1; why.push('harsh temperature'); }
-  if (m.ill > .9 || m.ill < .1) { s += 1; why.push(m.ill > .9 ? 'full moon' : 'new moon'); }
-  s = Math.max(1, Math.min(10, Math.round(s)));
+  const { s, why } = fishDay(i);
   $('#fscore').textContent = s; $('#flabel').textContent = s < 4 ? 'Poor' : s < 6 ? 'Fair' : s < 8 ? 'Good' : 'Excellent';
   $('#gfill').style.strokeDasharray = s * 10 + ' 100'; $('#needle').style.transform = 'rotate(' + (s * 18 - 90) + 'deg)';
   $('#fwhy').textContent = why.join(' · ');
@@ -1100,7 +1213,7 @@ $('#pl').addEventListener('click', e => {
 const LDB = new Promise((ok, no) => { try { const r = indexedDB.open('tw', 1); r.onupgradeneeded = () => r.result.createObjectStore('logs', { keyPath: 'id' }); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); } catch (e) { no(e); } });
 LDB.catch(() => {});
 const ltx = (mode, fn) => LDB.then(d => new Promise((ok, no) => { const t = d.transaction('logs', mode), q = fn(t.objectStore('logs')); t.oncomplete = () => ok(q && q.result); t.onerror = t.onabort = () => no(t.error); }));
-const logAll = () => ltx('readonly', s => s.getAll()), logPut = e => ltx('readwrite', s => s.put(e)), logDel = id => ltx('readwrite', s => s.delete(id));
+const rawPut = e => ltx('readwrite', s => s.put(e)), rawDel = id => ltx('readwrite', s => s.delete(id));
 let logs = [], lurls = [], lpre = [], pvu = [], draft = null, armed = 0;
 const lnew = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const ltime = ts => new Date(ts - new Date(ts).getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
@@ -1116,7 +1229,7 @@ async function shrink(file, max, q) {
 }
 function condNow(ts) {
   const o = { moon: moon(new Date(ts).toISOString().slice(0, 10)).name };
-  if (data && Math.abs(ts - Date.now()) < 6 * 36e5) { const c = data.current; o.t = Math.round(c.temperature_2m); o.p = Math.round(c.pressure_msl); o.c = wmo(c.weather_code); }
+  if (data && Math.abs(ts - Date.now()) < 6 * 36e5) { const c = data.current; o.t = Math.round(c.temperature_2m); o.p = Math.round(c.pressure_msl); o.c = wmo(c.weather_code); o.w = Math.round(c.wind_speed_10m); const P = data.hourly.pressure_msl, h = new Date(c.time).getHours(), a = Math.max(0, h - 6); if (h > a) o.dp = Math.round((P[h] - P[a]) / (h - a) * 6 * 10) / 10; }
   return o;
 }
 async function renderLog() {
@@ -1129,7 +1242,7 @@ async function renderLog() {
     const size = [e.len && e.len + ' cm', e.wt && e.wt + ' kg', e.bait].filter(Boolean).join(' · ');
     const wx = e.wx ? [e.wx.t != null && e.wx.t + '°', e.wx.p && e.wx.p + ' hPa', e.wx.c, e.wx.moon].filter(Boolean).join(' · ') : '';
     const ph = (e.photos || []).length ? '<div class="lph">' + e.photos.slice(0, 4).map((p, i) => `<button type="button" class="pbtn" data-pv="${e.id}" data-n="${i}" aria-label="Open photo ${i + 1}"><img class="lpic" src="${url(p.thumb)}" alt="" loading="lazy"></button>`).join('') + '</div>' : '';
-    return `<article class="card le">${ph}<button type="button" class="lbody" data-edit="${e.id}"><b class="wn">${esc(e.species || 'Trip note')}</b><span class="wl">${esc(when + (e.place ? ' · ' + e.place : ''))}</span>${size ? `<span class="wt">${esc(size)}</span>` : ''}${wx ? `<span class="wl">${esc(wx)}</span>` : ''}${e.note ? `<span class="ln">${esc(e.note)}</span>` : ''}</button><button type="button" class="lnk shr" data-share="${e.id}">Share to feed</button></article>`;
+    return `<article class="card le">${ph}<button type="button" class="lbody" data-edit="${e.id}"><b class="wn">${esc(e.species || 'Trip note')}</b><span class="wl">${esc(when + (e.place ? ' · ' + e.place : ''))}</span>${size ? `<span class="wt">${esc(size)}</span>` : ''}${wx ? `<span class="wl">${esc(wx)}</span>` : ''}${e.note ? `<span class="ln">${esc(e.note)}</span>` : ''}</button><span class="lacts"><button type="button" class="lnk shr" data-share="${e.id}">Share to feed</button><button type="button" class="lnk shr" data-pic="${e.id}">Make a picture</button></span></article>`;
   }).join('') : '<p class="empty">Nothing logged yet</p>';
 }
 function drawDraft() {
@@ -1138,7 +1251,7 @@ function drawDraft() {
 }
 function openLog(id) {
   const e = id ? logs.find(x => x.id === id) : null; if (id && !e) return;
-  draft = { id: e ? e.id : lnew(), wx: e ? e.wx : null, photos: e ? e.photos.map(p => ({ full: p.full, thumb: p.thumb })) : [] };
+  draft = { id: e ? e.id : lnew(), wx: e ? e.wx : null, photos: e ? e.photos.map(p => ({ full: p.full, thumb: p.thumb, ...(p.pid && { pid: p.pid }) })) : [] };
   $('#lgt').textContent = e ? 'Edit catch' : 'New catch';
   $('#lgsp1').value = e ? e.species : ''; $('#lgl').value = e ? e.len : ''; $('#lgw').value = e ? e.wt : ''; $('#lgbt1').value = e ? e.bait : '';
   $('#lgpl').value = e ? e.place : place.name; $('#lgdt').value = ltime(e ? e.ts : Date.now()); $('#lgnt').value = e ? e.note : '';
@@ -1165,7 +1278,7 @@ $('#lgpre').addEventListener('click', e => { const r = e.target.closest('[data-r
 $('#lgsave').onclick = async () => {
   const v = id => $(id).value.trim(), ts = $('#lgdt').value ? new Date($('#lgdt').value).getTime() : Date.now();
   if (!draft.photos.length && !v('#lgsp1') && !v('#lgnt')) return;
-  const e = { id: draft.id, ts, place: v('#lgpl'), species: v('#lgsp1'), len: v('#lgl'), wt: v('#lgw'), bait: v('#lgbt1'), note: v('#lgnt'), wx: draft.wx || condNow(ts), photos: draft.photos.map(p => ({ full: p.full, thumb: p.thumb })) };
+  const e = { id: draft.id, ts, place: v('#lgpl'), species: v('#lgsp1'), len: v('#lgl'), wt: v('#lgw'), bait: v('#lgbt1'), note: v('#lgnt'), wx: draft.wx || condNow(ts), photos: draft.photos.map(p => ({ full: p.full, thumb: p.thumb, ...(p.pid && { pid: p.pid }) })) };
   try { const old = (logs || []).filter(x => x.id !== e.id), before = speciesStats(old), after = speciesStats([...old, e]); await logPut(e); try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch {} closeDlg($('#lgd')); renderLog(); celebrate(before, after, e); }
   catch { $('#lgsave').textContent = 'Could not save'; setTimeout(() => $('#lgsave').textContent = 'Save', 2500); }
 };
@@ -1201,7 +1314,7 @@ $('#lgfile').onchange = async e => {
   const f = e.target.files[0]; if (!f) return;
   try {
     const j = JSON.parse(await f.text()); let n = 0;
-    for (const x of j.logs || []) { x.photos = await Promise.all((x.photos || []).map(async p => ({ full: await (await fetch(p.full)).blob(), thumb: await (await fetch(p.thumb)).blob() }))); await logPut(x); n++; }
+    for (const x of j.logs || []) { x.photos = await Promise.all((x.photos || []).map(async p => ({ full: await (await fetch(p.full)).blob(), thumb: await (await fetch(p.thumb)).blob() }))); ['o', 'rev', 'u', 'dirty'].forEach(k => delete x[k]); if (!/^[A-Za-z0-9_-]{1,40}$/.test(x.id) || !Number.isFinite(x.ts)) continue; await logPut(x); n++; }
     $('#lgnote').textContent = n + ' entries imported'; renderLog();
   } catch { $('#lgnote').textContent = 'That file could not be read'; }
   e.target.value = '';
@@ -1212,6 +1325,361 @@ const SV = p => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" str
 const ICO = { fish: SV('<path d="M3 12c4-6 12-6 16 0-4 6-12 6-16 0z"/><path d="M19 12l3-3v6z"/>'), gauge: SV('<path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16l4-5"/>'), pack: SV('<path d="M7 9a5 5 0 0 1 10 0v11H7z"/><path d="M9 14h6M10 4V3h4v1"/>'), map: SV('<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>') };
 let uname = ''; try { uname = localStorage.getItem('name') || ''; } catch {}
 let inp = 'month';
+// ---- the living lake: a real-time rendered scene (WebGL) with dock, angler, birds, fish and weather on top ----
+const Lake = (() => {
+  const VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+  const FS = `precision highp float;
+uniform vec2 R;uniform float T,H;uniform vec3 S;uniform vec4 M,W,P;uniform vec4 D[4];uniform sampler2D N,F;
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return texture2D(N,(i+f+.5)/256.).r;}
+float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p+7.3;a*=.5;}return s;}
+float fb3(vec2 p){return .55*n(p)+.28*n(p*2.03+3.1)+.17*n(p*4.1+9.2);}
+float h1(float i){return fract(sin(i*127.1+P.w*3.7)*43758.5453);}
+vec3 sun,amb,hor,zen;float day,dusk,nite;
+void light(){
+ float e=S.z;day=smoothstep(-.10,.22,e);dusk=exp(-e*e/.035)*(1.-W.y*.75);nite=1.-smoothstep(-.22,.02,e);
+ zen=mix(vec3(.018,.032,.085),mix(vec3(.17,.23,.45),vec3(.15,.38,.69),smoothstep(.05,.5,e)),day);
+ hor=mix(vec3(.07,.12,.22),vec3(.66,.82,.93),day);
+ hor=mix(hor,vec3(1.,.60,.34),dusk*.85);zen=mix(zen,vec3(.27,.27,.48),dusk*.55);
+ vec3 gz=vec3(.40,.46,.53)*(.12+.88*day),gh=vec3(.74,.78,.81)*(.13+.87*day);
+ gz=mix(gz,gz*vec3(.72,.75,.80),P.x);gh=mix(gh,gh*vec3(.84,.87,.90),P.x);
+ zen=mix(zen,gz,W.y);hor=mix(hor,gh,W.y);
+ sun=mix(vec3(1.,.50,.24),vec3(1.,.93,.80),smoothstep(.02,.45,e))*day*(1.-W.y*.82)+vec3(.16,.22,.34)*nite*(1.-W.y*.7)*(.35+.65*M.z);
+ amb=mix(zen,hor,.55)*.85+.03+vec3(.030,.040,.062)*nite;
+}
+vec3 sky(vec2 p,float q){
+ float y=max(p.y-H,0.);
+ vec3 c=mix(hor,zen,pow(smoothstep(0.,.62,y),.72));
+ vec2 ds=p-S.xy;float r=length(ds),clr=1.-W.y;
+ c+=mix(vec3(1.,.55,.25),vec3(1.,.9,.7),smoothstep(.05,.5,S.z))*day*clr*(.36*exp(-r*5.5)+.20*exp(-r*1.8)*(.35+dusk));
+ if(q>.5&&nite>.02){ // stars and moon
+  vec2 g=p*R.y/7.,i=floor(g),f=fract(g)-.5;float h=fract(sin(dot(i,vec2(12.98,78.23)))*43758.54);
+  c+=vec3(.85,.9,1.)*smoothstep(.975,1.,h)*smoothstep(.22,.02,length(f+.3*vec2(sin(h*90.),cos(h*70.))))*nite*clr*(.55+.45*sin(T*(1.+h*2.)+h*60.))*smoothstep(.02,.25,y);
+ }
+ vec2 dm=p-M.xy;float rm=length(dm)/.052;
+ c+=vec3(.35,.45,.65)*nite*clr*M.z*(.30*exp(-rm*.55)+.16*exp(-rm*.16));
+ if(rm<1.1&&nite>.02&&W.y<.6){float z=sqrt(max(0.,1.-rm*rm));vec3 nm=vec3(dm/.052,z);float a=M.w*6.28318;
+  float lit=smoothstep(-.04,.16,dot(nm,vec3(sin(a),0.,-cos(a))));float cr=.72+.42*fbm(nm.xy*2.6+14.3);
+  c=mix(c,mix(c+.015,vec3(.98,.95,.87)*cr,lit),smoothstep(1.04,.97,rm)*nite*pow(1.-W.y,3.)*mix(.45,1.,q));}
+ float disc=smoothstep(.034,.028,r)*day*clr*clr*clr*step(.3,clr)*mix(.22,1.,q);c=mix(c,mix(vec3(1.35,.95,.55),vec3(1.5,1.45,1.25),smoothstep(.03,.4,S.z)),disc);
+ // clouds on a plane seen in perspective, lit from the sun side
+ float k=.42/(y+.17);vec2 u=vec2(p.x*k*1.5+T*.006*(1.+W.w*.10),k*1.75+T*.0025)+P.w*3.;
+ float wq=fb3(u*1.1+2.);u+=.55*wq;float d=fbm(u*1.55);
+ float th=mix(.70,.30,W.x);float den=smoothstep(th,th+.24,d)*smoothstep(.0,.10,y);
+ vec2 ld=normalize(vec2(S.x-p.x,.35+S.y-p.y)+.0001);float d2=fbm(u*1.55+vec2(ld.x,-ld.y)*.20);
+ float sh=clamp(.55+(d-d2)*3.2,0.,1.);float thick=smoothstep(th+.05,th+.42,d);
+ vec3 lit=mix(vec3(1.),sun*1.12+amb*.35,.75)*(.10+.90*day)+vec3(.10,.13,.20)*nite;lit=mix(lit,hor*1.10,W.y*.9);
+ vec3 shd=mix(amb*.95+hor*.10,amb*.78,thick);
+ vec3 cc=mix(shd,max(lit,shd),sh*(1.-.35*thick*W.y));
+ cc+=sun*exp(-r*6.)*.5*(1.-thick);
+ c=mix(c,cc,den*mix(.92,.97,W.y));
+ c+=P.z*vec3(.5,.55,.7)*(.35+den);
+ return c;
+}
+// painted trees: big ones in the lower part of the strip, small ones in the upper part
+vec4 big(vec2 p,float k){float y=p.y*700./k;float x=p.x/k*.3418+sin(T*.9+p.x*9.)*y*W.w*.0000009;return texture2D(F,vec2(x,clamp(y,.6,312.)/512.))*step(0.,y)*step(y,312.);}
+vec4 sml(vec2 p,float k){float y=p.y*700./k;return texture2D(F,vec2(p.x/k*.3418,(324.+clamp(y,.6,184.))/512.))*step(0.,y)*step(y,184.);}
+vec3 over(vec3 c,vec4 t,vec3 lit,vec3 air,float hz){return c*(1.-t.a)+mix(t.rgb*lit,air*t.a,hz);}
+vec3 land(vec2 p,float q){
+ vec3 c=sky(p,q);float x=p.x+P.w*1.37;float sd=clamp((S.x-p.x)*5.,-1.,1.);
+ float haze=clamp(W.z*.85+P.x*.35+P.y*.35,0.,.92);
+ vec3 air=mix(hor,amb,.25);
+ // far range
+ float h=H+.105+.23*(fb3(vec2(x*1.5+4.,1.5))-.36)+.030*(n(vec2(x*13.,3.))-.5)+.010*(n(vec2(x*41.,8.))-.5);
+ float e=p.y-h;if(e<.004){vec2 g=vec2(x*5.,(p.y-H)*9.+x*1.5);float a=fbm(g),b=fbm(g+vec2(sd*.22,.22));float s=clamp(.42+(a-b)*3.6,0.,1.);
+  float sn=smoothstep(.085,.16,p.y-H+(a-.5)*.13+P.y*.12)*(.55+.45*smoothstep(.3,.6,a));
+  vec3 al=mix(vec3(.24,.29,.33),vec3(.88,.91,.95),sn);al*=.72+.56*n(vec2(x*120.+p.y*60.,p.y*190.))*(.6+.8*n(vec2(x*34.,p.y*70.+x*20.)));vec3 m=al*(amb*.80+sun*s*.95);
+  m=mix(m,air,clamp(.52+.25*smoothstep(.12,.0,p.y-H)+haze*.55,0.,.97));c=mix(c,m,smoothstep(.0025,-.0015,e));}
+ // forested hills
+ h=H+.052+.15*(fb3(vec2(x*2.1+9.,6.))-.40);e=p.y-h;
+ if(e<.03){float tex=n(vec2(x*150.,p.y*110.));float hh=h+.010*n(vec2(x*95.,1.))+.006*n(vec2(x*210.,5.));
+  vec2 g=vec2(x*7.,(p.y-H)*15.);float s=clamp(.45+(fbm(g)-fbm(g+vec2(sd*.25,.2)))*3.4,0.,1.);
+  vec3 al=mix(vec3(.10,.20,.13),vec3(.24,.34,.16),n(g*.7+3.))*(.55+.75*tex);al=mix(al,vec3(.80,.84,.88)*(.55+.45*tex),P.y*.75);
+  vec3 m=al*(amb*1.05+sun*s*1.35);m=mix(m,air,clamp(.24+haze*.75,0.,.96));c=mix(c,m,smoothstep(.002,-.002,p.y-hh));}
+ // forest climbing the hills, row behind row
+ vec3 fl=amb*1.25+sun*1.30;float hb=max(h-H,.03);
+ for(int k=0;k<4;k++){float fk=float(k);float bs=H+hb*(.86-fk*.25)+.006*sin(x*17.+fk*2.)-.012;c=over(c,sml(vec2(x*1.+fk*.713+1.3,p.y-bs),.46+fk*.10),fl*(.92+.05*fk),air,clamp(.42-fk*.07+haze*.62,0.,.95));}
+ // shore trees, taller at the sides because the ground dips in the middle
+ float sd2=smoothstep(.04,.60,abs(p.x+.05));float base=H+.004+.010*n(vec2(x*5.,2.));
+ c=over(c,big(vec2(x+.31,p.y-base+.150-.085*sd2),.80),fl*.92,air,clamp(.16+haze*.60,0.,.93));
+ c=over(c,big(vec2(x*.97+1.9,p.y-base+.235-.225*sd2),1.),fl,air,clamp(.05+haze*.46,0.,.86));
+ // meadow at the bank
+ float b=smoothstep(.0015,-.0015,p.y-base);vec3 gr=mix(vec3(.12,.15,.07),vec3(.38,.40,.20),n(vec2(x*230.,p.y*420.))*.6+.4*n(vec2(x*40.,p.y*200.)));gr=mix(gr,vec3(.34,.33,.31)*(.6+.8*n(vec2(x*160.,p.y*330.))),smoothstep(.56,.66,n(vec2(x*34.,3.)))*smoothstep(.010,.002,p.y-H));gr=mix(gr,vec3(.85,.88,.92),P.y*.85);
+ gr=mix(gr*(amb*1.+sun*.9),air,haze*.6);gr*=smoothstep(-.001,.007,p.y-H)*.6+.4;c=mix(c,gr,b);
+ // low mist over the water
+ float mi=exp(-abs(p.y-H)*mix(34.,7.,W.z))*(.10+.30*dusk+.22*nite*(1.-W.y)+.70*W.z)*(.55+.75*fb3(vec2(x*3.+T*.02,p.y*9.)));
+ c=mix(c,mix(air,vec3(1.)*(.15+.85*day),.25),clamp(mi,0.,.92));
+ return c;
+}
+void main(){
+ light();vec2 p=(gl_FragCoord.xy-vec2(.5*R.x,0.))/R.y;vec3 c;
+ float up=step(H,p.y),d=max(H-p.y,0.);vec2 q=p,g=vec2(0.);float a=0.,b=0.,k=0.,cr=0.,near=0.;
+ if(up<.5){
+  float z=.055/(d+.012);vec2 w=vec2(p.x*z*9.,z*16.);float wv=.35+.65*clamp(W.w/28.,0.,1.);
+  vec2 t1=vec2(T*.32,T*.55),t2=vec2(-T*.25,T*.38);
+  a=n(w*vec2(1.5,1.)+t1*1.3);b=n(w*vec2(3.1,2.3)+t2*2.2);k=n(w*vec2(7.,5.)+t1*4.);float m2=n(w*vec2(17.,13.)-t2*7.);
+  float ax=n(w*vec2(1.5,1.)+t1*1.3+vec2(.35,0.)),bx=n(w*vec2(3.1,2.3)+t2*2.2+vec2(.35,0.));
+  g=vec2((ax-a)*1.0+(bx-b)*.7,(a-.5)*.9+(b-.5)*.6+(k-.5)*.30+(m2-.5)*.22);
+  near=smoothstep(0.,.30,d);g*=wv*(.25+1.1*near);
+  for(int i=0;i<4;i++){vec4 e=D[i];if(e.w>0.){vec2 v=(p-e.xy)*vec2(1.,2.9);float r=length(v),rr=e.z*.16;float env=exp(-pow((r-rr)*16.,2.))*exp(-e.z*1.1)*e.w;float s=sin((r-rr)*95.)*env;g+=normalize(v+.0001)*s*.36;cr+=s*.6;}}
+  if(P.x>.01){vec2 u=vec2(p.x*z*20.,z*36.);for(int i=0;i<2;i++){u+=vec2(3.7,8.1);vec2 id=floor(u),f=fract(u)-.5;float r=h1(id.x+id.y*57.+float(i)*13.);float ph=fract(T*(1.1+r*.6)+r*9.);float l=length(f+vec2(r-.5,fract(r*7.)-.5)*.5);float s=smoothstep(.07,.0,abs(l-ph*.42))*(1.-ph)*P.x;g+=s*.30;cr+=s*.35*near;}}
+  q=vec2(p.x+g.x*.075*(.3+d*2.2),H+d*(1.02+.12*near)+.0015+abs(g.y)*.11*(.12+d*1.9)+g.y*.03*near);
+ }
+ vec3 rf=land(q,up);c=rf;
+ if(up<.5){
+  float fr=mix(.90,.50,smoothstep(0.,.34,d))-g.y*.22;
+  vec3 deep=mix(vec3(.030,.115,.135),vec3(.055,.20,.215),clamp(.5+g.y,0.,1.))*(amb*1.5+sun*.45);
+  c=mix(deep,rf*vec3(.86,.93,.96),clamp(fr,.12,.96));
+  // sun or moon glitter
+  float lx=mix(S.x,M.x,step(.5,nite));float sp=pow(clamp(1.-abs(p.x-lx+g.x*.55)*mix(6.5,3.6,near),0.,1.),3.)*smoothstep(.60,.86,b*.55+k*.45+.16*a);
+  c+=sp*(sun*1.6)*(1.-W.y)*(1.-W.z)*(.35+dusk)*1.1;
+  c+=smoothstep(.66,.90,b*.5+k*.5)*hor*.10*near*(1.+W.w*.03);
+  c+=cr*(hor*.45+sun*.3);
+  c*=1.-.10*smoothstep(.012,.0,d);
+ }
+ // gentle film response, vignette and dithering
+ c=c*(1.+.16*c)/(1.+.20*c*c);c=mix(vec3(dot(c,vec3(.3,.59,.11))),c,.99);
+ vec2 v=gl_FragCoord.xy/R-.5;c*=1.-.22*dot(v,v);
+ c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/70.;
+ gl_FragColor=vec4(c,1.);
+}`;
+  const HZ = .375, cv = document.createElement('canvas'), fx = document.createElement('canvas'), f2 = fx.getContext && fx.getContext('2d');
+  cv.className = 'lk0'; fx.className = 'lk1';
+  let gl = null, U = {}, ok = false;
+  function init() {
+    try {
+      gl = cv.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power', preserveDrawingBuffer: false }); if (!gl || !f2) return false;
+      const hp = gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER, gl.HIGH_FLOAT); if (!hp || !hp.precision) return false;
+      const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
+      const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.bindAttribLocation(pr, 0, 'a'); gl.linkProgram(pr);
+      if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error('link'); gl.useProgram(pr);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+      const px = new Uint8Array(65536 * 4); let s = 1234567; for (let i = 0; i < px.length; i++) { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; px[i] = s >>> 24; }
+      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 256, 256, 0, gl.RGBA, gl.UNSIGNED_BYTE, px);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      ['R', 'T', 'H', 'S', 'M', 'W', 'P', 'D', 'N', 'F'].forEach(k => U[k] = gl.getUniformLocation(pr, k)); gl.uniform1i(U.N, 0); gl.uniform1i(U.F, 1); seaKey = ''; return true;
+    } catch (e) { console.warn("Scene:", e.message); gl = null; return false; }
+  }
+  // ---- hand-painted textures: every needle, leaf and grain line is its own stroke ----
+  const rng = i => () => (i = (i * 16807) % 2147483647) / 2147483647, hsl = (h, s, l, a = 1) => `hsla(${h.toFixed(0)},${s.toFixed(0)}%,${l.toFixed(0)}%,${a})`;
+  const canv = (w, h) => { const c = document.createElement('canvas'); c.width = Math.ceil(w); c.height = Math.ceil(h); return c; };
+  function paintFir(h, seed, sn) { // spruce: drooping boughs with needles, gaps, a visible trunk
+    const r = rng(seed), wd = h * (.40 + r() * .14), c = canv(wd + 8, h + 4), g = c.getContext('2d'), cx = c.width / 2, lean = (r() - .5) * h * .03, hue = 80 + r() * 36, sat = 13 + r() * 12; g.lineCap = 'round';
+    for (let i = 0; i < 26; i++) { const y = i / 26 * h + 3, w = 1 + i / 26 * h * .020; g.fillStyle = hsl(24, 22, 15 + r() * 10); g.fillRect(cx + lean * (1 - i / 26) - w / 2, y, w, h / 26 + 1); }
+    const n = Math.round(20 + h * .13); let skipL = 0, skipR = 0;
+    for (let i = 0; i < n; i++) { const t = (i + r() * .5) / n, y = 2 + t * h * .955, grow = Math.pow(t, .86) * wd * .5;
+      for (const s of [-1, 1]) { if (r() < .07 && i > 4) continue; const len = Math.max(1.6, grow * (.50 + r() * .66)), dr = len * (.10 + r() * .40) + t * h * .012, x0 = cx + lean * (1 - t), m = Math.max(5, Math.round(len * 1.15));
+        for (const pass of [0, 1, 2]) for (let k = 0; k < m; k++) { const u = (k + r()) / m, x = x0 + s * u * len, by = y + dr * u * u - len * .06 * Math.sin(u * 3.1), nl = (1.5 + h * .017) * (1.12 - u * .55) * (.6 + r() * .8); const lit = pass === 0 ? 5 : pass === 1 ? 11 : 19;
+          if (pass === 2 && r() < .45) continue; const l = lit + r() * 8 + (1 - t) * 4 - (1 - u) * 5; g.strokeStyle = sn && pass === 2 ? hsl(212, 18, 82 + r() * 14, .92) : hsl(hue - pass * 9 + r() * 10, sat + pass * 5, l, .95); g.lineWidth = (.55 + h * .0022) * (sn && pass === 2 ? 1.5 : 1);
+          const oy = pass === 0 ? nl * .55 : pass === 1 ? nl * .15 : -nl * .22; g.beginPath(); g.moveTo(x, by + oy); g.lineTo(x + s * nl * (.45 + r() * .4), by + oy + nl * (pass === 2 ? .12 : .75) * (.5 + r() * .7)); g.stroke(); } } }
+    g.strokeStyle = hsl(hue, sat, 20); g.lineWidth = Math.max(.7, h * .005); g.beginPath(); g.moveTo(cx + lean, 0); g.lineTo(cx + lean, h * .05); g.stroke(); return c;
+  }
+  function paintLeafy(h, seed, sn, sea) { // birch or alder: forked branches, then clumps of single leaves
+    const r = rng(seed), w = h * (.62 + r() * .2), c = canv(w + 8, h + 4), g = c.getContext('2d'), cx = c.width / 2, bir = r() > .35, tips = []; g.lineCap = 'round';
+    const branch = (x, y, a, l, wd2, d) => { const x2 = x + Math.cos(a) * l, y2 = y + Math.sin(a) * l; g.strokeStyle = bir && d < 2 ? hsl(38, 8, 42 + r() * 14) : hsl(26, 16, 20 + r() * 10); g.lineWidth = Math.max(.5, wd2); g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + Math.cos(a) * l * .5 + (r() - .5) * l * .2, y + Math.sin(a) * l * .5, x2, y2); g.stroke();
+      if (bir && d < 2) for (let k = 0; k < 5; k++) { const u = r(); g.strokeStyle = 'rgba(30,26,24,.75)'; g.lineWidth = .6; g.beginPath(); g.moveTo(x + (x2 - x) * u - wd2 * .4, y + (y2 - y) * u); g.lineTo(x + (x2 - x) * u + wd2 * .3 * r(), y + (y2 - y) * u); g.stroke(); }
+      tips.push([x2, y2, d]); if (d < 5) for (let k = 0; k < (d ? 2 : 3); k++) branch(x2, y2, a + (r() - .5) * 1.25, l * (.62 + r() * .22), wd2 * .62, d + 1); };
+    branch(cx, h + 2, -1.57 + (r() - .5) * .12, h * .30, Math.max(1.3, h * .022), 0);
+    if (sea !== 'winter' && !sn) { const H0 = sea === 'autumn' ? 30 + r() * 18 : sea === 'spring' ? 76 : 82 + r() * 16, S = sea === 'autumn' ? 46 : 20; for (const pass of [0, 1, 2]) tips.forEach(([x, y, d]) => { if (d < 2) return; const R = h * .062; for (let k = 0; k < 9; k++) { const a = r() * 6.3, q = Math.sqrt(r()) * R, px = x + Math.cos(a) * q, py = y + Math.sin(a) * q * .8; g.fillStyle = hsl(H0 + (r() - .5) * 18, S + r() * 12, (sea === 'autumn' ? 17 : 8) + pass * 7 + (1 - y / h) * 8 + r() * 7 - Math.sin(a) * 4, .9); g.beginPath(); g.ellipse(px, py + (1 - pass) * 1.2, .7 + h * .0052, .45 + h * .0036, r() * 3, 0, 7); g.fill(); } }); }
+    else if (sn) tips.forEach(([x, y]) => { g.fillStyle = 'rgba(238,244,250,.75)'; g.fillRect(x - 1, y - 1, 2.2, 1); }); return c;
+  }
+  function paintForest(sea) { // one long strip: tall shore trees below, small distant trees above
+    const sn = sea === 'snow', c = canv(2048, 512), g = c.getContext('2d'), r = rng(4242), big = [], sml = [];
+    for (let i = 0; i < 9; i++) big.push(paintFir(150 + i * 14, 101 + i * 977, sn)); for (let i = 0; i < 5; i++) big.push(paintLeafy(118 + i * 12, 311 + i * 733, sn, sea)); for (let i = 0; i < 9; i++) sml.push(paintFir(58 + i * 6, 71 + i * 517, sn)); for (let i = 0; i < 4; i++) sml.push(paintLeafy(46 + i * 6, 911 + i * 331, sn, sea));
+    const row = (set, base, lim, step, top, pLeaf, nf) => { g.save(); g.beginPath(); g.rect(0, top, 2048, base - top); g.clip(); for (const dep of [0, 1]) for (let x = 0; x < 2048; x += step * (.45 + r() * 1.1)) { const lf = r() < pLeaf, t = set[lf ? nf + Math.floor(r() * (set.length - nf)) : Math.floor(r() * nf)], k = (.62 + r() * .5) * (dep ? 1 : .86) * lim, w = t.width * k, h = t.height * k, fl = r() > .5; for (const o of [0, -2048, 2048]) { if (x + o + w < 0 || x + o - w > 2048) continue; g.save(); g.translate(x + o, base + 3); if (fl) g.scale(-1, 1); if (!dep) g.globalAlpha = 1; g.drawImage(t, -w / 2, -h, w, h); g.restore(); } } g.restore(); };
+    row(sml, 188, 1, 17, 2, .20, 9); row(big, 510, 1, 62, 196, .24, 9);
+    // undergrowth at the feet of the big trees
+    for (let i = 0; i < 5200; i++) { const x = r() * 2048, h = 3 + r() * r() * 20; g.strokeStyle = sn ? hsl(212, 14, 62 + r() * 34, .9) : sea === 'autumn' || sea === 'winter' ? hsl(34 + r() * 16, 26 + r() * 14, 17 + r() * 22, .9) : hsl(76 + r() * 34, 24 + r() * 16, 12 + r() * 20, .9); g.lineWidth = .7 + r() * .8; g.beginPath(); g.moveTo(x, 512); g.quadraticCurveTo(x + (r() - .5) * 4, 512 - h * .6, x + (r() - .5) * 9, 512 - h); g.stroke(); }
+    return c;
+  }
+  let seaKey = '';
+  function forest(sea) { // painted once per season, then kept on the graphics chip
+    if (sea === seaKey) return; seaKey = sea; gl.activeTexture(gl.TEXTURE1); if (forest.x || !forest.m) { forest.m = {}; forest.x = 0; } if (forest.m[sea]) { gl.bindTexture(gl.TEXTURE_2D, forest.m[sea]); gl.activeTexture(gl.TEXTURE0); return; } const c = paintForest(sea); gl.bindTexture(gl.TEXTURE_2D, forest.m[sea] = gl.createTexture());
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+    gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.activeTexture(gl.TEXTURE0);
+  }
+  // o: {kind, f (0..1 through the day, <0 or >1 at night), tw (minutes past sunset or before sunrise), moon, wind, cloud, seed}
+  function look(o) {
+    const k = o.kind, grey = { clear: 0, partly: .06, cloud: .82, fog: .72, rain: .92, snow: .85, storm: 1 }[k] ?? 0;
+    const inDay = o.f >= 0 && o.f <= 1, e = inDay ? Math.sin(Math.PI * o.f) * .92 + .02 : -Math.min(.5, (o.tw || 0) / 130 + .0);
+    const f = Math.max(0, Math.min(1, o.f)), mf = o.mx ?? .5;
+    return {
+      S: [.02 + .30 * f, HZ + .035 + Math.max(e, -.12) * .21, e], M: [.02 + .26 * mf, HZ + .15 + .05 * Math.sin(Math.PI * mf), .15 + .85 * (o.ill ?? 1), o.moon ?? .5],
+      W: [k === 'clear' ? .10 : k === 'partly' ? .60 : k === 'fog' ? .8 : 1, grey, k === 'fog' ? 1 : k === 'rain' || k === 'storm' ? .14 : k === 'snow' ? .22 : 0, o.wind ?? 8],
+      P: [k === 'rain' ? .75 : k === 'storm' ? 1 : 0, k === 'snow' ? 1 : 0, 0, o.seed || 0], e, grey, k, sea: k === 'snow' ? 'snow' : ['winter', 'winter', 'spring', 'spring', 'spring', 'summer', 'summer', 'summer', 'autumn', 'autumn', 'autumn', 'winter'][o.mon ?? 6], day: Math.max(0, Math.min(1, (e + .1) / .32))
+    };
+  }
+  const drops = [];
+  function draw(w, h, L, t, flash) {
+    forest(L.sea);
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } gl.viewport(0, 0, w, h);
+    gl.uniform2f(U.R, w, h); gl.uniform1f(U.T, t); gl.uniform1f(U.H, HZ); gl.uniform3fv(U.S, L.S); gl.uniform4fv(U.M, L.M); gl.uniform4fv(U.W, L.W); gl.uniform4f(U.P, L.P[0], L.P[1], flash || 0, L.P[3]);
+    const d = new Float32Array(16); drops.slice(-4).forEach((r, i) => { const a = t - r.t; if (a < 4) d.set([r.x, r.y, a, r.a], i * 4); }); gl.uniform4fv(U.D, d);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  // ---- everything close to you is painted on a second canvas ----
+  const mixc = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k)), rgb = (c, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+  let sprite = null, sprKey = '';
+  const FLAKE = (() => { const c = document.createElement('canvas'); c.width = c.height = 32; const g = c.getContext && c.getContext('2d'); if (!g) return c; const q = g.createRadialGradient(16, 16, 0, 16, 16, 16); q.addColorStop(0, 'rgba(255,255,255,1)'); q.addColorStop(.35, 'rgba(255,255,255,.8)'); q.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = q; g.fillRect(0, 0, 32, 32); return c; })();
+  function tone(L) { // colour of the light falling on dock and angler
+    const d = L.day, dusk = Math.exp(-L.e * L.e / .035) * (1 - L.grey * .75);
+    let sh = mixc([14, 20, 38], [40, 58, 84], d); let k = (1 - d) * .80 + dusk * .20 + L.grey * d * .16; const mul = mixc(mixc([44, 54, 84], [255, 255, 255], d), [226, 150, 116], dusk * .8 * Math.max(.55, 1 - Math.max(0, -L.e) * 4)).map(v => v * (1 - L.grey * .16)).map(Math.round); return { sh, mul, k: Math.min(.80, k), rim: dusk > .3 ? [255, 176, 104] : d > .3 ? [255, 240, 208] : [150, 176, 220], ra: (1 - L.grey * .8) * (d > .3 ? .55 : .30), dusk };
+  }
+  // dock and angler, drawn once at high resolution in units of 100 = scene height
+  function paintSprite(px, L) {
+    const s = px / 100, c = document.createElement('canvas'); c.width = Math.ceil(74 * s); c.height = Math.ceil(52 * s); const g = c.getContext('2d'); g.scale(s, s); g.lineJoin = g.lineCap = 'round';
+    const lg = (x0, y0, x1, y1, ...st) => { const q = g.createLinearGradient(x0, y0, x1, y1); st.forEach((v, i) => q.addColorStop(i / (st.length - 1), v)); return q; };
+    const sh = (fill, fn) => { g.beginPath(); fn(); g.fillStyle = fill; g.fill(); };
+    const rnd = (i => () => (i = (i * 16807) % 2147483647) / 2147483647)(77);
+    const R2 = rng(20011), rr = (p, q) => p + R2() * (q - p), line = (col2, w, ...q) => { g.strokeStyle = col2; g.lineWidth = w; g.beginPath(); g.moveTo(q[0], q[1]); if (q.length === 4) g.lineTo(q[2], q[3]); else g.quadraticCurveTo(q[2], q[3], q[4], q[5]); g.stroke(); };
+    // cloth: short threads laid over a shape already on the canvas
+    const threads = (x, y, w, h, n, lo, hi, an) => { for (let i = 0; i < n; i++) { const px = rr(x, x + w), py = rr(y, y + h), l = rr(.25, .8), q = an + rr(-.35, .35); line(R2() > .5 ? hi : lo, rr(.05, .13), px, py, px + Math.cos(q) * l, py + Math.sin(q) * l); } };
+    const post = (x, y, w, h) => { sh(lg(x, 0, x + w, 0, '#54432f', '#8a7257', '#6b553d', '#2b2018'), () => { g.moveTo(x, y); g.lineTo(x + w, y); g.lineTo(x + w + .12, y + h); g.lineTo(x - .10, y + h); g.closePath(); }); for (let i = 0; i < 46; i++) { const px = x + rr(.05, w - .05), py = y + rr(0, h * .9), l = rr(.8, 5); line(R2() > .55 ? 'rgba(214,190,150,.20)' : 'rgba(24,15,8,.42)', rr(.05, .16), px, py, px + rr(-.12, .12), py + l * .5, px + rr(-.1, .1), Math.min(y + h, py + l)); } for (let i = 0; i < 3; i++) { const py = y + rr(2, h * .7), px = x + rr(.4, w - .5); g.strokeStyle = 'rgba(28,17,9,.6)'; g.lineWidth = .1; for (let k = 1; k < 4; k++) { g.beginPath(); g.ellipse(px, py, k * .11, k * .24, 0, 0, 7); g.stroke(); } }
+      for (let i = 0; i < 120; i++) { const u = R2(); sh(hsl(84 + R2() * 30, 24, 14 + R2() * 16, .55 * u), () => g.ellipse(x + rr(0, w), y + h - 5 * (1 - u) * 1.1, rr(.08, .24), rr(.1, .38), 0, 0, 7)); } };
+    // posts behind
+    [[14, 31.5, 1.5, 7], [32, 31.5, 1.6, 8], [52, 31.5, 1.7, 9]].forEach(([x, y, w, h]) => { post(x, y, w, h); sh('rgba(12,8,6,.5)', () => g.rect(x, y, w, h)); });
+    // deck in perspective: far edge y=29.6, near edge y=34.2
+    sh('#1c140d', () => { g.moveTo(9, 29.6); g.lineTo(74, 29.6); g.lineTo(74, 34.4); g.lineTo(4, 34.4); g.closePath(); });
+    for (let i = 0; i < 24; i++) { const a0 = 9 + i * 2.75 + rr(.03, .10), a1 = 9 + (i + 1) * 2.75 - rr(.03, .12), b0 = 4 + i * 2.98 + rr(.03, .12), b1 = 4 + (i + 1) * 2.98 - rr(.04, .15), y0 = 29.6 + rr(-.10, .06), y1 = 34.42 + rr(-.12, .26), L0 = rr(36, 55), H0 = rr(27, 36), S0 = rr(13, 26), at = (u, v) => [a0 + (a1 - a0) * u + ((b0 + (b1 - b0) * u) - (a0 + (a1 - a0) * u)) * v, y0 + (y1 - y0) * v];
+      g.save(); g.beginPath(); g.moveTo(a0, y0); g.lineTo(a1, y0 + rr(-.05, .05)); g.lineTo(b1, y1 + rr(-.08, .08)); g.lineTo(b0, y1); g.closePath(); g.fillStyle = lg(0, 29.6, 0, 34.4, hsl(H0, S0, L0 - 6), hsl(H0, S0, L0 + 4)); g.fill(); g.clip();
+      for (let k = 0; k < 34; k++) { const u = R2(), v = R2() * .8, w = Math.min(1, v + rr(.15, .9)), p = at(u, v), q = at(u + rr(-.05, .05), w); line(R2() > .42 ? hsl(H0 - 5, S0 + 6, L0 - rr(12, 30), rr(.25, .7)) : hsl(H0 + 4, S0, L0 + rr(8, 24), rr(.2, .5)), rr(.04, .13), p[0], p[1], q[0], q[1]); }
+      if (R2() > .45) { const [kx, ky] = at(rr(.25, .75), rr(.15, .85)); sh(hsl(22, 34, 17, .85), () => g.ellipse(kx, ky, .24, .13, 0, 0, 7)); for (let k = 1; k < 4; k++) { g.strokeStyle = hsl(24, 26, 22, .5); g.lineWidth = .06; g.beginPath(); g.ellipse(kx, ky, .24 + k * .15, .13 + k * .09, 0, 0, 7); g.stroke(); } }
+      if (R2() > .72) for (let k = 0; k < 26; k++) { const [mx, my] = at(rr(0, .3), rr(.5, 1)); sh(hsl(78 + R2() * 22, 24, 22 + R2() * 16, .5), () => g.ellipse(mx, my, rr(.05, .2), rr(.04, .11), 0, 0, 7)); }
+      line(hsl(H0, S0 + 4, L0 + 26, .55), .09, a0 + .05, y0, b0 + .05, y1); g.restore(); [[.28, .10], [.72, .11], [.3, .90], [.7, .91]].forEach(([u, v]) => { const [nx, ny] = at(u, v); sh('rgba(26,22,20,.9)', () => g.ellipse(nx, ny, .10, .07, 0, 0, 7)); sh('rgba(255,240,215,.35)', () => g.ellipse(nx - .03, ny - .03, .04, .025, 0, 0, 7)); }); }
+    // front beam, weathered and chipped
+    sh(lg(0, 34.4, 0, 36.8, '#6f5a43', '#4d3b2a', '#2b2017'), () => { g.moveTo(4, 34.25); g.lineTo(74, 34.22); g.lineTo(74, 36.6); for (let x = 74; x > 4; x -= 1.6) g.lineTo(x, 36.55 + rr(-.10, .10)); g.closePath(); });
+    for (let i = 0; i < 260; i++) { const x = rr(4, 72), y = rr(34.6, 36.4), l = rr(.8, 7); line(R2() > .5 ? 'rgba(220,196,156,.17)' : 'rgba(18,11,6,.42)', rr(.04, .13), x, y, x + l / 2, y + rr(-.08, .08), Math.min(74, x + l), y + rr(-.06, .06)); } line('rgba(255,236,200,.28)', .12, 4, 34.28, 74, 34.25);
+    [[7, 35.6, 2.2, 13], [30, 35.6, 2.4, 14.5], [56, 35.6, 2.6, 16]].forEach(([x, y, w, h]) => { post(x, y, w, h); sh(lg(0, y, 0, y + 3, 'rgba(12,8,5,.75)', 'rgba(12,8,5,0)'), () => g.rect(x, y, w, 3)); sh(lg(0, y + h - 5, 0, y + h, 'rgba(10,20,18,0)', 'rgba(10,20,18,.72)'), () => g.rect(x - .1, y + h - 5, w + .2, 5)); });
+    // coil of rope
+    for (let k = 0; k < 5; k++) { g.strokeStyle = k % 2 ? '#a58e63' : '#c4ad7f'; g.lineWidth = .38; g.beginPath(); g.ellipse(20, 32.4 - k * .22, 2.5 - k * .26, .72 - k * .06, 0, 0, 7); g.stroke(); g.setLineDash([.16, .2]); g.strokeStyle = 'rgba(60,42,20,.6)'; g.lineWidth = .30; g.stroke(); g.setLineDash([]); }
+    // tackle box and bucket
+    sh('rgba(20,12,6,.35)', () => g.ellipse(58.5, 33.2, 6.4, .9, 0, 0, 7)); sh(lg(0, 28.4, 0, 33, '#4f7f63', '#2f5a43'), () => g.roundRect(54, 28.6, 8.6, 4.4, .6)); sh(lg(0, 27.6, 0, 29.4, '#6b9c7e', '#3f6e54'), () => g.roundRect(53.8, 27.7, 9, 1.7, .5)); g.strokeStyle = '#24382c'; g.lineWidth = .4; g.beginPath(); g.moveTo(56.8, 27.7); g.quadraticCurveTo(58.3, 25.9, 59.8, 27.7); g.stroke(); sh('#d9b96a', () => g.rect(57.6, 29.1, 1.4, 1));
+    // angler on a low stool, facing the water (left)
+    sh('rgba(20,12,6,.38)', () => g.ellipse(41.5, 33.3, 8, 1, 0, 0, 7));
+    g.strokeStyle = '#3a3f42'; g.lineWidth = .55; g.beginPath(); g.moveTo(41, 27.5); g.lineTo(46.4, 33); g.moveTo(46.4, 27.5); g.lineTo(41, 33); g.stroke(); sh(lg(0, 26.6, 0, 28, '#5d6a52', '#39432f'), () => g.roundRect(39.8, 26.7, 7.6, 1.2, .5));
+    sh(lg(33, 26, 38, 31, '#28384c', '#1d2939'), () => { g.moveTo(43.5, 24.2); g.quadraticCurveTo(37, 22.9, 34.9, 25); g.lineTo(34.4, 31.8); g.lineTo(37, 31.8); g.lineTo(38, 27.6); g.lineTo(43.5, 27.4); g.closePath(); });
+    sh(lg(31, 23, 40, 33, '#4c668a', '#33475f', '#24344a'), () => { g.moveTo(45.8, 23.6); g.quadraticCurveTo(38.6, 22.3, 35.3, 24.4); g.quadraticCurveTo(34, 25.6, 33.7, 28.4); g.lineTo(33.3, 32); g.lineTo(36.3, 32); g.lineTo(37.3, 27.9); g.lineTo(45.4, 28); g.quadraticCurveTo(47, 26, 45.8, 23.6); g.closePath(); });
+    sh(lg(0, 30.6, 0, 33.6, '#5a4632', '#2e2217'), () => { g.moveTo(33, 30.8); g.lineTo(36.6, 30.8); g.lineTo(36.6, 33.2); g.lineTo(30.4, 33.2); g.quadraticCurveTo(30.3, 32, 33, 31.7); g.closePath(); }); sh('#1d150e', () => g.rect(30.4, 33, 6.3, .45));
+    // jacket with folds
+    sh(lg(37, 14, 47.5, 17, '#d98a4a', '#c06a30', '#8a4520'), () => { g.moveTo(40.4, 14.6); g.quadraticCurveTo(43.4, 13.4, 45.6, 15.6); g.quadraticCurveTo(48.4, 19, 47.3, 27.2); g.quadraticCurveTo(43, 28.3, 39.2, 26.9); g.quadraticCurveTo(38.4, 21, 38.9, 17.4); g.quadraticCurveTo(39.1, 15.4, 40.4, 14.6); g.closePath(); });
+    g.strokeStyle = 'rgba(70,28,8,.42)'; g.lineWidth = .32; [[45, 18, 46, 22, 44.6, 26.6], [42.6, 20, 43.6, 23, 41.6, 26.8], [40, 24.2, 43, 25.6, 46.8, 24.6]].forEach(q => { g.beginPath(); g.moveTo(q[0], q[1]); g.quadraticCurveTo(q[2], q[3], q[4], q[5]); g.stroke(); });
+    g.strokeStyle = 'rgba(255,214,160,.55)'; g.lineWidth = .35; g.beginPath(); g.moveTo(39.3, 16.6); g.quadraticCurveTo(38.6, 20.6, 39.3, 26.4); g.stroke();
+    g.save(); g.globalCompositeOperation = 'source-atop'; g.save(); g.beginPath(); g.moveTo(40.4, 14.6); g.quadraticCurveTo(43.4, 13.4, 45.6, 15.6); g.quadraticCurveTo(48.4, 19, 47.3, 27.2); g.quadraticCurveTo(43, 28.3, 39.2, 26.9); g.quadraticCurveTo(38.4, 21, 38.9, 17.4); g.closePath(); g.clip();
+    for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? 'rgba(66,22,10,.34)' : 'rgba(255,226,178,.13)'; g.fillRect(38 + i * 1.28, 13, .52, 16); g.fillStyle = i % 2 ? 'rgba(66,22,10,.30)' : 'rgba(255,226,178,.12)'; g.fillRect(37, 14.4 + i * 1.72, 12, .56); } threads(38, 13.5, 10.5, 15, 900, 'rgba(60,22,8,.26)', 'rgba(255,220,170,.22)', 1.2); [[46.2, 17, 45.2, 21, 46.6, 26], [43.4, 21, 44.6, 24, 42.4, 27], [40.2, 23.4, 42.6, 25, 46.6, 23.6], [44.8, 16.4, 45.6, 18.6, 45, 21]].forEach(q => { line('rgba(38,12,4,.34)', .9, ...q); line('rgba(255,214,160,.08)', .5, q[0] - .7, q[1], q[2] - .7, q[3], q[4] - .7, q[5]); }); g.restore();
+    g.save(); g.beginPath(); g.rect(33, 22, 13.4, 9.4); g.clip(); threads(33.4, 22.6, 12.6, 5.4, 420, 'rgba(12,20,34,.34)', 'rgba(170,192,220,.20)', .1); threads(33.4, 26, 4, 5.6, 260, 'rgba(12,20,34,.34)', 'rgba(170,192,220,.20)', 1.4); g.restore(); threads(30.6, 31.2, 6, 1.8, 110, 'rgba(12,8,4,.45)', 'rgba(210,176,132,.28)', .2); g.restore();
+    // arm to the rod
+    g.strokeStyle = lg(0, 17, 0, 24, '#d07c3e', '#8e4a22'); g.lineWidth = 2.9; g.beginPath(); g.moveTo(42.6, 17.4); g.quadraticCurveTo(41.6, 22.6, 38.4, 22.9); g.lineTo(35.4, 21.6); g.stroke();
+    g.strokeStyle = 'rgba(255,214,160,.35)'; g.lineWidth = .4; g.beginPath(); g.moveTo(41.5, 18); g.quadraticCurveTo(40.6, 21.6, 38.1, 21.8); g.lineTo(35.6, 20.5); g.stroke(); sh(lg(33, 20, 35.4, 22.6, '#e2ae86', '#a8714c'), () => g.ellipse(34.7, 21.3, 1.25, 1.05, .4, 0, 7));
+    g.save(); g.globalCompositeOperation = 'source-atop'; for (let i = 0; i < 260; i++) { const u = R2(), x = u < .55 ? 42.6 - u * 5 : 41 - (u - .55) * 12, y = u < .55 ? 17.4 + u * 9 : 22.9 - (u - .55) * 2.6; const ax = x + rr(-1.1, 1.1), ay = y + rr(-1, 1); line(R2() > .4 ? 'rgba(60,20,8,.26)' : 'rgba(255,220,170,.13)', .09, ax, ay, ax + rr(-.3, .3), ay + rr(.2, .7)); } g.restore();
+    // head, beard and hat
+    sh('#a8714c', () => g.rect(41.2, 12.4, 2.4, 2.8)); sh(lg(39, 9, 44.6, 12, '#e4b28b', '#c18c65', '#8c5c3c'), () => { g.moveTo(39.7, 9); g.quadraticCurveTo(38.9, 10.4, 38.8, 11.2); g.lineTo(39.6, 11.5); g.quadraticCurveTo(39.4, 13.8, 41.2, 14); g.quadraticCurveTo(44.7, 13.9, 44.9, 10.4); g.lineTo(44.6, 8.6); g.closePath(); });
+    sh('rgba(74,48,30,.9)', () => { g.moveTo(39.5, 12); g.quadraticCurveTo(39.4, 14.4, 41.5, 14.3); g.quadraticCurveTo(44, 14, 44.3, 10.8); g.quadraticCurveTo(42.6, 12.6, 39.5, 12); g.closePath(); }); sh('#3a2416', () => g.ellipse(40.4, 10.4, .28, .3, 0, 0, 7)); sh('#b67c56', () => g.ellipse(43.3, 10.9, .55, .8, 0, 0, 7));
+    sh(lg(37, 5, 46.5, 9, '#e9d39c', '#c5a468', '#8a6c3c'), () => { g.moveTo(39.3, 8.3); g.quadraticCurveTo(39.3, 4.7, 42.4, 4.7); g.quadraticCurveTo(45.4, 4.8, 45.7, 8.3); g.closePath(); }); sh(lg(0, 7.4, 0, 8.6, '#5d4426', '#3e2c18'), () => { g.moveTo(39.2, 7.3); g.lineTo(45.6, 7.3); g.lineTo(45.7, 8.4); g.lineTo(39.2, 8.4); g.closePath(); });
+    sh(lg(35, 8, 48, 9.6, '#e3ca90', '#b8965a', '#7a5d33'), () => { g.moveTo(35, 9.2); g.quadraticCurveTo(38, 7.7, 42.4, 7.9); g.quadraticCurveTo(47, 7.8, 48.8, 9); g.quadraticCurveTo(45, 9.4, 42.2, 9.3); g.quadraticCurveTo(38, 9.4, 35, 9.2); g.closePath(); }); sh('rgba(30,18,8,.35)', () => { g.moveTo(38.9, 9.3); g.lineTo(44.8, 9.3); g.quadraticCurveTo(42, 10.4, 39.2, 9.9); g.closePath(); });
+    for (let i = 0; i < 150; i++) { const x = rr(39.6, 44), y = 12.2 + rr(-.6, 1.5) - (x - 39.6) * .22; line(hsl(24 + R2() * 10, 26, 14 + R2() * 22, .85), .08, x, y, x + rr(-.25, .15), y + rr(.35, .85)); }
+    g.save(); g.globalCompositeOperation = 'source-atop'; for (let i = 0; i < 420; i++) { const x = rr(35, 48.6), y = rr(4.8, 9.5); if (y > 7.2 && y < 8.4 && x > 39 && x < 45.8) continue; const d = i % 2 ? 1 : -1; line(R2() > .5 ? 'rgba(84,58,24,.42)' : 'rgba(255,242,206,.40)', .07, x, y, x + .5, y + d * .18); } threads(39.4, 9, 5, 4.4, 60, 'rgba(110,60,34,.22)', 'rgba(255,220,190,.22)', 1); g.restore();
+    g.save(); g.beginPath(); g.moveTo(38.8, 9.2); g.lineTo(44.9, 9.2); g.lineTo(44.6, 10.7); g.quadraticCurveTo(41, 11.6, 38.8, 10.9); g.closePath(); g.fillStyle = lg(0, 9.2, 0, 11.3, 'rgba(24,12,6,.72)', 'rgba(24,12,6,0)'); g.fill(); g.restore(); line('rgba(40,20,10,.7)', .14, 39.8, 10.15, 40.8, 10.05);
+    // snow on deck, then tint everything with the light of the moment
+    if (L.k === 'snow') { sh('rgba(240,246,252,.88)', () => { g.moveTo(9, 29.5); g.lineTo(32, 29.5); g.quadraticCurveTo(24, 31.5, 28, 33.8); g.lineTo(5, 33.9); g.closePath(); }); sh('rgba(240,246,252,.8)', () => { g.moveTo(63, 29.5); g.lineTo(74, 29.5); g.lineTo(74, 33.6); g.quadraticCurveTo(66, 33, 63, 29.5); }); sh('#eef4fa', () => { g.moveTo(39.7, 6.4); g.quadraticCurveTo(42.4, 3.7, 45.3, 6.4); g.quadraticCurveTo(42.4, 5.8, 39.7, 6.4); }); }
+    const tn = tone(L); lightUp(g, c, L); g.globalCompositeOperation = 'source-atop';
+    g.fillStyle = lg(30, 0, 62, 0, rgb(tn.rim, tn.ra * .42), rgb(tn.rim, 0)); g.fillRect(0, 0, 74, 52); return c;
+  }
+  // reeds in front, left corner: tapered blades, some dry, some snapped
+  const REEDS = (() => { const r = rng(991); return Array.from({ length: 74 }, (_, i) => { const t = i % 6 === 0; return { t, x: Math.pow(r(), 1.7) * 27 - 2, h: t ? 17 + r() * 10 : 8 + r() * 19, b: (r() - .42) * (t ? 3 : 13), w: t ? .34 : .55 + r() * .75, c: r(), dry: r(), p: r() * 6, snap: !t && r() > .86, l: r(), d: r() }; }).sort((a, b) => a.d - b.d); })();
+  let bank = null, bankKey = '', pads = null;
+  function paintBank(px, L) { // mossy rocks and grass tufts in the corner
+    const s = px / 100, c = canv(46 * s, 26 * s), g = c.getContext('2d'), r = rng(5150), sn = L.k === 'snow'; g.scale(s, s); g.lineCap = 'round';
+    [[4, 21, 9.5, 6.6, 34], [17, 22.6, 7.2, 4.6, 30], [27.5, 23, 5.6, 3.6, 38], [10.5, 24.2, 6, 3.6, 42], [35, 25, 2.6, 1.5, 33]].forEach(([x, y, w, h, l], n) => {
+      const pts = Array.from({ length: 15 }, (_, i) => { const a = i / 15 * 6.283, k = .80 + r() * .28; return [x + Math.cos(a) * w * k, y + Math.sin(a) * h * k * (Math.sin(a) < 0 ? 1 : .7)]; }), path = () => { g.beginPath(); g.moveTo((pts[14][0] + pts[0][0]) / 2, (pts[14][1] + pts[0][1]) / 2); pts.forEach((p, i) => { const q = pts[(i + 1) % 15]; g.quadraticCurveTo(p[0], p[1], (p[0] + q[0]) / 2, (p[1] + q[1]) / 2); }); g.closePath(); };
+      g.save(); path(); const q = g.createLinearGradient(x + w * .4, y - h, x - w * .3, y + h); q.addColorStop(0, hsl(36, 8, l + 24)); q.addColorStop(.45, hsl(34, 7, l)); q.addColorStop(1, hsl(200, 10, 11)); g.fillStyle = q; g.fill(); g.clip();
+      for (let i = 0; i < 900; i++) { const a = r() * 6.283, k = Math.sqrt(r()), px2 = x + Math.cos(a) * k * w * 1.1, py = y + Math.sin(a) * k * h * 1.1; g.fillStyle = r() > .5 ? `rgba(12,12,12,${.08 + r() * .22})` : `rgba(255,248,232,${.05 + r() * .20})`; g.beginPath(); g.ellipse(px2, py, .05 + r() * .22, .04 + r() * .13, r() * 3, 0, 7); g.fill(); }
+      for (let i = 0; i < 7; i++) { let cx = x + (r() - .5) * w * 1.5, cy = y - h * (.2 + r() * .6); g.strokeStyle = `rgba(8,8,8,${.25 + r() * .3})`; g.lineWidth = .07 + r() * .10; g.beginPath(); g.moveTo(cx, cy); for (let k = 0; k < 5; k++) { cx += (r() - .45) * 1.6; cy += r() * 1.1; g.lineTo(cx, cy); } g.stroke(); }
+      for (let i = 0; i < (n === 2 ? 170 : 520); i++) { const a = r() * 6.283, k = Math.pow(r(), .6), px2 = x - w * .15 + Math.cos(a) * k * w * .8, py = y - h * .82 + Math.abs(Math.sin(a)) * k * h * .55 * (n % 2 ? .6 : 1); g.strokeStyle = sn ? hsl(212, 20, 84 + r() * 15, .9) : hsl(72 + r() * 30, 28, 17 + r() * 24, .75); g.lineWidth = .10 + r() * .1; g.beginPath(); g.moveTo(px2, py); g.lineTo(px2 + (r() - .5) * .3, py - .15 - r() * .32); g.stroke(); } g.restore(); });
+    for (let i = 0; i < 190; i++) { const x = Math.pow(r(), 1.5) * 26, y = 25.5 - r() * 3, h = 2 + r() * 6; g.strokeStyle = sn ? hsl(205, 12, 58 + r() * 32) : L.sea === 'winter' || L.sea === 'autumn' ? hsl(36 + r() * 14, 30, 22 + r() * 30) : hsl(74 + r() * 26, 30, 16 + r() * 28); g.lineWidth = .09 + r() * .17; const b2 = (r() - .5) * 3.4; g.beginPath(); g.moveTo(x, y + 1); g.quadraticCurveTo(x + b2 * .2, y - h * .6, x + b2, y - h); g.stroke(); }
+    lightUp(g, c, L, 46, 26); return c;
+  }
+  const lightUp = (g, c, L) => { const m = tone(L).mul.map(v => v / 255), im = g.getImageData(0, 0, c.width, c.height), d = im.data; for (let i = 0; i < d.length; i += 4) if (d[i + 3]) { d[i] *= m[0]; d[i + 1] *= m[1]; d[i + 2] *= m[2]; } g.putImageData(im, 0, 0); };
+  function paintPad(L, seed) { const c = canv(120, 52), g = c.getContext('2d'), r = rng(seed); g.translate(60, 25); g.scale(1, .40); const sea = L.sea; g.save(); g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, 54, .28, 6.05); g.closePath(); const q = g.createRadialGradient(-10, -14, 4, 0, 0, 56); const H0 = sea === 'summer' || sea === 'spring' ? 96 : 58; q.addColorStop(0, hsl(H0, 30, 42)); q.addColorStop(.75, hsl(H0 + 8, 32, 27)); q.addColorStop(1, hsl(40, 34, 28)); g.fillStyle = q; g.fill(); g.clip(); for (let i = 0; i < 17; i++) { const a = .3 + i * .345; g.strokeStyle = 'rgba(214,226,160,.36)'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(Math.cos(a) * 30 + r() * 5, Math.sin(a) * 30, Math.cos(a + .06) * 54, Math.sin(a + .06) * 54); g.stroke(); } for (let i = 0; i < 260; i++) { const a = r() * 6.3, k = Math.sqrt(r()) * 54; g.fillStyle = r() > .5 ? 'rgba(20,30,8,.20)' : 'rgba(236,240,190,.15)'; g.fillRect(Math.cos(a) * k, Math.sin(a) * k, 1 + r() * 3, 1 + r() * 4); } g.restore(); lightUp(g, c, L, 120, 130); return c; }
+  const birds = [0, 1, 2, 3, 4].map(i => ({ dx: i * 3.1 + (i % 2), dy: Math.abs(i - 2) * 1.5 + (i % 3) * .5, p: i * 1.3 })), rain = Array.from({ length: 150 }, (_, i) => ({ x: Math.random(), y: Math.random(), z: .35 + Math.random() * .65 })), snow = Array.from({ length: 190 }, () => ({ x: Math.random(), y: Math.random(), z: .25 + Math.random() * .75, p: Math.random() * 6 }));
+  let fish = { t0: 2.5, x: .20, dir: 1 }, spl = [], bite = 0;
+  function over(w, h, L, t, dt, live) {
+    const g = f2, s = h / 100, W = w / s; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h); g.scale(s, s); g.lineCap = 'round';
+    const tn = tone(L), wind = L.W[3], hy = (1 - HZ) * 100, col = (c, a = 1) => rgb(c.map((v, i) => Math.round(v * tn.mul[i] / 255)), a), wet = L.P[0] > 0;
+    // birds
+    if (!wet && L.k !== 'snow' && L.k !== 'fog' && L.day > .25) { const cyc = (t % 46) / 30; if (cyc < 1) birds.forEach(b => { const x = -14 + cyc * (W + 30) - b.dx, y = 27 + Math.sin(cyc * 5) * 3 + b.dy, f = Math.sin(t * 7.5 + b.p) * (.45 + .55 * Math.max(0, Math.sin(t * .9 + b.p))), a = 1.25; g.strokeStyle = col([44, 52, 60], .85); g.lineWidth = .26; g.beginPath(); g.moveTo(x - a, y - f * .8); g.quadraticCurveTo(x - a * .45, y - .35 - f * .35, x, y); g.quadraticCurveTo(x + a * .45, y - .35 - f * .35, x + a, y - f * .8); g.stroke(); }); }
+    // jumping fish
+    const ft = t - fish.t0; if (live && ft > 0 && L.k !== 'storm') {
+      if (ft < 1.05) { const u = ft / 1.05, fx0 = fish.x * W + fish.dir * u * 9, y = hy + 17 - Math.sin(Math.PI * u) * 10.5, an = Math.atan2(-Math.cos(Math.PI * u) * 1.25, fish.dir);
+        if (!fish.a) { fish.a = 1; splash(fish.x * W, hy + 17, 1); hit(fish.x * W, hy + 17, W, .9, t); }
+        g.save(); g.beginPath(); g.rect(0, 0, W, hy + 17.3); g.clip(); g.translate(fx0, y); g.rotate(an); if (fish.dir < 0) g.scale(1, -1); const bend = Math.sin(t * 24) * .5;
+        const q = g.createLinearGradient(0, -1.3, 0, 1.4); q.addColorStop(0, col([62, 82, 58])); q.addColorStop(.5, col([176, 186, 150])); q.addColorStop(1, col([244, 242, 226])); g.fillStyle = q;
+        g.beginPath(); g.moveTo(3.6, 0); g.quadraticCurveTo(1, -1.7, -2.6, -.25); g.lineTo(-4.4, -1.4 + bend); g.quadraticCurveTo(-3.7, 0, -4.3, 1.4 + bend); g.lineTo(-2.6, .3); g.quadraticCurveTo(.8, 1.7, 3.6, 0); g.fill(); g.fillStyle = col([120, 104, 60]); g.beginPath(); g.moveTo(.9, -1.05); g.lineTo(-.9, -2); g.lineTo(-1.1, -.7); g.fill(); g.fillStyle = '#14181a'; g.beginPath(); g.arc(2.6, -.2, .2, 0, 7); g.fill(); g.restore();
+      } else if (fish.a === 1) { fish.a = 2; splash(fish.x * W + fish.dir * 9, hy + 17, 1.4); hit(fish.x * W + fish.dir * 9, hy + 17, W, 1.2, t); }
+      if (ft > 9 + (fish.gap || 0)) { const dir = Math.random() > .5 ? 1 : -1; fish = { t0: t + .1, x: (dir > 0 ? .18 : .27) + Math.random() * .05, dir, gap: Math.random() * 9 }; }
+    }
+    // splash drops
+    spl = spl.filter(d => d.y < d.g + .1 && d.l < 2); spl.forEach(d => { d.l += dt; d.x += d.vx * dt; d.y += d.vy * dt; d.vy += 52 * dt; g.fillStyle = col([236, 246, 250], .9); g.beginPath(); g.arc(d.x, d.y, d.r, 0, 7); g.fill(); });
+    // dock and angler with a rippled reflection
+    const key = [Math.round(s * 100), L.k, L.sea, L.day.toFixed(1), L.e.toFixed(1)].join(); if (key !== sprKey) { sprite = paintSprite(Math.min(1500, Math.max(700, h * 1.25)), L); sprKey = key; }
+    const sw = 74, sh2 = 52, ox = W - 56, oy = hy - 21, wl = oy + 48.5; // water line of the front posts
+    g.save(); g.globalAlpha = .40; const sl = 30; for (let i = 0; i < sl; i++) { const y0 = i / sl * 30, sy = 48.5 - y0 * 1.55; if (sy < 0) break; const hh = 30 / sl + .06; const off = Math.sin(i * .9 + t * 2.1) * (.12 + i * .030) + Math.sin(i * .37 - t * 1.3) * .22; g.globalAlpha = .42 * (1 - i / sl * .75); g.drawImage(sprite, 0, Math.max(0, (sy - 1.6)) / sh2 * sprite.height, sprite.width, 1.6 / sh2 * sprite.height, ox + off, wl + y0, sw, hh); } g.restore();
+    // shadow under the deck on the water
+    for (let i = 0; i < 26; i++) { const sg = g.createLinearGradient(0, oy + 36, 0, oy + 49); sg.addColorStop(0, 'rgba(4,14,20,.030)'); sg.addColorStop(1, 'rgba(4,14,20,0)'); g.fillStyle = sg; g.fillRect(ox + 1 + i * .42, oy + 36.4, W, 13); }
+    const br = Math.sin(t * 1.25) * .16; g.drawImage(sprite, ox, oy, sw, sh2);
+    // rod, bent line, float
+    const bx = ox - 13.5, by = hy + 14.5 + Math.sin(t * 1.9) * .28, dip = Math.max(0, Math.sin(t * .55) - .93) * 22, hx = ox + 34.6, hy2 = oy + 21.4, tx = ox + 1.5 + Math.sin(t * .8) * .35, ty = oy - 3.5 + Math.sin(t * 1.1) * .45 + dip * .8;
+    if (dip > .9 && !bite) { bite = 1; hit(bx, by, W, .8, t); } if (dip < .1) bite = 0;
+    g.lineWidth = .95; g.strokeStyle = col([196, 160, 112]); g.beginPath(); g.moveTo(hx + 3.4, hy2 + 1.9); g.lineTo(hx - 1.8, hy2 - 1); g.stroke();
+    const rp = (k, lw, c) => { g.lineWidth = lw; g.strokeStyle = c; g.beginPath(); g.moveTo(hx - 1.8, hy2 - 1); g.quadraticCurveTo(hx - 17, hy2 - 13.5, tx, ty); g.stroke(); }; rp(0, .52, col([38, 30, 26])); rp(0, .17, rgb(tn.rim, tn.ra * .9)); g.fillStyle = col([70, 76, 82]); g.beginPath(); g.arc(hx - .3, hy2 + 1, .85, 0, 7); g.fill();
+    g.lineWidth = .13; g.strokeStyle = L.day > .4 ? 'rgba(250,252,255,.75)' : 'rgba(200,214,240,.5)'; g.beginPath(); g.moveTo(tx, ty); g.quadraticCurveTo((tx + bx) / 2 + 1.5 + Math.sin(t * .7) * .8, by - 13, bx, by - 1.6 + dip * .5); g.stroke();
+    for (let i = 0; i < 2; i++) { const u = (t * .42 + i * .5) % 1; g.strokeStyle = col([240, 248, 252], .42 * (1 - u)); g.lineWidth = .2; g.beginPath(); g.ellipse(bx, by + .6, 1 + u * 5.5, .32 + u * 1.7, 0, 0, 7); g.stroke(); }
+    g.save(); g.beginPath(); g.rect(bx - 4, by - 8, 8, 8.7); g.clip(); g.translate(bx, by + dip * .7); g.rotate(Math.sin(t * 1.6) * .12 + .08); g.strokeStyle = col([240, 236, 220]); g.lineWidth = .28; g.beginPath(); g.moveTo(0, -3.4); g.lineTo(0, -1); g.stroke(); const fb = g.createRadialGradient(-.35, -.7, .1, 0, 0, 1.3); fb.addColorStop(0, col([255, 150, 120])); fb.addColorStop(.5, col([222, 60, 40])); fb.addColorStop(1, col([130, 26, 18])); g.fillStyle = fb; g.beginPath(); g.ellipse(0, -.2, .95, 1.25, 0, 0, 7); g.fill(); g.fillStyle = col([248, 246, 238]); g.fillRect(-.95, .15, 1.9, .5); g.restore();
+    // lily pads, corner rocks and reeds
+    if (key !== bankKey) { bankKey = key; bank = paintBank(Math.min(1300, Math.max(500, h)), L); pads = L.k === 'snow' || L.sea === 'winter' ? [] : [paintPad(L, 31), paintPad(L, 77), paintPad(L, 143)]; }
+    if (pads.length) [[36.5, 84.6, 5.6, 0], [31.4, 87.4, 7, 1], [40.6, 88.6, 7.6, 2], [29.6, 82.2, 4.2, 2], [47, 86.4, 4.8, 1]].forEach(([x, y, w2, n]) => { const by2 = y + Math.sin(t * 1.1 + x) * .16, bx2 = x + Math.sin(t * .5 + x) * .25; g.fillStyle = 'rgba(3,14,18,.30)'; g.beginPath(); g.ellipse(bx2 + .3, by2 + w2 * .05, w2 * .47, w2 * .18, 0, 0, 7); g.fill(); g.drawImage(pads[n], bx2 - w2 / 2, by2 - w2 * .21, w2, w2 * .433); });
+    g.drawImage(bank, -1, 72.5, 53, 30);
+    const dryAll = L.sea === 'winter' || L.sea === 'snow' ? 1 : L.sea === 'autumn' ? .72 : .16;
+    REEDS.forEach(r => { const sway = Math.sin(t * (.9 + wind * .03) + r.p + r.x * .12) * (.30 + wind * .045) * (r.h / 16) + wind * .02, x0 = r.x, y0 = 101, dry = r.dry < dryAll, lum = .62 + r.l * .5, base = (dry ? mixc([116, 92, 54], [196, 170, 112], r.c) : mixc([44, 68, 30], [118, 134, 62], r.c)).map(v => v * lum);
+      const x2 = x0 + r.b + sway * 2.2, y2 = y0 - r.h - 2, x1 = x0 + r.b * .22 + sway * .8, y1 = y0 - r.h * .72, w = r.w;
+      if (r.t) { g.lineWidth = w * 1.5; g.strokeStyle = col(base); g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo(x1, y1, x2, y2); g.stroke(); g.lineWidth = w * .4; g.strokeStyle = col([226, 214, 168], .5); g.beginPath(); g.moveTo(x0 + .14, y0); g.quadraticCurveTo(x1 + .14, y1, x2 + .1, y2); g.stroke();
+        const ang = Math.atan2(y2 - y1, x2 - x1), hl = 4.4 + r.l * 1.4; g.save(); g.translate(x2, y2 + 1.4); g.rotate(ang + Math.PI / 2); g.fillStyle = col([74, 44, 24]); g.beginPath(); g.roundRect(-.72, 0, 1.44, hl, .7); g.fill(); g.fillStyle = col([132, 86, 50], .9); g.beginPath(); g.roundRect(-.10, .3, .62, hl - .7, .3); g.fill(); g.lineWidth = .09; for (let k = 0; k < 26; k++) { const yy = .25 + k / 26 * (hl - .5), v = (k * 37 % 11) / 11; g.strokeStyle = k % 2 ? col([40, 22, 12], .7) : col([186, 134, 84], .6); g.beginPath(); g.moveTo(-.78 + v * .5, yy); g.lineTo(-.2 + v * .9, yy + .10); g.stroke(); } g.strokeStyle = col([150, 120, 70]); g.lineWidth = .16; g.beginPath(); g.moveTo(0, 0); g.lineTo(.05, -2.2); g.stroke(); if (r.c > .6) { g.fillStyle = col([214, 196, 160], .8); for (let k = 0; k < 9; k++) { g.beginPath(); g.ellipse(.55 + (k % 3) * .16, .6 + k * .22, .26, .12, k, 0, 7); g.fill(); } } g.restore(); return; }
+      const ex = r.snap ? x1 + (r.b > 0 ? 1 : -1) * r.h * .34 : x2, ey = r.snap ? y1 + r.h * .20 : y2, q = (o) => { g.beginPath(); g.moveTo(x0 - w * .5 * o, y0); g.quadraticCurveTo(x1 - w * .62 * o, y1, ex, ey); g.quadraticCurveTo(x1 + w * .62, y1, x0 + w * .5, y0); g.closePath(); g.fill(); };
+      g.fillStyle = col(base); q(1); g.fillStyle = col(mixc(base, [8, 14, 6], .42), .75); q(-.10); g.lineWidth = .09; g.strokeStyle = col(mixc(base, [255, 246, 206], .55), .75); g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo(x1, y1, ex, ey); g.stroke(); });
+    if (wet) { const a = L.k === 'storm' ? 1 : .75, sl2 = .06 + wind * .006; g.lineWidth = .16; rain.forEach((r, i) => { if (i > 150 * a) return; r.y += dt * (1.5 + r.z * 1.7); if (r.y > 1.05) { r.y = -.1 - Math.random() * .1; r.x = Math.random() * 1.25; } const len = 3 + r.z * 6.5, x = r.x * W * 1.1 - r.y * sl2 * 100, y = r.y * 105; g.strokeStyle = `rgba(222,234,244,${(.10 + r.z * .30) * (.5 + .5 * L.day)})`; g.lineWidth = .08 + r.z * .15; g.beginPath(); g.moveTo(x, y); g.lineTo(x - sl2 * len, y + len); g.stroke(); }); }
+    if (L.k === 'snow') snow.forEach(r => { r.y += dt * (.035 + r.z * .075); r.x += dt * (Math.sin(t * .8 + r.p) * .018 + wind * .0012); if (r.y > 1.03) { r.y = -.03; r.x = Math.random(); } if (r.x > 1.03) r.x = -.03; const q = .5 + r.z * r.z * 1.9; g.globalAlpha = (.95 - r.z * .30) * (.45 + .55 * L.day); g.drawImage(FLAKE, r.x * W - q / 2, r.y * 100 - q / 2, q, q); g.globalAlpha = 1; });
+  }
+  const splash = (x, y, k) => { for (let i = 0; i < 13 * k; i++) spl.push({ x: x + (Math.random() - .5) * 1.5, y: y - .1, g: y, vx: (Math.random() - .5) * 13 * k, vy: -(7 + Math.random() * 15) * k, r: .10 + Math.random() * .22, l: 0 }); };
+  const hit = (x, y, W, a, t) => { drops.push({ x: (x - W / 2) / 100, y: 1 - y / 100, t, a }); if (drops.length > 4) drops.shift(); };
+  // ---- running it: one canvas pair moves to whichever hero is on screen ----
+  let host = null, cur = null, cfg = null, raf = 0, last = 0, clock = 20, scale = 1, slow = 0, seen = true, flash = 0, fnext = 6, lost = false, still = false, gap = 14;
+  const size = () => { const r = host.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 3); return [r.width, r.height, dpr]; };
+  function paint(dt) {
+    const [w, h, dpr] = size(); if (!w || !h) return; const gs = Math.min(1.9, dpr) * scale, fs = Math.min(2.2, dpr); const fw = Math.round(w * fs), fh = Math.round(h * fs); if (fx.width !== fw || fx.height !== fh) { fx.width = fw; fx.height = fh; }
+    if (cur.k === 'storm') { fnext -= dt; if (fnext < 0) { flash = 1; fnext = 5 + Math.random() * 9; } flash = Math.max(0, flash - dt * 3.2); } else flash = 0;
+    draw(Math.round(w * gs), Math.round(h * gs), cur, clock, still ? 0 : flash * (.6 + .4 * Math.sin(clock * 60))); over(fw, fh, cur, clock, dt, !still);
+  }
+  function tick(now) {
+    raf = 0; if (!host || !cur || !seen || lost || document.hidden || !host.isConnected || !host.offsetParent) return; const el = Math.min(.1, (now - last) / 1000 || .016);
+    if (el * 1000 < gap) { raf = requestAnimationFrame(tick); return; } last = now; clock += el; paint(el);
+    if (el > (gap > 14 ? .05 : .028)) slow++; else slow = Math.max(0, slow - .5); if (slow > 24) { slow = 0; if (scale > .5) scale *= .82; else gap = 30; }
+    raf = requestAnimationFrame(tick);
+  }
+  const wake = () => { if (!host || !cur || lost) return; if (still) { paint(0); return; } if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const io = typeof IntersectionObserver === 'function' ? new IntersectionObserver(es => { const e = es.filter(x => x.target === host).pop(); if (e) { seen = e.isIntersecting; if (seen) wake(); } }) : null;
+  ok = init();
+  if (ok) {
+    cv.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; }); cv.addEventListener('webglcontextrestored', () => { forest.x = 1; lost = !init(); wake(); });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); }); addEventListener('resize', () => wake());
+  }
+  return {
+    get ok() { return ok; },
+    set(o) { cfg = o; cur = look(o); wake(); },
+    show(el, noMotion) { if (!ok) return; still = !!noMotion; if (host !== el) { if (io && host) io.unobserve(host); host = el; el.append(cv, fx); seen = true; if (io) io.observe(el); } if (!cur) cur = look({ kind: 'partly', f: .4 }); wake(); },
+    tap(x, y) { if (!host || !cur || still) return false; const r = host.getBoundingClientRect(), px = (x - r.left - r.width / 2) / r.height, py = 1 - (y - r.top) / r.height; if (py > HZ - .02 || py < 0) return false; drops.push({ x: px, y: py, t: clock, a: 1.4 }); if (drops.length > 4) drops.shift(); return true; },
+    // one still picture, for lake cards and share cards
+    snap(o, w, h, people) { if (!ok || lost) return null; const L = look(o), c = document.createElement('canvas'); c.width = w; c.height = h; const keep = drops.splice(0); draw(w, h, L, 40 + (o.seed || 0) * 7); const g = c.getContext('2d'); g.drawImage(cv, 0, 0); if (people) { const a = fx.width, b = fx.height; fx.width = w; fx.height = h; over(w, h, L, 41.3, 0, false); g.drawImage(fx, 0, 0); fx.width = a || 1; fx.height = b || 1; } drops.push(...keep); wake(); return c; },
+    _frame(o, t) { still = true; clock = t; cur = look(o); paint(0); }
+  };
+})();
 const skyKind = c => c === 0 ? 'clear' : c <= 2 ? 'partly' : c === 3 ? 'cloud' : c <= 48 ? 'fog' : c <= 67 ? 'rain' : c <= 77 ? 'snow' : c <= 82 ? 'rain' : c <= 86 ? 'snow' : 'storm';
 
 function scene(kind, night, uid) {
@@ -1244,7 +1712,8 @@ function scene(kind, night, uid) {
 function renderHome({ c, D, i, today, s, why, w1, sr, ss, R }) {
   const code = today ? c.weather_code : D.weather_code[i], nowT = new Date(c.time), night = today && (nowT < sr || nowT > ss);
   if (today) { sunInfo = { sr: sr.getTime(), ss: ss.getTime(), t0: nowT.getTime(), at: Date.now() }; tickNight(); }
-  const sk = skyKind(code) + night; [['#scHome', 'h'], ['#scWx', 'w']].forEach(([q, u]) => { const el = $(q); if (el.dataset.k !== sk) { el.innerHTML = scene(skyKind(code), night, u); el.dataset.k = sk; } });
+  setSky({ kind: skyKind(code), today, sr: sr.getTime(), ss: ss.getTime(), now: nowT.getTime(), at: Date.now(), wind: today ? c.wind_speed_10m : D.wind_speed_10m_max[i], date: D.time[i], seed: Math.abs(Math.round(place.lat * 7 + place.lon * 11)) % 29 * .41 });
+  const sk = skyKind(code) + night; if (!Lake.ok) [['#scHome', 'h'], ['#scWx', 'w']].forEach(([q, u]) => { const el = $(q); if (el.dataset.k !== sk) { el.innerHTML = scene(skyKind(code), night, u); el.dataset.k = sk; } });
   $('#heroW').classList.toggle('night', night);
   const hr = nowT.getHours();
   $('#hello').textContent = (hr < 5 ? 'Good night' : hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening') + ', ' + (uname || 'angler');
@@ -1257,7 +1726,7 @@ function renderHome({ c, D, i, today, s, why, w1, sr, ss, R }) {
   const m = moon(D.time[i]); $('#sxMo').textContent = m.pct + '%'; $('#sxMoN').textContent = m.name;
   $('#qaTime').textContent = hm(w1[0]); $('#qaTimeS').textContent = `Dawn ${hm(w1[0])} to ${hm(w1[1])}`;
   $('#qaWx').textContent = temp + '°'; $('#qaWxS').textContent = 'Rain up to ' + rainMax + '% ' + (today ? 'today' : 'that day');
-  homeBits(); renderSpots();
+  homeBits(); renderSpots(); renderWeek();
   if (!entered) { entered = true; enter(curView); }
 }
 function homeBits() {
@@ -1312,7 +1781,7 @@ function renderLakes(state) {
   const el = $('#lakes'), msg = t => `<p class="note">${t}</p>`;
   if (state === 'loading') { el.innerHTML = msg('Looking for lakes…'); return; }
   if (state === 'error') { el.innerHTML = msg('Could not load lakes right now.'); return; }
-  el.innerHTML = lakes.length ? lakes.map((l, k) => `<button class="card hspc" data-lake="${esc(l.id)}">${lakeArt(k)}<span><b>${esc(l.name)}</b><small>${esc(l.type)} · ${l.d < 10 ? l.d.toFixed(1) : Math.round(l.d)} km</small></span></button>`).join('') : msg('No lakes found within 25 km.');
+  el.innerHTML = lakes.length ? lakes.map((l, k) => `<button class="card hspc" data-lake="${esc(l.id)}">${(t => t ? `<img class="lth" src="${t}" alt="">` : lakeArt(k))(lakeThumb(l.id, k))}<span><b>${esc(l.name)}</b><small>${esc(l.type)} · ${l.d < 10 ? l.d.toFixed(1) : Math.round(l.d)} km</small></span></button>`).join('') : msg('No lakes found within 25 km.');
 }
 function renderSpots() { renderLakes(); }
 $('#lakes').addEventListener('click', e => { const b = e.target.closest('[data-lake]'); if (b) openLake(b.dataset.lake); });
@@ -1358,6 +1827,7 @@ async function renderIns() {
   $('#insp').innerHTML = rows.length ? rows.map(([n, c], k) => `<div class="spb"><div><b>${esc(n)}</b><span>${c} · ${Math.round(c / tot * 100)}%</span></div><i><u style="width:${c / rows[0][1] * 100}%;background:${col[k % 5]}"></u></i></div>`).join('') : '<p class="empty" style="margin:10px 0 0">No catches logged yet</p>';
   const hrs = logs.filter(e => e.species).map(e => new Date(e.ts).getHours()), tip = $('#intip');
   if (hrs.length >= 3) { let best = 0, bs = 0; for (let h = 0; h < 24; h++) { const n = hrs.filter(x => x === h || x === (h + 1) % 24).length; if (n > best) { best = n; bs = h; } } tip.hidden = false; tip.innerHTML = `<b>Smart tip</b><p>${best} of your ${hrs.length} catches came between ${String(bs).padStart(2, '0')}:00 and ${String((bs + 2) % 24).padStart(2, '0')}:00.</p>`; } else tip.hidden = true;
+  renderPatterns(); if (logs.filter(e => e.species).length >= 10) tip.hidden = true;
 }
 function renderProf() { $('#pname').value = uname; $('#pfav').textContent = (uname || 'A').charAt(0).toUpperCase(); }
 $('#pname').addEventListener('input', e => { uname = e.target.value.trim().slice(0, 24); try { localStorage.setItem('name', uname); } catch {} $('#pfav').textContent = (uname || 'A').charAt(0).toUpperCase(); const h = $('#hello'); h.textContent = h.textContent.replace(/,.*$/, '') + ', ' + (uname || 'angler'); });
@@ -1397,15 +1867,15 @@ function fishSVG(sp, w = 96, sil = false) {
   const a = sp.art, h = a.h, id = 'fh' + fishN++, yt = x => 40 - h * prof(x), yb = x => 40 + h * 1.05 * prof(x), r1 = v => Math.round(v * 10) / 10;
   const body = `M6 40C28 ${r1(40 - h * .8)} 70 ${40 - h} 112 ${r1(40 - h * .6)}C135 ${r1(40 - h * .3)} 150 38 162 38L162 42C150 42 135 ${r1(40 + h * .35)} 112 ${r1(40 + h * .65)}C70 ${r1(40 + h * 1.05)} 28 ${r1(40 + h * .85)} 6 40Z`;
   const tail = `M158 40L192 ${40 - a.t}Q183 40 192 ${40 + a.t}Z`, dx = a.dx || 88, dw = a.f > 14 ? 36 : 22;
-  const dors = `M${dx - dw / 2} ${r1(yt(dx - dw / 2))}Q${dx} ${r1(yt(dx) - a.f * 1.7)} ${dx + dw / 2} ${r1(yt(dx + dw / 2))}Z`;
-  const anal = `M118 ${r1(yb(118))}Q130 ${r1(yb(130) + 9)} 146 ${r1(yb(146))}Z`, pelv = `M72 ${r1(yb(72))}l12 9l-3-9Z`;
+  const dors = `M${dx - dw / 2} ${r1(yt(dx - dw / 2) + h * .45)}L${dx - dw / 2} ${r1(yt(dx - dw / 2))}Q${dx - dw * .3} ${r1(yt(dx) - a.f * 1.25)} ${dx} ${r1(yt(dx) - a.f * .85)}T${dx + dw / 2 + 4} ${r1(yt(dx + dw / 2) - 1)}L${dx + dw / 2} ${r1(yt(dx + dw / 2) + h * .45)}Z`;
+  const anal = `M116 ${r1(yb(116) - h * .5)}L118 ${r1(yb(118))}Q124 ${r1(yb(124) + 11)} 131 ${r1(yb(131) + 8)}T146 ${r1(yb(146))}L140 ${r1(yb(140) - h * .3)}Z`, pelv = `M68 ${r1(yb(70) - h * .5)}L72 ${r1(yb(72) - 1)}Q80 ${r1(yb(80) + 10)} 90 ${r1(yb(88) + 7)}Q88 ${r1(yb(86))} 86 ${r1(yb(86) - h * .5)}Z`;
   if (sil) return `<svg viewBox="-10 0 210 80" width="${w}" aria-hidden="true" fill="currentColor"><path d="${body}"/><path d="${tail}"/><path d="${dors}"/><path d="${anal}"/></svg>`;
   const dk = a.dark || '#2E3426'; let pat = '';
   if (a.pat === 'bands') pat = [44, 60, 76, 92, 108, 124].map(x => `<rect x="${x}" y="0" width="7" height="80" fill="${dk}" opacity=".3" transform="skewX(-8)"/>`).join('');
   else if (a.pat === 'spots' || a.pat === 'stripe') pat = (a.pat === 'stripe' ? '<rect y="37" width="200" height="6" fill="#E9A4B0" opacity=".85"/>' : '') + Array.from({ length: 16 }, (_, i) => `<circle cx="${r1(30 + ((.5 + i * .7549) % 1) * 112)}" cy="${r1(40 - h * .6 + ((.5 + i * .5698) % 1) * h * 1.15)}" r="${2 + (i % 3) * .5}" fill="${dk}" opacity=".4"/>`).join('');
   else if (a.pat === 'mottled') pat = Array.from({ length: 14 }, (_, i) => `<ellipse cx="${r1(24 + ((.5 + i * .7549) % 1) * 130)}" cy="${r1(40 - h * .6 + ((.5 + i * .5698) % 1) * h * 1.2)}" rx="${5 + i % 3 * 2}" ry="${3 + i % 2 * 2}" fill="#8A958C" opacity=".35"/>`).join('');
   const bar = a.barbels ? '<path d="M8 42q-6 4-8 9M10 43q-5 6-5 12" stroke="#5A4A2A" stroke-width="1.4" fill="none"/>' : a.whiskers ? '<path d="M8 40q-8 2-14 8M9 43q-6 8-12 12M7 38q-8-4-12-10" stroke="#2F3B35" stroke-width="1.6" fill="none"/>' : '';
-  return `<svg viewBox="-10 0 210 80" width="${w}" aria-hidden="true"><defs><linearGradient id="g${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a.back}"/><stop offset=".5" stop-color="${a.side}"/><stop offset=".8" stop-color="${a.belly}"/></linearGradient><clipPath id="c${id}"><path d="${body}"/></clipPath></defs>${bar}<path d="${tail}" fill="${a.fin}"/><path d="${dors}" fill="${a.fin}"/><path d="${anal}" fill="${a.fin}"/><path d="${pelv}" fill="${a.fin}"/><path d="${body}" fill="url(#g${id})"/><g clip-path="url(#c${id})">${pat}</g><path d="M44 ${r1(40 - h * .8)}Q38 40 44 ${r1(40 + h * .8)}" stroke="#0003" stroke-width="1.5" fill="none"/><circle cx="22" cy="${r1(40 - h * .25)}" r="3.6" fill="${a.eye || '#fff'}"/><circle cx="22.6" cy="${r1(40 - h * .25)}" r="1.9" fill="#1D2B22"/></svg>`;
+  return `<svg viewBox="-10 0 210 80" width="${w}" aria-hidden="true"><defs><linearGradient id="g${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a.back}"/><stop offset=".5" stop-color="${a.side}"/><stop offset=".8" stop-color="${a.belly}"/></linearGradient><clipPath id="c${id}"><path d="${body}"/></clipPath><pattern id="s${id}" width="6" height="5" patternUnits="userSpaceOnUse"><path d="M0 0Q5 2.5 0 5M3 -2.5Q8 0 3 2.5M3 2.5Q8 5 3 7.5" fill="none" stroke="#1A1608" stroke-width=".7"/></pattern></defs>${bar}<path d="${tail}" fill="${a.fin}"/><path d="${dors}" fill="${a.fin}"/><path d="${anal}" fill="${a.fin}"/><path d="${pelv}" fill="${a.fin}"/><path d="${body}" fill="url(#g${id})"/><g clip-path="url(#c${id})">${pat}<rect width="200" height="80" fill="url(#s${id})" opacity=".20"/><path d="M12 ${r1(40 - h * .30)}Q70 ${r1(40 - h * .86)} 138 ${r1(40 - h * .34)}Q74 ${r1(40 - h * .52)} 12 ${r1(40 - h * .30)}Z" fill="#fff" opacity=".22"/><path d="M6 44Q70 ${r1(40 + h * .74)} 150 43L150 80H6Z" fill="#1A1608" opacity=".13"/></g><g clip-path="url(#c${id})"><path d="M42 ${40 - h}Q52 40 40 ${40 + h}" stroke="#1A1608" stroke-opacity=".32" stroke-width="1.4" fill="none"/><path d="M0 0H42Q52 40 40 80H0Z" fill="${a.back}" opacity=".22"/></g><path d="M50 ${r1(40 + h * .12)}Q62 ${r1(40 + h * .05)} 68 ${r1(40 + h * .42)}Q58 ${r1(40 + h * .52)} 50 ${r1(40 + h * .30)}Z" fill="${a.fin}" opacity=".85"/><path d="M${dx - dw * .28} ${r1(yt(dx) - a.f * .75)}L${dx - dw * .2} ${r1(yt(dx))}M${dx} ${r1(yt(dx) - a.f * .65)}L${dx + 1} ${r1(yt(dx))}M190 ${40 - a.t * .75}L166 39M190 ${40 + a.t * .75}L166 41" stroke="#1A1608" stroke-opacity=".28" stroke-width=".9" fill="none"/><circle cx="22" cy="${r1(40 - h * .25)}" r="3.3" fill="${a.eye || '#E2B34A'}" stroke="#1A1608" stroke-opacity=".45" stroke-width=".6"/><circle cx="22.6" cy="${r1(40 - h * .25)}" r="1.9" fill="#1D2B22"/></svg>`;
 }
 const MEDALS = ['', 'Bronze', 'Silver', 'Gold', 'Legendary'], MCOL = ['', '#B87333', '#A8B0B8', '#E3B341', '#1FA37A'];
 const medalSVG = (l, s = 22) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" role="img" aria-label="${MEDALS[l]} medal"><circle cx="12" cy="12" r="10" fill="${MCOL[l]}" stroke="#0003"/><path d="M12 6.5l1.7 3.5 3.8.5-2.8 2.6.7 3.8-3.4-1.9-3.4 1.9.7-3.8L6.5 10.5l3.8-.5z" fill="#fff" opacity=".92"/></svg>`;
@@ -1447,10 +1917,11 @@ function openSpecies(k) {
   openDlg($('#dexD'));
 }
 $('#dxX').onclick = () => closeDlg($('#dexD'));
+let mdE = null;
 function celebrate(before, after, e) {
   const sp = matchSpecies(e.species); if (!sp) return;
   const b = before[sp.k], a = after[sp.k]; if (!a || (b && a.level <= b.level)) return;
-  $('#mdArt').innerHTML = fishSVG(sp, 220); $('#mdMedal').innerHTML = medalSVG(a.level, 46);
+  mdE = e; $('#mdArt').innerHTML = fishSVG(sp, 220); $('#mdMedal').innerHTML = medalSVG(a.level, 46);
   $('#mdT').textContent = !b ? 'New species!' : a.level === 4 ? 'Legendary catch!' : a.level === 3 ? 'Gold medal!' : 'Silver medal!';
   $('#mdS').textContent = sp.en + (e.len ? ' · ' + e.len + ' cm' : '') + ' · ' + MEDALS[a.level];
   openDlg($('#medalD'));
@@ -1460,7 +1931,7 @@ $('#mdX').onclick = () => closeDlg($('#medalD'));
 // motion: staggered pop-ins, count-ups, circle reveal
 const reduceMotion = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; } })();
 let lastTap = null; document.addEventListener('pointerdown', e => { lastTap = [e.clientX, e.clientY]; }, true);
-const POPS = { today: '.hduo>button,.hh,.hhr,.hsg>*,.hqa,#hckCard,.hspc', wx: '.sheet>.row,#details .d,.sheet>section', ins: '.per,#instats>*,#viewIns>section', prof: '#viewProf>.card,#viewProf .th', feed: '#viewFeed .card', pack: '#viewPack .card,#viewPack .it', wild: '#wlist .wc', log: '#lglist .card,#viewLog .sc2', dex: '#dexg .dext' };
+const POPS = { today: '.hduo>button,#wkCard,.hh,.hhr,.hsg>*,.hqa,#hckCard,.hspc', wx: '.sheet>.row,#details .d,.sheet>section', ins: '.per,#instats>*,#viewIns>section', prof: '#viewProf>.card,#viewProf .th', feed: '#viewFeed .card', pack: '#viewPack .card,#viewPack .it', wild: '#wlist .wc', log: '#lglist .card,#viewLog .sc2', dex: '#dexg .dext' };
 function stagger(el, v) {
   if (reduceMotion || !POPS[v]) return; let n = 0;
   el.querySelectorAll(POPS[v]).forEach(e => { e.style.setProperty('--i', Math.min(n++, 16)); e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); });
@@ -1477,6 +1948,7 @@ function animateCounts(root) {
 }
 function enter(v) {
   const el = $(VIEWS[v]); if (!el || el.hidden) return;
+  moveNav(); if (v === 'today' || v === 'wx') Lake.show($(v === 'wx' ? '#scWx' : '#scHome'), reduceMotion);
   el.classList.remove('rev', 'swp'); void el.offsetWidth;
   if (!reduceMotion) {
     if (['wx', 'pack', 'wild', 'log', 'dex'].includes(v) && lastTap) { el.style.setProperty('--cx', lastTap[0] + 'px'); el.style.setProperty('--cy', lastTap[1] + 'px'); el.classList.add('rev'); } else el.classList.add('swp');
@@ -1498,7 +1970,7 @@ async function api(path, method = 'GET', body) {
   try { r = await fetch(API + path, { method, headers: h, body: body ? (raw ? body : JSON.stringify(body)) : undefined, signal: ac.signal }); try { j = await r.json(); } catch {} }
   catch { throw new Error('Can’t reach the feed. Check your connection and try again.'); }
   finally { clearTimeout(tmr); }
-  if (r.status === 401 && t && t === ftok) { fauth(null, null); fHintMsg = 'Please log in again.'; closeDlg($('#fcD')); renderFeed(); renderAcc(); }
+  if (r.status === 401 && t && t === ftok) { fauth(null, null); fHintMsg = 'Please log in again.'; closeDlg($('#fcD')); renderFeed(); renderAcc(); refreshLogs(); drawSync(); }
   if (!r.ok) throw new Error(j.error || 'Something went wrong. Try again.');
   return j;
 }
@@ -1527,7 +1999,7 @@ function fdraw(p) { const el = fcard(p.id); if (el) { const i = el.querySelector
 const fstat = t => { $('#fSt').textContent = t; $('#fSt').hidden = !t; };
 function renderFeed() {
   $('#fOut').hidden = !!ftok; $('#fIn').hidden = !ftok;
-  if (!ftok) { const reg = fmode === 'reg'; document.querySelectorAll('#fMode button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === fmode)); $('#fIl').hidden = !reg; $('#fI').required = reg; $('#fP').autocomplete = reg ? 'new-password' : 'current-password'; $('#fPl').textContent = reg ? 'Password (at least 8 characters)' : 'Password'; $('#fGo').textContent = reg ? 'Create account' : 'Log in'; $('#fHint').textContent = fHintMsg || (reg ? 'You need an invite code from a friend. Your log stays on this phone unless you share a catch.' : 'Forgot your password? Ask whoever invited you to reset it.'); $('#fErr').hidden = true; $('#fList').innerHTML = ''; return; }
+  if (!ftok) { const reg = fmode === 'reg'; document.querySelectorAll('#fMode button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === fmode)); $('#fIl').hidden = !reg; $('#fI').required = reg; $('#fP').autocomplete = reg ? 'new-password' : 'current-password'; $('#fPl').textContent = reg ? 'Password (at least 8 characters)' : 'Password'; $('#fGo').textContent = reg ? 'Create account' : 'Log in'; $('#fHint').textContent = fHintMsg || (reg ? 'You need an invite code from a friend. Your log is saved to your account, and friends only see the catches you share.' : 'Forgot your password? Ask whoever invited you to reset it.'); $('#fErr').hidden = true; $('#fList').innerHTML = ''; return; }
   $('#fList').innerHTML = fposts.map(p => `<article class="card fp" data-post="${p.id}">${fpostHTML(p)}</article>`).join('');
   $('#fMore').hidden = fend || !fposts.length;
 }
@@ -1544,7 +2016,7 @@ function openFeed() { renderFeed(); if (!$('#fList input:focus')) loadFeed(); }
 $('#fMode').onclick = e => { const b = e.target.closest('[data-m]'); if (b) { fmode = b.dataset.m; fHintMsg = ''; renderFeed(); } };
 $('#fForm').onsubmit = async e => {
   e.preventDefault(); const reg = fmode === 'reg', b = $('#fGo'), er = $('#fErr'); er.hidden = true; b.disabled = true; b.textContent = 'One moment…';
-  try { const r = await api(reg ? '/api/register' : '/api/login', 'POST', { name: $('#fN').value.trim(), password: $('#fP').value, invite: $('#fI').value.trim() }); fauth(r.token, r.user); $('#fForm').reset(); fHintMsg = ''; renderFeed(); renderAcc(); loadFeed(); if (fdr.cat) openPost(); }
+  try { const r = await api(reg ? '/api/register' : '/api/login', 'POST', { name: $('#fN').value.trim(), password: $('#fP').value, invite: $('#fI').value.trim() }); fauth(r.token, r.user); $('#fForm').reset(); fHintMsg = ''; renderFeed(); renderAcc(); loadFeed(); refreshLogs(); syncSoon(200); if (fdr.cat) openPost(); }
   catch (x) { er.textContent = x.message; er.hidden = false; } finally { b.disabled = false; b.textContent = fmode === 'reg' ? 'Create account' : 'Log in'; }
 };
 $('#fRe').onclick = () => loadFeed(); $('#fMore').onclick = () => loadFeed(true);
@@ -1621,22 +2093,227 @@ $('#fcGo').onclick = async () => {
 $('#lglist').addEventListener('click', e => { const s = e.target.closest('[data-share]'); if (!s) return; useCatch(s.dataset.share); show('feed'); if (ftok) openPost(); else { fHintMsg = 'Log in or sign up to share your catch.'; renderFeed(); } });
 // account row on the Profile tab
 function renderAcc() { $('#pfAcc').innerHTML = ftok ? `<span style="flex:1;min-width:0"><b style="display:block">${esc(fme.name)}</b><small style="color:var(--mute)">Feed account</small></span><button class="ghost" id="fOutB" style="margin:0">Log out</button>` : '<span style="flex:1">Not logged in to the Feed</span><button class="ghost" data-to="feed" style="margin:0">Log in</button>'; }
-$('#pfAcc').addEventListener('click', async e => { if (e.target.id !== 'fOutB') return; e.target.disabled = true; try { await api('/api/logout', 'POST'); } catch {} fauth(null, null); fdr = { photos: [], cat: null, spot: false }; $('#fcT').value = ''; renderAcc(); renderFeed(); });
+$('#pfAcc').addEventListener('click', async e => { if (e.target.id !== 'fOutB') return; e.target.disabled = true; try { await api('/api/logout', 'POST'); } catch {} fauth(null, null); fdr = { photos: [], cat: null, spot: false }; $('#fcT').value = ''; renderAcc(); renderFeed(); refreshLogs(); drawSync(); });
+
+const PIC = { clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', temp: '<path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/>', gauge: '<path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16l4-5"/>', sky: '<path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9.5a4.3 4.3 0 0 1-.5 8.5z"/>', bait: '<path d="M14 4v9a4 4 0 1 1-8 0v-2l3 2"/><circle cx="14" cy="3.5" r="1.5"/>', pin: '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>', fish: '<path d="M3 12c4-6 12-6 16 0-4 6-12 6-16 0z"/><path d="M19 12l3-3v6z"/>' };
+// ---- your log, saved to your account: works offline and catches up later ----
+let syncOn = true, syBusy = false, syAgain = false, syT = 0, syMsg = '', syErr = false, syLast = 0; try { syncOn = localStorage.getItem('syncOff') !== '1'; syLast = +localStorage.getItem('syLast') || 0; } catch {}
+const LS = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+const logGet = id => ltx('readonly', s => s.get(id));
+async function logAll() { const a = await ltx('readonly', s => s.getAll()); return fme ? a.filter(e => !e.o || e.o === fme.id) : a; }
+async function logPut(e) { const old = await logGet(e.id).catch(() => null); await rawPut({ ...e, o: old ? old.o : undefined, rev: old ? old.rev : undefined, u: Math.max(Date.now(), old && old.u ? old.u + 1 : 0), dirty: 1 }); syncSoon(); }
+async function logDel(id) { const e = await logGet(id); if (e && e.o) { const d = LS.get('ldel', {}); d[id] = { o: e.o, u: Math.max(Date.now(), (e.u || 0) + 1) }; LS.set('ldel', d); } await rawDel(id); syncSoon(); }
+function syncSoon(ms = 1500) { if (!ftok || !syncOn) { drawSync(); return; } clearTimeout(syT); syT = setTimeout(syncLog, ms); }
+async function logBlob(pid) { const ac = new AbortController(), t = setTimeout(() => ac.abort(), 60000); try { const r = await fetch(`${API}/api/log/photos/${pid}`, { headers: { Authorization: 'Bearer ' + ftok }, signal: ac.signal }); if (r.status === 404) return null; if (!r.ok) throw new Error('photo'); return new Blob([await r.arrayBuffer()], { type: 'image/jpeg' }); } finally { clearTimeout(t); } }
+// places, packing list, name and lake notes travel together
+function prefsNow() { const notes = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith('lkn:') && localStorage.getItem(k)) notes[k.slice(4)] = localStorage.getItem(k); } } catch {} return { places: saved, pack: ps, name: uname, notes }; }
+const canon = v => JSON.stringify(v, (k, x) => x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.entries(x).sort((a, b) => a[0] < b[0] ? -1 : 1)) : x);
+function prefsUse(d, merge) {
+  const pl = Array.isArray(d.places) ? d.places.filter(x => x && Number.isFinite(x.lat) && Number.isFinite(x.lon) && typeof x.name === 'string') : [];
+  saved = merge ? [...pl, ...saved.filter(x => !pl.some(y => near(x, y)))] : pl; savePlaces();
+  if (d.pack && typeof d.pack === 'object' && Object.keys(d.pack).length) { ps = d.pack; savePack(); }
+  if (typeof d.name === 'string' && (d.name || !merge)) { uname = d.name.slice(0, 24); try { localStorage.setItem('name', uname); } catch {} }
+  const old = prefsNow().notes, n = d.notes && typeof d.notes === 'object' ? d.notes : {}; try { if (!merge) Object.keys(old).forEach(k => { if (!(k in n)) localStorage.removeItem('lkn:' + k); }); Object.entries(n).forEach(([k, v]) => { if (typeof v === 'string' && !(merge && old[k])) localStorage.setItem('lkn:' + k, v); }); } catch {}
+  updateStar(); renderPack(); if (curView === 'prof') renderProf();
+}
+async function syncLog() {
+  if (!ftok || !syncOn) return; if (syBusy) { syAgain = true; return; }
+  if (navigator.onLine === false) { syMsg = 'Offline. Changes will be saved later.'; syErr = false; drawSync(); return; }
+  const me = fme.id, tok = ftok, mine = () => { if (ftok !== tok || !syncOn) throw new Error('stop'); }, ck = 'lrev:' + me; let changed = false, full = '';
+  syBusy = true; syAgain = false; syErr = false; syMsg = 'Saving…'; drawSync();
+  try {
+    // 1. bring in what other phones changed
+    let cur = +LS.get(ck, 0), pr = LS.get('lprefs:' + me, null);
+    for (;;) {
+      const r = await api('/api/log?since=' + cur); mine();
+      if (r.head < cur) { cur = 0; LS.set(ck, 0); pr = null; LS.set('lprefs:' + me, null); for (const e of await logAll()) if (e.o === me) await rawPut({ ...e, dirty: 1, photos: e.photos.map(({ pid, ...p }) => p) }); continue; }
+      for (const it of r.items) {
+        if (it.id === '_prefs') { if (!it.deleted && (!pr || pr.rev !== it.rev)) { const nowS = canon(prefsNow()), dirty = pr && pr.s !== nowS; if (!pr) prefsUse(it.data, true); else if (!dirty) prefsUse(it.data, false); pr = { rev: it.rev, s: dirty ? pr.s : pr ? canon(prefsNow()) : canon(it.data), u: it.updated }; LS.set('lprefs:' + me, pr); } }
+        else {
+          const del = LS.get('ldel', {})[it.id], loc = await logGet(it.id); if (loc && loc.o && loc.o !== me) { cur = it.rev; LS.set(ck, cur); continue; }
+          if (!(loc && loc.rev === it.rev) && !(loc && loc.dirty && loc.u > it.updated) && !(del && del.u > it.updated)) {
+            if (it.deleted) { if (loc) { await rawDel(it.id); changed = true; } }
+            else {
+              const have = new Map((loc ? loc.photos : []).filter(p => p.pid).map(p => [p.pid, p])), ph = [];
+              for (const pid of it.data.photos || []) { if (have.has(pid)) { ph.push(have.get(pid)); continue; } const b = await logBlob(pid); mine(); if (b) ph.push({ pid, full: b, thumb: await shrink(b, 640, .72) }); }
+              const extra = (loc ? loc.photos : []).filter(p => !p.pid), now = await logGet(it.id);
+              if (!now || !loc || now.u === loc.u) { await rawPut({ ...it.data, id: it.id, photos: [...ph, ...extra], u: it.updated, rev: it.rev, o: me, dirty: extra.length ? 1 : 0 }); changed = true; }
+            }
+          }
+        }
+        cur = it.rev; LS.set(ck, cur);
+      }
+      if (!r.more) break;
+    }
+    // 2. send what changed here
+    const dels = LS.get('ldel', {}); for (const id of Object.keys(dels)) if (dels[id].o === me) { await api('/api/log/' + id, 'POST', { updated: dels[id].u, deleted: true }); const d = LS.get('ldel', {}); delete d[id]; LS.set('ldel', d); mine(); }
+    const todo = (await logAll()).filter(e => e.dirty || !e.o); let k = 0;
+    for (const e of todo) {
+      syMsg = todo.length > 1 ? `Saving ${++k} of ${todo.length}…` : 'Saving…'; drawSync(); const ids = new Map(); let miss = false;
+      for (const p of e.photos || []) { if (p.pid) { ids.set(p, p.pid); continue; } if (full) { miss = true; continue; } try { ids.set(p, (await api(`/api/log/${e.id}/photos`, 'POST', p.full)).id); } catch (x) { if (/full/.test(x.message)) { full = x.message; miss = true; } else if (/JPEG/.test(x.message)) miss = true; else throw x; } mine(); }
+      const u = e.u || e.ts, { ts, place, species, len, wt, bait, note, wx } = e, r = await api('/api/log/' + e.id, 'POST', { updated: u, data: { ts, place, species, len, wt, bait, note, wx, photos: [...ids.values()] } }); mine();
+      const now = await logGet(e.id); if (!now) continue; const ok = new Set(r.photos || [...ids.values()]), pidOf = p => { const m = [...ids].find(([q]) => q === p || (q.full.size === p.full.size && q.thumb.size === p.thumb.size)); return p.pid || (m && m[1]); };
+      const ph = (now.photos || []).map(p => { const id = pidOf(p), { pid, ...q } = p; return id && ok.has(id) ? { ...q, pid: id } : q; }), same = (now.u || now.ts) === u;
+      await rawPut({ ...now, photos: ph, o: me, u: now.u || u, rev: r.stale ? now.rev : r.rev, dirty: same && !r.stale && (ph.every(p => p.pid) || miss) ? 0 : 1 }); if (r.stale) { LS.set(ck, Math.min(+LS.get(ck, 0), r.rev - 1)); syAgain = true; }
+    }
+    const s = canon(prefsNow()); if (!pr || pr.s !== s) { const r = await api('/api/log/_prefs', 'POST', { updated: Date.now(), data: prefsNow() }); mine(); if (!r.stale) LS.set('lprefs:' + me, { rev: r.rev, s }); }
+    syLast = Date.now(); try { localStorage.setItem('syLast', syLast); } catch {} syMsg = full ? full + '. New photos stay on this phone only.' : ''; syErr = !!full;
+  } catch (x) { if (x.message !== 'stop') { syMsg = navigator.onLine === false ? 'Offline. Changes will be saved later.' : x.message; syErr = true; } else syMsg = ''; }
+  syBusy = false; if (changed) { try { if (curView === 'log') await renderLog(); else await refreshLogs(); if (curView === 'ins') renderIns(); if (curView === 'dex') renderDex(); } catch {} }
+  drawSync(); if (syAgain) syncSoon(400);
+}
+function drawSync() {
+  const el = $('#syP'), on = ftok && syncOn, t = !ftok ? 'Log in to save your catches to your account, so you keep them if you lose this phone.' : !syncOn ? 'Off. Your catches are only on this phone.' : syMsg || (syLast ? 'Saved ' + fago(syLast) : 'Waiting to save…');
+  el.innerHTML = `<span class="hico ${on && !syErr ? 'hc-g' : 'hc-s'}">${fsvg(PIC.sky + (on && !syErr ? '<path d="M9.5 13.5l2 2 3.5-4"/>' : '<path d="M12 11.5v2.5M12 16v.1"/>'))}</span><span style="flex:1;min-width:0"><b style="display:block">${on ? 'Saved to your account' : 'Save to your account'}</b><small style="color:var(--mute);display:block">${esc(t)}</small></span>${ftok ? `<label class="tog"><input type="checkbox" id="syOn"${syncOn ? ' checked' : ''} aria-label="Save my log to my account"><i></i></label>` : '<button class="ghost" data-to="feed" style="margin:0">Log in</button>'}`;
+  const s = $('#syL'); s.textContent = !ftok ? 'Only on this phone' : on ? (syMsg || (syLast ? 'Saved to your account' : '')) : 'Only on this phone'; s.classList.toggle('bad', syErr && !!on);
+}
+$('#syP').addEventListener('change', e => { if (e.target.id !== 'syOn') return; syncOn = e.target.checked; try { syncOn ? localStorage.removeItem('syncOff') : localStorage.setItem('syncOff', '1'); } catch {} syMsg = ''; syErr = false; drawSync(); if (syncOn) syncSoon(100); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) syncSoon(800); else if (ftok && syncOn && !syBusy) syncLog(); }); addEventListener('online', () => syncSoon(500)); setInterval(() => { if (!document.hidden) syncSoon(0); }, 3e5);
+drawSync(); syncSoon(2500);
+
+// ---- the best day to fish this week ----
+function bestHours(i) { // the three hours in a row that look best
+  const D = data.daily, H = data.hourly, a = i * 24, sr = new Date(D.sunrise[i]), ss = new Date(D.sunset[i]), a1 = sr.getHours() + sr.getMinutes() / 60, b1 = ss.getHours() + ss.getMinutes() / 60, from = i === 0 ? new Date(data.current.time).getHours() : 0; let best = null;
+  for (let h = Math.max(from, Math.floor(a1) - 1); h + 3 <= Math.min(24, Math.ceil(b1) + 2); h++) { let s = 0; for (let k = 0; k < 3; k++) { const x = a + h + k, mid = h + k + .5, edge = Math.min(Math.abs(mid - a1 - .3), Math.abs(mid - b1 + .3)); s += 2.6 * Math.exp(-edge * edge / 2.6) - (H.precipitation_probability[x] || 0) / 55 - Math.max(0, H.wind_speed_10m[x] - 14) / 9 - Math.max(0, 2 - H.temperature_2m[x]) / 8; } if (!best || s > best.s) best = { s, h }; }
+  return best;
+}
+const hh2 = h => String(h).padStart(2, '0') + ':00';
+function renderWeek() {
+  if (!data) return; const D = data.daily, n = D.time.length, days = Array.from({ length: n }, (_, i) => ({ i, ...fishDay(i), w: bestHours(i) })).filter(d => d.w), el = $('#wkCard'); el.hidden = !days.length; if (!days.length) return;
+  const top = days.reduce((a, b) => b.raw > a.raw + .01 || (Math.abs(b.raw - a.raw) <= .01 && b.w.s > a.w.s) ? b : a), nm = (i, o) => i === 0 ? 'Today' : new Date(D.time[i] + 'T12:00:00').toLocaleDateString(undefined, { weekday: o });
+  $('#wkT').textContent = `${i18nDay(top.i)}, ${hh2(top.w.h)} to ${hh2(top.w.h + 3)}`; const BAD = ['high rain chance', 'strong wind', 'harsh temperature', 'pressure dropping fast', 'pressure rising fast'], gd = top.why.filter(x => !BAD.includes(x)), bd = top.why.filter(x => BAD.includes(x)); $('#wkS').textContent = cap([gd.slice(0, 3).join(', '), bd.length && (gd.length ? 'but ' : '') + bd.join(', ')].filter(Boolean).join(', '));
+  $('#wkB').innerHTML = days.map(d => `<button data-wk="${d.i}" class="${d.i === top.i ? 'on' : ''}" aria-label="${esc(i18nDay(d.i))}, score ${d.s} of 10"><em>${d.s}</em><i style="height:${8 + d.s * 5.2}px"></i><span>${d.i === 0 ? 'Today' : esc(nm(d.i, 'short'))}</span></button>`).join('');
+}
+const i18nDay = i => i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : new Date(data.daily.time[i] + 'T12:00:00').toLocaleDateString(undefined, { weekday: 'long' });
+$('#wkB').addEventListener('click', e => { const b = e.target.closest('[data-wk]'); if (!b) return; day = +b.dataset.wk; render(); show('wx'); });
+
+// ---- patterns in your own catches ----
+function patterns(list) {
+  const F = list.filter(e => e.species), out = [], need = 10; if (F.length < need) return { need: need - F.length, out };
+  const q = (a, p) => { a = [...a].sort((x, y) => x - y); const i = (a.length - 1) * p, l = Math.floor(i); return a[l] + (a[Math.min(a.length - 1, l + 1)] - a[l]) * (i - l); }, pct = (n, d) => Math.round(n / d * 100), num = v => typeof v === 'number' && isFinite(v);
+  const top = (arr, min) => { const m = {}; arr.forEach(x => { if (x) m[x] = (m[x] || 0) + 1; }); const b = Object.entries(m).sort((a, c) => c[1] - a[1])[0]; return b && b[1] >= 3 && b[1] / arr.length >= min ? b : null; };
+  let bh = 0, bn = 0; for (let h = 0; h < 24; h++) { const n = F.filter(e => (new Date(e.ts).getHours() - h + 24) % 24 < 3).length; if (n > bn) { bn = n; bh = h; } }
+  if (bn >= 4 && bn / F.length >= .3) out.push(['clock', `${hh2(bh)} to ${hh2((bh + 3) % 24)}`, `${bn} of ${F.length} catches came in these hours`]);
+  const T = F.map(e => e.wx && e.wx.t).filter(num); if (T.length >= 8) { const a = Math.round(q(T, .2)), b = Math.round(q(T, .8)); if (b - a <= 14) out.push(['temp', a === b ? a + '°' : `${a}° to ${b}°`, 'Air temperature for most of your catches']); }
+  const P = F.map(e => e.wx && e.wx.dp).filter(num); if (P.length >= 8) { const g = { falling: P.filter(x => x <= -1).length, steady: P.filter(x => x > -1 && x < 1).length, rising: P.filter(x => x >= 1).length }, b = Object.entries(g).sort((x, y) => y[1] - x[1])[0]; if (b[1] / P.length >= .5) out.push(['gauge', cap(b[0]) + ' pressure', `${pct(b[1], P.length)}% of your catches`]); }
+  const S = F.map(e => e.wx && e.wx.c).filter(Boolean), sk = S.length >= 8 && top(S, .4); if (sk) out.push(['sky', sk[0], `The sky for ${sk[1]} of ${S.length} catches`]);
+  const B = F.filter(e => e.bait), bt = B.length >= 6 && top(B.map(e => e.bait.trim().toLowerCase()), .3); if (bt) out.push(['bait', cap(bt[0]), `Your best bait, ${bt[1]} catches`]);
+  const pl = top(F.map(e => (e.place || '').trim()), .3); if (pl) out.push(['pin', pl[0], `Your best place, ${pl[1]} catches`]);
+  const by = {}; F.forEach(e => { const s = matchSpecies(e.species); if (s && e.bait) (by[s.en] = by[s.en] || []).push(e.bait.trim().toLowerCase()); }); const ts = Object.entries(by).filter(x => x[1].length >= 5).sort((a, b) => b[1].length - a[1].length)[0], tb = ts && top(ts[1], .4); if (tb && !(bt && bt[0] === tb[0])) out.push(['fish', `${ts[0]} on ${tb[0]}`, `${tb[1]} of ${ts[1].length} with a bait noted`]);
+  return { need: 0, out, n: F.length };
+}
+function renderPatterns() {
+  const p = patterns(logs), el = $('#inpat');
+  el.innerHTML = '<p class="k" style="margin:0 0 4px">Your patterns</p>' + (p.need ? `<p class="note" style="margin-top:8px">Log ${p.need} more ${p.need === 1 ? 'catch' : 'catches'} and Reely will start to show when and how you catch the most.</p><div class="pbar"><div style="width:${(10 - p.need) * 10}%"></div></div>` : p.out.length ? p.out.map(([i, a, b]) => `<div class="ptr"><span class="hico hc-g">${fsvg(PIC[i])}</span><span><b>${esc(a)}</b><small>${esc(b)}</small></span></div>`).join('') + `<p class="note" style="margin-top:10px">From ${p.n} catches. The hours you usually go fishing affect this too.</p>` : `<p class="note" style="margin-top:8px">No clear pattern in ${p.n} catches yet. Keep logging.</p>`);
+}
+
+// ---- the real sky over the place you are looking at ----
+let skyArg = null;
+function setSky(o) { skyArg = o; drawSky(); }
+function skyCfg() {
+  const o = skyArg, now = o.today ? o.now + (Date.now() - o.at) : 0, len = o.ss - o.sr, f = o.today ? (now - o.sr) / len : .40, m = moon(o.date);
+  const nl = 864e5 - len, since = now < o.sr ? now - (o.ss - 864e5) : now - o.ss;
+  return { kind: o.kind, f, tw: f < 0 ? (o.sr - now) / 6e4 : (now - o.ss) / 6e4, wind: o.wind, moon: m.p, ill: m.ill, mx: Math.max(0, Math.min(1, since / nl)), seed: o.seed, mon: +o.date.slice(5, 7) - 1 };
+}
+function drawSky() { if (skyArg && Lake.ok) Lake.set(skyCfg()); }
+setInterval(drawSky, 60000);
+if (Lake.ok) document.documentElement.classList.add('gl');
+document.querySelectorAll('.hero').forEach(h => h.addEventListener('pointerdown', e => { if (!e.target.closest('button,input,label,ul')) Lake.tap(e.clientX, e.clientY); }));
+addEventListener('scroll', (() => { let q = 0; return () => { if (!q) q = requestAnimationFrame(() => { q = 0; const s = $(curView === 'wx' ? '#scWx' : '#scHome'); if (s && !reduceMotion && scrollY < 420) s.style.transform = scrollY > 0 ? `translate3d(0,${(scrollY * .38).toFixed(1)}px,0)` : ''; }); }; })(), { passive: true });
+// little rendered lakes for the cards
+const thumbs = {};
+function lakeThumb(id, k) {
+  const h = [...String(id)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 9973, 7), v = h % 3, key = h % 40 + '-' + v; if (thumbs[key]) return thumbs[key];
+  const c = Lake.snap({ kind: 'partly', f: [.42, .955, .16][v], wind: 6, seed: 1 + h % 40 * .37, mon: new Date().getMonth() }, 420, 192); return c ? thumbs[key] = c.toDataURL('image/jpeg', .85) : null;
+}
+// tab bar highlight, and sheets you can pull down to close
+function moveNav() { const b = document.querySelector('.nb[aria-current=page]'); if (b && b.offsetWidth) document.querySelector('.nav').style.setProperty('--nx', b.offsetLeft + b.offsetWidth / 2 - 28 + 'px'); }
+addEventListener('resize', moveNav);
+document.querySelectorAll('dialog .dh').forEach(h => {
+  const d = h.closest('dialog'); let y0 = 0, dy = 0, on = false, t0 = 0;
+  h.addEventListener('pointerdown', e => { if (e.target.closest('button') || innerWidth > 620) return; on = true; y0 = e.clientY; dy = 0; t0 = e.timeStamp; try { h.setPointerCapture(e.pointerId); } catch {} });
+  h.addEventListener('pointermove', e => { if (!on) return; dy = e.clientY - y0; d.classList.add('dragging'); d.style.transform = `translateY(${dy > 0 ? dy : dy * .12}px)`; });
+  const up = e => { if (!on) return; on = false; void d.offsetWidth; d.classList.remove('dragging'); d.style.transform = ''; if (e.type === 'pointerup' && (dy > 130 || (dy > 30 && dy / Math.max(1, e.timeStamp - t0) > .6))) closeDlg(d); };
+  h.addEventListener('pointerup', up); h.addEventListener('pointercancel', up);
+});
+let toastT; function toast(t, ms = 3200) { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('on'), ms); }
+
+// ---- share picture: a catch turned into a story or post image ----
+let shE = null, shFmt = 'story', shSpot = false, shBlob = null, shUrl = '', shN = 0;
+const svgImg = (s, w) => new Promise((ok, no) => { const m = /viewBox="([-\d.]+) ([-\d.]+) ([\d.]+) ([\d.]+)"/.exec(s), i = new Image(); i.onload = () => ok(i); i.onerror = no; const src = s.replace(/<svg [^>]*>/, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${m.slice(1).join(' ')}" width="${w}" height="${Math.round(w * m[4] / m[3])}">`); i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(src); });
+const blobImg = b => new Promise((ok, no) => { const i = new Image(), u = URL.createObjectURL(b); i.onload = () => { ok(i); setTimeout(() => URL.revokeObjectURL(u), 1000); }; i.onerror = no; i.src = u; });
+async function drawShare(e, fmt, spot) {
+  const W = 1080, H = fmt === 'story' ? 1920 : 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'), F = (w, s) => `${w} ${s}px "Plus Jakarta Sans",system-ui,sans-serif`;
+  try { await Promise.race([Promise.all([600, 700, 800].map(w => document.fonts.load(F(w, 40)))), new Promise(r => setTimeout(r, 2500))]); } catch {}
+  const sp = matchSpecies(e.species), P = 72, low = fmt === 'story' ? 150 : 70; let ph = null; if ((e.photos || [])[0]) try { ph = await blobImg(e.photos[0].full); } catch {}
+  if (ph) { const k = Math.max(W / ph.naturalWidth, H / ph.naturalHeight), w = ph.naturalWidth * k, h = ph.naturalHeight * k; g.drawImage(ph, (W - w) / 2, (H - h) * .42, w, h); }
+  else {
+    const h = new Date(e.ts).getHours() + new Date(e.ts).getMinutes() / 60, s = Lake.snap({ kind: 'partly', f: Math.max(.05, Math.min(.96, (h - 6) / 14)), wind: 5, seed: 1 + e.ts % 37 * .3, mon: new Date(e.ts).getMonth() }, W, H);
+    if (s) g.drawImage(s, 0, 0); else { const q = g.createLinearGradient(0, 0, 0, H); q.addColorStop(0, '#3E7FA8'); q.addColorStop(1, '#0F3A3A'); g.fillStyle = q; g.fillRect(0, 0, W, H); }
+    if (sp) { const im = await svgImg(fishSVG(sp, 900), 900); g.save(); g.shadowColor = 'rgba(4,20,24,.55)'; g.shadowBlur = 60; g.shadowOffsetY = 36; g.translate(W / 2, H * .37); g.rotate(-.10); g.drawImage(im, -450, -im.height / 2); g.restore(); }
+  }
+  let q = g.createLinearGradient(0, H * .40, 0, H); q.addColorStop(0, 'rgba(6,20,16,0)'); q.addColorStop(.45, 'rgba(6,20,16,.62)'); q.addColorStop(1, 'rgba(6,20,16,.93)'); g.fillStyle = q; g.fillRect(0, H * .40, W, H * .6);
+  q = g.createLinearGradient(0, 0, 0, 300); q.addColorStop(0, 'rgba(6,20,16,.50)'); q.addColorStop(1, 'rgba(6,20,16,0)'); g.fillStyle = q; g.fillRect(0, 0, W, 300);
+  const fit = (t, w, s, min, max) => { while (s > min) { g.font = F(w, s); if (g.measureText(t).width <= max) break; s -= 2; } g.font = F(w, s); if (g.measureText(t).width > max) { while (t.length > 1 && g.measureText(t + '…').width > max) t = t.slice(0, -1); t = t.trim() + '…'; } return t; };
+  const top = fmt === 'story' ? 190 : 116; g.fillStyle = '#fff'; g.textBaseline = 'alphabetic'; g.font = F(800, 54); g.fillText('Reely', P, top);
+  const lv = sp ? (speciesStats([e])[sp.k] || {}).level : 0;
+  if (lv) { const im = await svgImg(medalSVG(lv, 24), 130); g.save(); g.shadowColor = 'rgba(0,0,0,.4)'; g.shadowBlur = 24; g.shadowOffsetY = 8; g.drawImage(im, W - P - 124, top - 86, 124, 124); g.restore(); }
+  let y = H - low; const wx = e.wx || {}, cond = [wx.t != null && `${wx.t}° ${wx.c || ''}`.trim(), wx.p && wx.p + ' hPa', wx.moon].filter(Boolean).join('  ·  ');
+  if (cond) { g.fillStyle = 'rgba(255,255,255,.80)'; g.fillText(fit(cond, 600, 34, 24, W - 2 * P), P, y); y -= 84; }
+  const cols = [[e.len && e.len + ' cm', 'Length'], [e.wt && e.wt + ' kg', 'Weight'], [e.bait, 'Bait']].filter(x => x[0]);
+  if (cols.length) { const cw = (W - 2 * P) / cols.length; cols.forEach(([v, l], i) => { const x = P + i * cw; g.fillStyle = 'rgba(255,255,255,.72)'; g.font = F(600, 30); g.fillText(l, x, y); g.fillStyle = '#fff'; g.fillText(fit(String(v), 800, 66, 34, cw - 30), x, y - 44); }); y -= 146; g.fillStyle = 'rgba(255,255,255,.24)'; g.fillRect(P, y, W - 2 * P, 2); y -= 46; }
+  g.fillStyle = 'rgba(255,255,255,.86)'; const when = new Date(e.ts).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' }); g.fillText(fit(spot && e.place ? e.place + '  ·  ' + when : when, 600, 38, 26, W - 2 * P), P, y); y -= 62;
+  g.fillStyle = '#fff'; g.fillText(fit(e.species || 'A day on the water', 800, 132, 60, W - 2 * P), P, y); return c;
+}
+async function renderShare() {
+  const n = ++shN, e = shE; shBlob = null; $('#shGo').disabled = $('#shSave').disabled = true; document.querySelectorAll('#shFmt button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === shFmt));
+  $('#shPl').hidden = !e.place; $('#shSp').checked = shSpot; $('#shPt').textContent = `Show the place (${e.place})`;
+  try { const c = await drawShare(e, shFmt, shSpot), b = await new Promise(ok => c.toBlob(ok, 'image/jpeg', .92)); if (n !== shN || !b) return; shBlob = b; if (shUrl) URL.revokeObjectURL(shUrl); shUrl = URL.createObjectURL(b); $('#shPrev').innerHTML = `<img src="${shUrl}" alt="Picture of your ${esc(e.species || 'trip')}">`; $('#shGo').disabled = $('#shSave').disabled = false; }
+  catch { if (n === shN) $('#shPrev').innerHTML = '<p class="note">Could not make the picture. Try another photo.</p>'; }
+}
+function openShare(e) { shE = e; shSpot = false; $('#shPrev').innerHTML = '<p class="note">Making your picture…</p>'; openDlg($('#shD')); setTimeout(renderShare, 60); }
+const shFile = () => new File([shBlob], 'reely-' + (norm(shE.species).replace(/[^a-z0-9]+/g, '-') || 'catch') + '.jpg', { type: 'image/jpeg' });
+function saveShare() { const a = document.createElement('a'); a.href = shUrl; a.download = shFile().name; a.click(); toast('Picture saved'); }
+{ let can = false; try { can = !!navigator.canShare && navigator.canShare({ files: [new File(['x'], 'x.jpg', { type: 'image/jpeg' })] }); } catch {} $('#shGo').hidden = !can; if (!can) $('#shSave').className = 'pri'; }
+$('#shGo').onclick = async () => { if (!shBlob) return; try { await navigator.share({ files: [shFile()] }); } catch (x) { if (x && x.name !== 'AbortError') saveShare(); } };
+$('#shSave').onclick = () => shBlob && saveShare(); $('#shX').onclick = () => closeDlg($('#shD'));
+$('#shFmt').onclick = e => { const b = e.target.closest('[data-f]'); if (b && b.dataset.f !== shFmt) { shFmt = b.dataset.f; renderShare(); } };
+$('#shSp').onchange = e => { shSpot = e.target.checked; renderShare(); };
+$('#lglist').addEventListener('click', e => { const s = e.target.closest('[data-pic]'), x = s && logs.find(l => l.id === s.dataset.pic); if (x) openShare(x); });
+$('#mdP').onclick = () => { closeDlg($('#medalD')); if (mdE) openShare(mdE); };
+
+// ---- install on the phone ----
+const standalone = () => { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch { return false; } };
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+let instEv = null, instNo = false; try { instNo = localStorage.getItem('instNo') === '1'; } catch {}
+function renderInst() {
+  const st = standalone(), can = !st && (instEv || isIOS), how = isIOS ? 'Tap Share, then “Add to Home Screen”.' : instEv ? 'Opens full screen and works offline.' : 'Open your browser menu and choose “Install app” or “Add to Home screen”.';
+  const row = x => `<img src="icon-192.png" alt=""><span><b>${st ? 'Reely is installed' : 'Install Reely'}</b><small>${st ? 'The app and your last forecast open offline.' : how}</small></span>${!st && instEv ? '<button class="pri" data-inst>Install</button>' : ''}${x ? '<button class="x" data-instno aria-label="Hide">×</button>' : ''}`;
+  $('#instP').innerHTML = row(false); $('#instH').hidden = !can || instNo; $('#instH').innerHTML = can && !instNo ? row(true) : '';
+}
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); instEv = e; renderInst(); });
+addEventListener('appinstalled', () => { instEv = null; renderInst(); toast('Reely is installed'); });
+document.addEventListener('click', async e => { if (e.target.closest('[data-instno]')) { instNo = true; try { localStorage.setItem('instNo', '1'); } catch {} renderInst(); } else if (e.target.closest('[data-inst]') && instEv) { const p = instEv; instEv = null; try { p.prompt(); await p.userChoice; } catch {} renderInst(); } });
+renderInst();
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
+addEventListener('offline', () => toast('You’re offline. Showing saved data.')); addEventListener('online', () => { toast('Back online'); if (curView === 'feed') loadFeed(); });
 
 // tabs and sub-screens
 const VIEWS = { today: '#viewToday', wx: '#viewWx', map: '#viewMap', ins: '#viewIns', log: '#viewLog', feed: '#viewFeed', prof: '#viewProf', pack: '#viewPack', wild: '#viewWild', dex: '#viewDex' };
 const HASH = { wx: 'weather', map: 'spots', ins: 'insights', log: 'log', feed: 'feed', prof: 'profile', pack: 'packing', wild: 'wildlife', dex: 'species' };
 const TABOF = { today: 'today', wx: 'today', pack: 'today', wild: 'today', map: 'map', ins: 'ins', log: 'ins', feed: 'feed', prof: 'prof', dex: 'ins' };
 let curView = 'today', entered = false;
+const ORDER = ['today', 'map', 'ins', 'feed', 'prof'];
 function show(v) {
-  curView = v;
+  document.documentElement.style.setProperty('--dx', Math.sign(ORDER.indexOf(TABOF[v]) - ORDER.indexOf(TABOF[curView]))); curView = v;
   Object.entries(VIEWS).forEach(([k, sel]) => $(sel).hidden = k !== v);
   document.querySelectorAll('.nb').forEach(b => b.setAttribute('aria-current', b.dataset.v === TABOF[v] ? 'page' : 'false'));
   if (v === 'map') { $('#msub').textContent = 'Around ' + place.name; initMap(); if (map) setTimeout(() => map.invalidateSize(), 60); }
   if (v === 'wild') loadWild();
+  if (v === 'wx') { const h = $('#hours'), n = h.querySelector('.now'); h.scrollLeft = n ? Math.max(0, n.offsetLeft - h.offsetLeft - 60) : 0; }
   if (v === 'log') renderLog();
   if (v === 'ins') renderIns();
-  if (v === 'prof') { renderProf(); renderAcc(); }
+  if (v === 'prof') { renderProf(); renderAcc(); drawSync(); syncSoon(300); }
   if (v === 'feed') openFeed();
   if (v === 'dex') openDex();
   history.replaceState(null, '', v === 'today' ? location.pathname : '#' + HASH[v]); scrollTo(0, 0);
